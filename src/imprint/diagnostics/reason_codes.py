@@ -42,3 +42,4 @@ class ReasonCode(StrEnum):
     # Internal / Engine
     INTERNAL_ERROR = "INTERNAL_ERROR"
     ADAPTER_CRASH = "ADAPTER_CRASH"
+    PARSER_CRASH = "PARSER_CRASH"

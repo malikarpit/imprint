@@ -80,13 +80,22 @@ class VerificationResult:
     coverage: Optional[dict[str, Any]] = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        res = {
             "object_type": "imprint_verification_result",
             "schema_version": "1",
             "result_id": self.result_id,
             "scope": self.scope.value,
             "overall_state": self.overall_state.value,
             "project_id": self.project_id,
+            "verification": {
+                "overall_state": self.overall_state.value,
+                "cryptographic_status": self.cryptographic_status,
+                "integrity_status": self.integrity.status.value,
+                "matching_files": self.integrity.matching,
+                "expected_files": self.integrity.expected,
+                "evidence_level": self.evidence_level,
+                "confidence": self.confidence,
+            },
             "cryptographic": {"status": self.cryptographic_status},
             "integrity": {
                 "status": self.integrity.status.value,

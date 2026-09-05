@@ -58,7 +58,28 @@ class FileDiagnosticRecord:
     size_bytes: int = 0
     reason_code: Optional[ReasonCode] = None
     message: Optional[str] = None
+    recommendation: Optional[str] = None
     details: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def effective_recommendation(self) -> str:
+        if self.recommendation:
+            return self.recommendation
+        if self.reason_code == ReasonCode.BINARY_UNSUPPORTED:
+            return "Binary file is tracked by raw digest; AST analysis is not applicable."
+        elif self.reason_code == ReasonCode.UNSUPPORTED_EXTENSION:
+            return "File format is tracked by raw digest; install a custom adapter if AST analysis is desired."
+        elif self.disposition == FileDisposition.UNSUPPORTED:
+            return f"Install an adapter for '{self.language_id or 'this language'}' or track via raw digest."
+        elif self.reason_code == ReasonCode.PARSER_ERROR:
+            return "Fix source syntax error in affected file."
+        elif self.reason_code in (ReasonCode.PARSER_CRASH, ReasonCode.ADAPTER_CRASH):
+            return "File an IMPRINT issue with logs for the adapter crash."
+        elif self.disposition == FileDisposition.AMBIGUOUS:
+            return "Add a recognized file extension or standard language header/shebang."
+        elif self.disposition == FileDisposition.POLICY_EXCLUDED:
+            return "Review exclusion patterns if this file should be imprinted."
+        return "No action required."
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -72,6 +93,7 @@ class FileDiagnosticRecord:
             "size_bytes": self.size_bytes,
             "reason_code": self.reason_code.value if self.reason_code else None,
             "message": self.message,
+            "recommendation": self.effective_recommendation,
             "details": self.details,
         }
 
@@ -184,7 +206,27 @@ class DoctorReport:
     recommendations: list[str]
     health_status: str  # HEALTHY, PROJECT_ACTION_REQUIRED, COMPATIBILITY_GAP, IMPRINT_BUG_SUSPECTED
 
+    @property
+    def compatibility_gaps(self) -> int:
+        return self.compatibility_issues
+
+    @property
+    def unsupported_files(self) -> int:
+        return self.preflight.unsupported_count
+
     def to_dict(self) -> dict[str, Any]:
+        non_imprinted = [
+            {
+                "path": d.path,
+                "disposition": d.disposition.value,
+                "reason_code": d.reason_code.value,
+                "owner": d.owner.value,
+                "message": d.message,
+                "recommendation": d.effective_recommendation,
+            }
+            for d in self.preflight.diagnostics
+            if d.disposition != FileDisposition.IMPRINTED
+        ]
         return {
             "object_type": "imprint_doctor_report",
             "schema_version": "1",
@@ -197,6 +239,7 @@ class DoctorReport:
             },
             "root_cause_analysis": self.root_cause_analysis,
             "recommendations": self.recommendations,
+            "non_imprinted_files": non_imprinted,
             "preflight": self.preflight.to_dict(),
         }
 
@@ -221,6 +264,32 @@ class DoctorReport:
             f"Fully Imprinted:             {self.preflight.imprinted_count}/{self.preflight.eligible_count}",
             "",
         ]
+
+        # Detailed itemized explanation for non-imprinted files (excluding routine metadata unless flagged)
+        diagnosed_files = [
+            d for d in self.preflight.diagnostics
+            if d.disposition in (
+                FileDisposition.UNPROCESSABLE,
+                FileDisposition.UNSUPPORTED,
+                FileDisposition.AMBIGUOUS,
+                FileDisposition.POLICY_EXCLUDED,
+            ) or d.owner in (DiagnosticOwner.IMPRINT, DiagnosticOwner.COMPATIBILITY)
+        ]
+
+        if diagnosed_files:
+            lines.extend(["DIAGNOSED & NON-IMPRINTED FILES", "─" * 48])
+            for d in diagnosed_files[:20]:
+                lines.append(f"  • {d.path}")
+                lines.append(f"    Disposition:    {d.disposition.value.upper()}")
+                lines.append(f"    Reason Code:    {d.reason_code.value.upper()}")
+                lines.append(f"    Owner:          {d.owner.value.upper()}")
+                lines.append(f"    Message:        {d.message}")
+                if d.effective_recommendation:
+                    lines.append(f"    Recommendation: {d.effective_recommendation}")
+                lines.append("")
+            if len(diagnosed_files) > 20:
+                lines.append(f"  ... and {len(diagnosed_files) - 20} additional diagnosed files (run with --json).")
+                lines.append("")
 
         if self.root_cause_analysis:
             lines.extend(["DIAGNOSTIC ANALYSIS", "─" * 48])

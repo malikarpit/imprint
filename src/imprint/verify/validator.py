@@ -487,7 +487,24 @@ def verify_project(
         from imprint.preflight import PreflightAnalyzer
         analyzer = PreflightAnalyzer(project_root)
         prep = analyzer.analyze(max_files=5_000)
+        cov_status = (
+            "full"
+            if prep.eligible_coverage >= 1.0 and prep.discovery_coverage >= 1.0
+            else ("partial" if prep.eligible_coverage >= 1.0 else "degraded")
+        )
         cov_summary = {
+            "status": cov_status,
+            "discovery": round(prep.discovery_coverage, 4),
+            "eligible": round(prep.eligible_coverage, 4),
+            "full": round(prep.full_coverage, 4),
+            "total_files": prep.total_discovered,
+            "imprinted_files": prep.imprinted_count,
+            "metadata_files": prep.metadata_only_count,
+            "unsupported_files": prep.unsupported_count,
+            "unprocessable_files": prep.unprocessable_count,
+            "ambiguous_files": prep.ambiguous_count,
+            "policy_excluded_files": prep.excluded_count,
+            # Legacy backwards compatibility keys
             "total_discovered": prep.total_discovered,
             "eligible_count": prep.eligible_count,
             "imprinted_count": prep.imprinted_count,
