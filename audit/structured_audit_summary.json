@@ -1,0 +1,123 @@
+{
+  "audit_version": "1.0.0",
+  "generated_at_utc": "2026-09-05T18:15:00Z",
+  "framework": {
+    "name": "IMPRINT-1",
+    "title": "Personal Engineering Identity & Attribution Framework",
+    "version": "0.1.0",
+    "protocol": "IMPRINT-1",
+    "git": {
+      "branch": "main",
+      "tag": "v0.1.0",
+      "baseline_commit": "df370f3",
+      "latest_commit": "332a960",
+      "status": "clean"
+    },
+    "environment": {
+      "os": "macOS-27.0-arm64",
+      "python_version": "3.14.6",
+      "pytest_version": "9.1.1"
+    }
+  },
+  "test_execution_summary": {
+    "total_tests": 114,
+    "passed": 114,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percentage": 100.0,
+    "duration_seconds": 1.43,
+    "subsystem_breakdown": {
+      "unit": {
+        "tests": 55,
+        "status": "passed",
+        "scope": "Domain models, cryptography, canonicalization, markers, hashing, key derivation, registry"
+      },
+      "language_adapters": {
+        "tests": 8,
+        "status": "passed",
+        "scope": "Python, C, C++, JavaScript, TypeScript, HTML, CSS, SQL"
+      },
+      "integration": {
+        "tests": 6,
+        "status": "passed",
+        "scope": "CLI flows, Git dirty state capture, project init, registry CRUD, sign/verify roundtrips"
+      },
+      "e2e": {
+        "tests": 24,
+        "status": "passed",
+        "scope": "Full pipeline evidence persistence, provenance binding, lineage DAGs, multi-language markers, fingerprint resistance"
+      },
+      "security": {
+        "tests": 16,
+        "status": "passed",
+        "scope": "Manifest syntax/tampering, path traversal guards, symlink policies, canonicalization attacks, DAG cycle detection"
+      },
+      "attribution": {
+        "tests": 5,
+        "status": "passed",
+        "scope": "Separation of technical evidence from conclusions, non-claims boundary, confidence capping"
+      }
+    }
+  },
+  "code_coverage": {
+    "total_statements": 3685,
+    "missed_statements": 667,
+    "overall_coverage_percentage": 82.0,
+    "subsystem_coverage": {
+      "core": 90.0,
+      "crypto": 88.0,
+      "fingerprint": 89.0,
+      "verify": 85.0,
+      "markers": 75.0,
+      "registry": 78.0,
+      "languages": 91.0,
+      "formats": 81.0,
+      "integrations": 74.0,
+      "utils": 77.0,
+      "vault": 81.0,
+      "cli": 73.0
+    }
+  },
+  "release_verification": {
+    "status": "verified",
+    "artifacts": [
+      {
+        "filename": "imprint-0.1.0-py3-none-any.whl",
+        "format": "wheel",
+        "sha256": "e366b445b40c298733ff95db3014914f10409127e31dfaeba4455e438e4cfafd",
+        "checksum_verified": true
+      },
+      {
+        "filename": "imprint-0.1.0.tar.gz",
+        "format": "sdist",
+        "sha256": "1d03c5a1d63f8d88839509e555124cd50ccc695859a9c45c64871111b57878bf",
+        "checksum_verified": true
+      }
+    ]
+  },
+  "state_machine_compliance": {
+    "precedence_hierarchy": "modified > invalid > fully_verified / cryptographically_verified / partially_verified > evidence_present / inconclusive / unsupported",
+    "exit_code_contract": {
+      "0": "Verified / successful operation",
+      "1": "Verification failed (modified content or invalid state)",
+      "2": "Invalid CLI input",
+      "3": "Unsupported target/protocol",
+      "4": "Incomplete required evidence",
+      "5": "Internal error"
+    },
+    "invariants_verified": [
+      "Covered file content change cannot return fully_verified (always returns modified)",
+      "Failed/malformed signature cannot be rescued by marker/fingerprint similarity",
+      "Marker stripping degrades marker evidence gracefully without invalidating cryptographic proof",
+      "Fingerprint similarity scores report coverage and never claim human authorship",
+      "Lineage DAG cycle triggers invalid state with lineage_status=conflicting",
+      "Manifest reference path traversal escaping .imprint is strictly rejected as invalid"
+    ]
+  },
+  "non_claims": {
+    "cryptographic_signature": "Proves cryptographic endorsement of manifest bytes by private key; does not prove human authorship.",
+    "fingerprint_similarity": "Measures technical AST/structural/stylistic similarity; does not determine intent or ownership.",
+    "marker_presence": "Confirms presence of structured code identifiers; does not constitute proof of code origination."
+  }
+}

@@ -1,0 +1,554 @@
+================================================================================
+IMPRINT-1 TEST EXECUTION REPORT FOR AI AUDITING
+Generated At (UTC): 2026-09-05T18:10:06.136570+00:00
+Operating System: macOS-27.0-arm64-arm-64bit-Mach-O
+Python Version: 3.14.6 (/Users/arpit/projects/Imprint/IMPRINT/.venv/bin/python3)
+Repository Root: /Users/arpit/projects/Imprint/IMPRINT
+================================================================================
+
+================================================================================
+SECTION: Installed Environment Packages
+COMMAND: /Users/arpit/projects/Imprint/IMPRINT/.venv/bin/python3 -m pip list
+DURATION: 0.149s
+EXIT CODE: 0
+================================================================================
+
+[STDOUT]
+Package                   Version     Editable project location
+------------------------- ----------- -------------------------------------
+attrs                     26.1.0
+build                     1.6.0
+cffi                      2.1.1
+coverage                  7.16.0
+cryptography              50.0.1
+hatchling                 1.32.0
+imprint                   0.1.0       /Users/arpit/projects/Imprint/IMPRINT
+iniconfig                 2.3.0
+jsonschema                4.26.0
+jsonschema-specifications 2025.9.1
+packaging                 26.3
+pathspec                  1.1.1
+pip                       26.1.2
+pluggy                    1.6.0
+pycparser                 3.0
+Pygments                  2.21.0
+pyproject_hooks           1.2.0
+pytest                    9.1.1
+pytest-cov                7.1.0
+PyYAML                    6.0.3
+referencing               0.37.0
+rpds-py                   2026.6.3
+tomlkit                   0.15.1
+trove-classifiers         2026.6.1.19
+
+
+================================================================================
+SECTION: Full Pytest Test Suite (-vv)
+COMMAND: /Users/arpit/projects/Imprint/IMPRINT/.venv/bin/pytest tests/ -vv
+DURATION: 1.310s
+EXIT CODE: 0
+================================================================================
+
+[STDOUT]
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- /Users/arpit/projects/Imprint/IMPRINT/.venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/arpit/projects/Imprint/IMPRINT
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 114 items
+
+tests/attribution/test_attribution_separation.py::test_cryptographic_proof_stands_on_its_own PASSED [  0%]
+tests/attribution/test_attribution_separation.py::test_markers_and_fingerprints_never_upgrade_to_cryptographic_proof PASSED [  1%]
+tests/attribution/test_attribution_separation.py::test_failed_signature_is_never_rescued_by_similarity PASSED [  2%]
+tests/attribution/test_attribution_separation.py::test_low_coverage_caps_confidence PASSED [  3%]
+tests/attribution/test_attribution_separation.py::test_evidence_record_serializes_objective_facts PASSED [  4%]
+tests/e2e/test_fingerprint_e2e.py::test_fingerprint_exact_match PASSED   [  5%]
+tests/e2e/test_fingerprint_e2e.py::test_fingerprint_formatting_resistance PASSED [  6%]
+tests/e2e/test_fingerprint_e2e.py::test_fingerprint_refactoring_resistance PASSED [  7%]
+tests/e2e/test_fingerprint_e2e.py::test_fingerprint_ai_rewrite_boundary PASSED [  7%]
+tests/e2e/test_fingerprint_e2e.py::test_fingerprint_absent_references_reports_unavailable PASSED [  8%]
+tests/e2e/test_full_pipeline.py::test_full_pipeline_persists_and_verifies_evidence PASSED [  9%]
+tests/e2e/test_full_pipeline.py::test_marker_stripping_degrades_marker_evidence_and_preserves_tamper_detection PASSED [ 10%]
+tests/e2e/test_full_pipeline.py::test_conflicting_lineage_evidence_is_reported_without_becoming_authorship_claim PASSED [ 11%]
+tests/e2e/test_lineage.py::test_lineage_verified_on_clean_project PASSED [ 12%]
+tests/e2e/test_lineage.py::test_lineage_with_valid_edges_verifies PASSED [ 13%]
+tests/e2e/test_lineage.py::test_lineage_cycle_detection_fails_verification PASSED [ 14%]
+tests/e2e/test_lineage.py::test_lineage_self_loop_detected PASSED        [ 14%]
+tests/e2e/test_lineage.py::test_lineage_foreign_project_id_fails PASSED  [ 15%]
+tests/e2e/test_lineage.py::test_lineage_absent_references_reports_not_available PASSED [ 16%]
+tests/e2e/test_markers_e2e.py::test_markers_multi_language_detection PASSED [ 17%]
+tests/e2e/test_markers_e2e.py::test_marker_partial_removal_degrades_to_partial PASSED [ 18%]
+tests/e2e/test_markers_e2e.py::test_marker_full_stripping_degrades_to_absent PASSED [ 19%]
+tests/e2e/test_markers_e2e.py::test_marker_copy_attack_does_not_grant_authorship PASSED [ 20%]
+tests/e2e/test_markers_e2e.py::test_markers_absent_references_reports_not_available PASSED [ 21%]
+tests/e2e/test_provenance.py::test_provenance_verified_on_clean_project PASSED [ 21%]
+tests/e2e/test_provenance.py::test_provenance_mismatched_manifest_id_fails PASSED [ 22%]
+tests/e2e/test_provenance.py::test_provenance_mismatched_project_id_fails PASSED [ 23%]
+tests/e2e/test_provenance.py::test_provenance_corrupted_json_fails_gracefully PASSED [ 24%]
+tests/e2e/test_provenance.py::test_provenance_absent_references_reports_not_available PASSED [ 25%]
+tests/integration/test_cli.py::test_cli_version_info PASSED              [ 26%]
+tests/integration/test_cli.py::test_cli_e2e PASSED                       [ 27%]
+tests/integration/test_git.py::test_git_integration_in_repo PASSED       [ 28%]
+tests/integration/test_project_init.py::test_project_init_flow PASSED    [ 28%]
+tests/integration/test_registry.py::test_registry_project_crud PASSED    [ 29%]
+tests/integration/test_sign_verify.py::test_init_sign_verify_roundtrip PASSED [ 30%]
+tests/language/test_c.py::test_c_adapter_parsing PASSED                  [ 31%]
+tests/language/test_cpp.py::test_cpp_adapter_parsing PASSED              [ 32%]
+tests/language/test_css.py::test_css_adapter_parsing PASSED              [ 33%]
+tests/language/test_html.py::test_html_adapter_parsing PASSED            [ 34%]
+tests/language/test_javascript.py::test_js_adapter_parsing PASSED        [ 35%]
+tests/language/test_python.py::test_python_adapter_parsing PASSED        [ 35%]
+tests/language/test_sql.py::test_sql_adapter_parsing PASSED              [ 36%]
+tests/language/test_typescript.py::test_ts_adapter_parsing PASSED        [ 37%]
+tests/security/test_adversarial_manifest.py::test_malformed_manifest_syntax PASSED [ 38%]
+tests/security/test_adversarial_manifest.py::test_manifest_metadata_tampering_breaks_signature PASSED [ 39%]
+tests/security/test_adversarial_manifest.py::test_wrong_public_key_rejection PASSED [ 40%]
+tests/security/test_adversarial_manifest.py::test_signature_file_missing_results_in_partially_verified PASSED [ 41%]
+tests/security/test_adversarial_manifest.py::test_corrupted_signature_json PASSED [ 42%]
+tests/security/test_canonicalization_attacks.py::test_json_canonicalization_key_ordering_invariance PASSED [ 42%]
+tests/security/test_canonicalization_attacks.py::test_json_canonicalization_rejects_nan_and_infinity PASSED [ 43%]
+tests/security/test_canonicalization_attacks.py::test_json_canonicalization_nested_types PASSED [ 44%]
+tests/security/test_canonicalization_attacks.py::test_text_canonicalization_line_endings PASSED [ 45%]
+tests/security/test_canonicalization_attacks.py::test_text_canonicalization_terminal_newline_and_unicode_nfc PASSED [ 46%]
+tests/security/test_canonicalization_attacks.py::test_unicode_utf8_invariance PASSED [ 47%]
+tests/security/test_evidence_security.py::test_evidence_reference_cannot_escape_imprint_directory PASSED [ 48%]
+tests/security/test_evidence_security.py::test_lineage_cycle_is_conflicting_evidence PASSED [ 49%]
+tests/security/test_path_traversal.py::test_manifest_artifact_traversal_escapes_project_root PASSED [ 50%]
+tests/security/test_path_traversal.py::test_scanner_rejects_symlinks_by_default PASSED [ 50%]
+tests/security/test_path_traversal.py::test_evidence_nested_directory_traversal_rejected PASSED [ 51%]
+tests/unit/test_artifact.py::test_artifact_versioning PASSED             [ 52%]
+tests/unit/test_artifact.py::test_artifact_path_traversal_rejection PASSED [ 53%]
+tests/unit/test_artifact.py::test_artifact_self_referential_lineage_rejection PASSED [ 54%]
+tests/unit/test_cli_subcommands.py::test_cli_version_info PASSED         [ 55%]
+tests/unit/test_cli_subcommands.py::test_cli_key_commands PASSED         [ 56%]
+tests/unit/test_cli_subcommands.py::test_cli_identity_and_status PASSED  [ 57%]
+tests/unit/test_cli_subcommands.py::test_cli_full_project_workflow PASSED [ 57%]
+tests/unit/test_comprehensive.py::test_evidence_attribution_evaluation PASSED [ 58%]
+tests/unit/test_comprehensive.py::test_comparator_matching_and_mismatch PASSED [ 59%]
+tests/unit/test_comprehensive.py::test_version_registry_crud PASSED      [ 60%]
+tests/unit/test_comprehensive.py::test_formats_operations PASSED         [ 61%]
+tests/unit/test_comprehensive.py::test_vault_secrets_encryption PASSED   [ 62%]
+tests/unit/test_comprehensive.py::test_integrations PASSED               [ 63%]
+tests/unit/test_comprehensive.py::test_markers_specialized PASSED        [ 64%]
+tests/unit/test_comprehensive.py::test_fingerprint_modules PASSED        [ 64%]
+tests/unit/test_crypto_keys.py::test_key_record_validation PASSED        [ 65%]
+tests/unit/test_crypto_keys.py::test_keystore_lifecycle_transitions PASSED [ 66%]
+tests/unit/test_derivation.py::test_hmac_derivation PASSED               [ 67%]
+tests/unit/test_derivation.py::test_derived_id_generation PASSED         [ 68%]
+tests/unit/test_fingerprint.py::test_python_fingerprint_extraction PASSED [ 69%]
+tests/unit/test_fingerprint.py::test_fingerprint_scoring_identical PASSED [ 70%]
+tests/unit/test_hashing.py::test_crypto_test_vectors PASSED              [ 71%]
+tests/unit/test_hashing.py::test_verify_digest PASSED                    [ 71%]
+tests/unit/test_identity.py::test_generate_and_validate_id PASSED        [ 72%]
+tests/unit/test_identity.py::test_invalid_ids PASSED                     [ 73%]
+tests/unit/test_identity.py::test_identity_vectors PASSED                [ 74%]
+tests/unit/test_identity.py::test_root_and_master_identity PASSED        [ 75%]
+tests/unit/test_lineage_graph.py::test_lineage_edge_creation PASSED      [ 76%]
+tests/unit/test_lineage_graph.py::test_lineage_self_loop_rejection PASSED [ 77%]
+tests/unit/test_lineage_graph.py::test_lineage_graph_dag_and_cycle_detection PASSED [ 78%]
+tests/unit/test_manifest.py::test_manifest_creation PASSED               [ 78%]
+tests/unit/test_manifest.py::test_duplicate_artifact_binding_rejection PASSED [ 79%]
+tests/unit/test_marker_carriers.py::test_comment_carrier PASSED          [ 80%]
+tests/unit/test_marker_carriers.py::test_html_metadata_carrier PASSED    [ 81%]
+tests/unit/test_marker_carriers.py::test_json_metadata_carrier PASSED    [ 82%]
+tests/unit/test_markers.py::test_marker_injection_and_extraction PASSED  [ 83%]
+tests/unit/test_markers.py::test_marker_stripping PASSED                 [ 84%]
+tests/unit/test_project.py::test_project_creation_and_rename PASSED      [ 85%]
+tests/unit/test_project.py::test_project_contributors PASSED             [ 85%]
+tests/unit/test_scanner_validator.py::test_scan_project_and_discover PASSED [ 86%]
+tests/unit/test_scanner_validator.py::test_verify_project_roundtrip PASSED [ 87%]
+tests/unit/test_security.py::test_path_traversal_rejection PASSED        [ 88%]
+tests/unit/test_security.py::test_lineage_cycle_guard PASSED             [ 89%]
+tests/unit/test_signing.py::test_ed25519_sign_and_verify PASSED          [ 90%]
+tests/unit/test_signing.py::test_signature_object_roundtrip PASSED       [ 91%]
+tests/unit/test_utils.py::test_paths_utilities PASSED                    [ 92%]
+tests/unit/test_utils.py::test_encoding_utilities PASSED                 [ 92%]
+tests/unit/test_utils.py::test_time_utilities PASSED                     [ 93%]
+tests/unit/test_utils.py::test_platform_utilities PASSED                 [ 94%]
+tests/unit/test_utils.py::test_files_utilities PASSED                    [ 95%]
+tests/unit/test_utils.py::test_logging_utilities PASSED                  [ 96%]
+tests/unit/test_vault_keychain.py::test_vault_storage_crud PASSED        [ 97%]
+tests/unit/test_vault_keychain.py::test_encrypted_file_provider PASSED   [ 98%]
+tests/unit/test_verification.py::test_verify_signature_valid PASSED      [ 99%]
+tests/unit/test_verification.py::test_verify_signature_tampered PASSED   [100%]
+
+============================= 114 passed in 1.16s ==============================
+
+
+================================================================================
+SECTION: Code Coverage Breakdown (term-missing)
+COMMAND: /Users/arpit/projects/Imprint/IMPRINT/.venv/bin/pytest tests/ --cov=src/imprint --cov-report=term-missing
+DURATION: 1.633s
+EXIT CODE: 0
+================================================================================
+
+[STDOUT]
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/arpit/projects/Imprint/IMPRINT
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 114 items
+
+tests/attribution/test_attribution_separation.py .....                   [  4%]
+tests/e2e/test_fingerprint_e2e.py .....                                  [  8%]
+tests/e2e/test_full_pipeline.py ...                                      [ 11%]
+tests/e2e/test_lineage.py ......                                         [ 16%]
+tests/e2e/test_markers_e2e.py .....                                      [ 21%]
+tests/e2e/test_provenance.py .....                                       [ 25%]
+tests/integration/test_cli.py ..                                         [ 27%]
+tests/integration/test_git.py .                                          [ 28%]
+tests/integration/test_project_init.py .                                 [ 28%]
+tests/integration/test_registry.py .                                     [ 29%]
+tests/integration/test_sign_verify.py .                                  [ 30%]
+tests/language/test_c.py .                                               [ 31%]
+tests/language/test_cpp.py .                                             [ 32%]
+tests/language/test_css.py .                                             [ 33%]
+tests/language/test_html.py .                                            [ 34%]
+tests/language/test_javascript.py .                                      [ 35%]
+tests/language/test_python.py .                                          [ 35%]
+tests/language/test_sql.py .                                             [ 36%]
+tests/language/test_typescript.py .                                      [ 37%]
+tests/security/test_adversarial_manifest.py .....                        [ 42%]
+tests/security/test_canonicalization_attacks.py ......                   [ 47%]
+tests/security/test_evidence_security.py ..                              [ 49%]
+tests/security/test_path_traversal.py ...                                [ 51%]
+tests/unit/test_artifact.py ...                                          [ 54%]
+tests/unit/test_cli_subcommands.py ....                                  [ 57%]
+tests/unit/test_comprehensive.py ........                                [ 64%]
+tests/unit/test_crypto_keys.py ..                                        [ 66%]
+tests/unit/test_derivation.py ..                                         [ 68%]
+tests/unit/test_fingerprint.py ..                                        [ 70%]
+tests/unit/test_hashing.py ..                                            [ 71%]
+tests/unit/test_identity.py ....                                         [ 75%]
+tests/unit/test_lineage_graph.py ...                                     [ 78%]
+tests/unit/test_manifest.py ..                                           [ 79%]
+tests/unit/test_marker_carriers.py ...                                   [ 82%]
+tests/unit/test_markers.py ..                                            [ 84%]
+tests/unit/test_project.py ..                                            [ 85%]
+tests/unit/test_scanner_validator.py ..                                  [ 87%]
+tests/unit/test_security.py ..                                           [ 89%]
+tests/unit/test_signing.py ..                                            [ 91%]
+tests/unit/test_utils.py ......                                          [ 96%]
+tests/unit/test_vault_keychain.py ..                                     [ 98%]
+tests/unit/test_verification.py ..                                       [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.6-final-0 _______________
+
+Name                                     Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------
+src/imprint/__init__.py                      3      0   100%
+src/imprint/__main__.py                      4      4     0%   3-7
+src/imprint/cli/__init__.py                  0      0   100%
+src/imprint/cli/config.py                    7      7     0%   6-17
+src/imprint/cli/fingerprint.py              11     11     0%   6-27
+src/imprint/cli/init.py                     36      2    94%   30, 50
+src/imprint/cli/inspect.py                  24     24     0%   6-40
+src/imprint/cli/key.py                      20     20     0%   6-40
+src/imprint/cli/main.py                    387     62    84%   120-121, 145-152, 176-179, 196, 266-267, 308, 325-326, 332-335, 378, 398, 405, 409-412, 439-440, 451, 477-478, 483, 500, 513-515, 518, 529-541, 544-545, 552, 559-560, 587, 618, 635, 643
+src/imprint/cli/project.py                  12     12     0%   6-22
+src/imprint/cli/scan.py                     23     23     0%   6-41
+src/imprint/cli/sign.py                     44      8    82%   32, 36, 43, 55-56, 67-70
+src/imprint/cli/status.py                   11     11     0%   6-26
+src/imprint/cli/verify.py                    7      0   100%
+src/imprint/core/__init__.py                 8      0   100%
+src/imprint/core/artifact.py               103     10    90%   95, 130, 135, 171, 176-177, 185-190
+src/imprint/core/exceptions.py              17      0   100%
+src/imprint/core/file_id.py                 25      2    92%   55, 62
+src/imprint/core/identity.py               146     15    90%   34, 36, 40, 121-125, 192-193, 222, 224, 226, 228, 257
+src/imprint/core/manifest.py                92      9    90%   90, 95, 137, 141, 159-166
+src/imprint/core/marker_id.py                6      6     0%   6-18
+src/imprint/core/policy.py                  51      7    86%   160-161, 173-177
+src/imprint/core/project.py                 63      7    89%   43, 45, 92, 107, 111, 118-119
+src/imprint/crypto/__init__.py               7      0   100%
+src/imprint/crypto/canonicalization.py      42      2    95%   54, 66
+src/imprint/crypto/derivation.py            36      5    86%   55, 57, 59, 86, 94
+src/imprint/crypto/fingerprints.py           8      0   100%
+src/imprint/crypto/hashing.py               42      6    86%   51-52, 60-61, 67, 72
+src/imprint/crypto/keys.py                  75     13    83%   59, 75, 81, 94-101, 107, 137
+src/imprint/crypto/signing.py               70      4    94%   79-80, 131, 242
+src/imprint/crypto/verification.py          85     14    84%   61, 99-100, 107, 116, 126-130, 132, 146, 162-163
+src/imprint/fingerprint/__init__.py          4      0   100%
+src/imprint/fingerprint/engine.py           28      2    93%   41-42
+src/imprint/fingerprint/extractor.py        44      0   100%
+src/imprint/fingerprint/model.py            60      3    95%   52, 64, 97
+src/imprint/fingerprint/normalizer.py       46      8    83%   42-49, 71-72
+src/imprint/fingerprint/scoring.py          80     14    82%   29, 31, 33, 36, 43-45, 84-86, 106, 114, 121-122
+src/imprint/fingerprint/semantic.py         30      6    80%   52-54, 57-68
+src/imprint/fingerprint/structural.py       28      2    93%   72-73
+src/imprint/fingerprint/stylistic.py        32      2    94%   28, 35
+src/imprint/formats/__init__.py              4      0   100%
+src/imprint/formats/json.py                 16      5    69%   13, 15-19
+src/imprint/formats/markdown.py              8      1    88%   15
+src/imprint/formats/text.py                  5      1    80%   12
+src/imprint/formats/toml.py                 11      2    82%   13, 15
+src/imprint/formats/xml.py                  17      4    76%   17, 21-23
+src/imprint/formats/yaml.py                 21      6    71%   10-11, 17, 20, 22, 33
+src/imprint/integrations/__init__.py         2      0   100%
+src/imprint/integrations/ci.py              21      3    86%   31, 42, 53
+src/imprint/integrations/docker.py          14      4    71%   15-21
+src/imprint/integrations/git.py             53     17    68%   47-52, 56-60, 68-69, 73-74, 78-79
+src/imprint/integrations/github.py           4      0   100%
+src/imprint/integrations/releases.py         8      8     0%   3-15
+src/imprint/languages/__init__.py            3      0   100%
+src/imprint/languages/base.py               90      9    90%   138, 150, 157, 168, 179, 182, 185, 192, 208
+src/imprint/languages/c.py                  27      2    93%   24, 32
+src/imprint/languages/cpp.py                23      7    70%   25-37
+src/imprint/languages/css.py                23      2    91%   22, 29
+src/imprint/languages/html.py               23      2    91%   22, 29
+src/imprint/languages/javascript.py         27      2    93%   24, 32
+src/imprint/languages/python.py            101     17    83%   35, 50, 59-60, 74-75, 85-86, 96-97, 103, 115-116, 144-145, 168-169
+src/imprint/languages/registry.py           42      2    95%   42, 46
+src/imprint/languages/sql.py                26      2    92%   23, 30
+src/imprint/languages/typescript.py          9      0   100%
+src/imprint/markers/__init__.py              5      0   100%
+src/imprint/markers/carriers.py             77     10    87%   57, 86, 102, 106, 130, 136-137, 140, 144, 149
+src/imprint/markers/engine.py               56     12    79%   55-56, 70-71, 92, 106, 119-120, 123, 126-128
+src/imprint/markers/metadata.py             22      9    59%   42-58
+src/imprint/markers/placement.py            29     20    31%   18-25, 39-59, 71-76
+src/imprint/markers/rules.py                39      0   100%
+src/imprint/markers/structural.py           12      0   100%
+src/imprint/markers/visible.py              16      2    88%   53-54
+src/imprint/registry/__init__.py             5      0   100%
+src/imprint/registry/history.py             31     21    32%   19, 23-28, 32-45, 49
+src/imprint/registry/identities.py          32     15    53%   21, 26, 32-35, 38, 43, 49-52, 55, 59, 70
+src/imprint/registry/lineage.py             59      2    97%   43, 45
+src/imprint/registry/projects.py            19      2    89%   30-31
+src/imprint/registry/versions.py            49     10    80%   66, 72-75, 78, 90-91, 94, 98
+src/imprint/utils/__init__.py                0      0   100%
+src/imprint/utils/encoding.py               32     12    62%   22-23, 36-37, 42, 47-50, 57-58, 63
+src/imprint/utils/files.py                  27      5    81%   31-34, 50
+src/imprint/utils/logging.py                25      8    68%   29-37
+src/imprint/utils/paths.py                  31      6    81%   28, 52-53, 61-62, 82
+src/imprint/utils/platform.py               33      9    73%   21, 25, 47-52, 58, 61
+src/imprint/utils/time.py                   20      4    80%   22, 36-37, 39
+src/imprint/vault/__init__.py                4      0   100%
+src/imprint/vault/keychain.py               68     19    72%   129-135, 138-140, 143-148, 151-154, 157, 160
+src/imprint/vault/secrets.py                48      5    90%   40, 42, 66, 71, 74
+src/imprint/vault/storage.py                59     12    80%   33, 39, 43, 56-60, 68, 83-84, 100
+src/imprint/verify/__init__.py               4      0   100%
+src/imprint/verify/attribution.py          101      8    92%   113, 141-143, 156-160
+src/imprint/verify/comparator.py            70     18    74%   45, 73-83, 87-99, 129-141, 148-151
+src/imprint/verify/report.py                68      6    91%   117-136
+src/imprint/verify/scanner.py               50      9    82%   52, 57-58, 61, 65, 70-72, 85, 88
+src/imprint/verify/validator.py            195     26    87%   128-129, 138-140, 156-158, 180, 190, 227-228, 237-239, 272-275, 279-280, 294, 301-302, 319, 323
+src/imprint/version.py                       4      0   100%
+----------------------------------------------------------------------
+TOTAL                                     3685    667    82%
+============================= 114 passed in 1.40s ==============================
+
+
+================================================================================
+SECTION: Test Execution Durations
+COMMAND: /Users/arpit/projects/Imprint/IMPRINT/.venv/bin/pytest tests/ --durations=20
+DURATION: 1.297s
+EXIT CODE: 0
+================================================================================
+
+[STDOUT]
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/arpit/projects/Imprint/IMPRINT
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 114 items
+
+tests/attribution/test_attribution_separation.py .....                   [  4%]
+tests/e2e/test_fingerprint_e2e.py .....                                  [  8%]
+tests/e2e/test_full_pipeline.py ...                                      [ 11%]
+tests/e2e/test_lineage.py ......                                         [ 16%]
+tests/e2e/test_markers_e2e.py .....                                      [ 21%]
+tests/e2e/test_provenance.py .....                                       [ 25%]
+tests/integration/test_cli.py ..                                         [ 27%]
+tests/integration/test_git.py .                                          [ 28%]
+tests/integration/test_project_init.py .                                 [ 28%]
+tests/integration/test_registry.py .                                     [ 29%]
+tests/integration/test_sign_verify.py .                                  [ 30%]
+tests/language/test_c.py .                                               [ 31%]
+tests/language/test_cpp.py .                                             [ 32%]
+tests/language/test_css.py .                                             [ 33%]
+tests/language/test_html.py .                                            [ 34%]
+tests/language/test_javascript.py .                                      [ 35%]
+tests/language/test_python.py .                                          [ 35%]
+tests/language/test_sql.py .                                             [ 36%]
+tests/language/test_typescript.py .                                      [ 37%]
+tests/security/test_adversarial_manifest.py .....                        [ 42%]
+tests/security/test_canonicalization_attacks.py ......                   [ 47%]
+tests/security/test_evidence_security.py ..                              [ 49%]
+tests/security/test_path_traversal.py ...                                [ 51%]
+tests/unit/test_artifact.py ...                                          [ 54%]
+tests/unit/test_cli_subcommands.py ....                                  [ 57%]
+tests/unit/test_comprehensive.py ........                                [ 64%]
+tests/unit/test_crypto_keys.py ..                                        [ 66%]
+tests/unit/test_derivation.py ..                                         [ 68%]
+tests/unit/test_fingerprint.py ..                                        [ 70%]
+tests/unit/test_hashing.py ..                                            [ 71%]
+tests/unit/test_identity.py ....                                         [ 75%]
+tests/unit/test_lineage_graph.py ...                                     [ 78%]
+tests/unit/test_manifest.py ..                                           [ 79%]
+tests/unit/test_marker_carriers.py ...                                   [ 82%]
+tests/unit/test_markers.py ..                                            [ 84%]
+tests/unit/test_project.py ..                                            [ 85%]
+tests/unit/test_scanner_validator.py ..                                  [ 87%]
+tests/unit/test_security.py ..                                           [ 89%]
+tests/unit/test_signing.py ..                                            [ 91%]
+tests/unit/test_utils.py ......                                          [ 96%]
+tests/unit/test_vault_keychain.py ..                                     [ 98%]
+tests/unit/test_verification.py ..                                       [100%]
+
+============================= slowest 20 durations =============================
+0.39s call     tests/unit/test_comprehensive.py::test_vault_secrets_encryption
+0.26s call     tests/unit/test_vault_keychain.py::test_encrypted_file_provider
+0.06s call     tests/integration/test_git.py::test_git_integration_in_repo
+0.02s call     tests/unit/test_cli_subcommands.py::test_cli_full_project_workflow
+0.01s call     tests/e2e/test_markers_e2e.py::test_marker_copy_attack_does_not_grant_authorship
+0.01s call     tests/integration/test_cli.py::test_cli_e2e
+0.01s call     tests/e2e/test_fingerprint_e2e.py::test_fingerprint_exact_match
+0.01s call     tests/security/test_evidence_security.py::test_evidence_reference_cannot_escape_imprint_directory
+0.01s call     tests/e2e/test_markers_e2e.py::test_marker_full_stripping_degrades_to_absent
+0.01s call     tests/e2e/test_full_pipeline.py::test_conflicting_lineage_evidence_is_reported_without_becoming_authorship_claim
+0.01s call     tests/e2e/test_provenance.py::test_provenance_absent_references_reports_not_available
+0.01s call     tests/e2e/test_markers_e2e.py::test_marker_partial_removal_degrades_to_partial
+0.01s call     tests/e2e/test_markers_e2e.py::test_markers_multi_language_detection
+0.01s call     tests/e2e/test_provenance.py::test_provenance_corrupted_json_fails_gracefully
+0.01s call     tests/security/test_evidence_security.py::test_lineage_cycle_is_conflicting_evidence
+0.01s call     tests/security/test_adversarial_manifest.py::test_manifest_metadata_tampering_breaks_signature
+0.01s call     tests/e2e/test_lineage.py::test_lineage_with_valid_edges_verifies
+0.01s call     tests/e2e/test_full_pipeline.py::test_full_pipeline_persists_and_verifies_evidence
+0.01s call     tests/security/test_adversarial_manifest.py::test_wrong_public_key_rejection
+0.01s call     tests/e2e/test_provenance.py::test_provenance_verified_on_clean_project
+============================= 114 passed in 1.14s ==============================
+
+
+================================================================================
+SECTION: Release Packaging Automation
+COMMAND: /Users/arpit/projects/Imprint/IMPRINT/.venv/bin/python3 tools/release/package.py
+DURATION: 1.526s
+EXIT CODE: 0
+================================================================================
+
+[STDOUT]
+Successfully built imprint-0.1.0.tar.gz and imprint-0.1.0-py3-none-any.whl
+Step 1: Building distribution artifacts...
+Step 2: Generating SHA-256 checksums...
+  imprint-0.1.0-py3-none-any.whl: e366b445b40c298733ff95db3014914f10409127e31dfaeba4455e438e4cfafd
+  imprint-0.1.0.tar.gz: 1d03c5a1d63f8d88839509e555124cd50ccc695859a9c45c64871111b57878bf
+
+Packaging complete. Checksums written to: /Users/arpit/projects/Imprint/IMPRINT/dist/SHA256SUMS
+
+[STDERR]
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - hatchling
+* Getting build dependencies for sdist...
+* Installed build dependency versions:
+  - hatchling==1.32.0
+* Building sdist...
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - hatchling
+* Getting build dependencies for wheel...
+* Installed build dependency versions:
+  - hatchling==1.32.0
+* Building wheel...
+
+
+================================================================================
+SECTION: Release Checksum Verification
+COMMAND: /Users/arpit/projects/Imprint/IMPRINT/.venv/bin/python3 tools/release/verify-release.py
+DURATION: 0.025s
+EXIT CODE: 0
+================================================================================
+
+[STDOUT]
+Verifying release distribution checksums...
+  [OK] imprint-0.1.0-py3-none-any.whl matches expected SHA-256
+  [OK] imprint-0.1.0.tar.gz matches expected SHA-256
+
+All release artifacts successfully verified.
+
+
+================================================================================
+SECTION: Synthetic Multi-Language Project E2E Verification
+TARGET: /var/folders/vt/scftdly545l49g8xn0046sxh0000gn/T/tmptojaem7r/synth_project
+EXIT CODE: 0
+================================================================================
+
+[STDOUT]
+{
+  "object_type": "imprint_verification_result",
+  "schema_version": "1",
+  "result_id": "IMPRINT-VR-8JQo_G2SOvkFcEA8Peh_Vg",
+  "scope": "project",
+  "overall_state": "fully_verified",
+  "project_id": "IMPRINT-P-Vem9hjit94Q_jH_Vo8kn6A",
+  "cryptographic": {
+    "status": "verified"
+  },
+  "integrity": {
+    "status": "match",
+    "expected": 8,
+    "checked": 8,
+    "matching": 8,
+    "modified": 0,
+    "missing": 0,
+    "extra": 0
+  },
+  "provenance": {
+    "status": "verified"
+  },
+  "lineage": {
+    "status": "verified"
+  },
+  "markers": {
+    "status": "unknown"
+  },
+  "fingerprint": {
+    "status": "match",
+    "similarity": 1.0,
+    "coverage": 1.0
+  },
+  "attribution": {
+    "evidence_level": "none",
+    "confidence": "low"
+  },
+  "conflicts": [],
+  "limitations": []
+}
+
+
+================================================================================
+SECTION: Adversarial Tamper Security Verification
+Authentic Exit Code: 0
+Tampered Exit Code (Expected Failure): 1
+================================================================================
+
+[AUTHENTIC RUN OUTPUT]
+Verification Result: IMPRINT-VR-5BCOWI8NCMLxNXrUxks7jA
+  Scope:          project
+  Overall:        FULLY_VERIFIED
+  Cryptographic:  verified
+  Integrity:      match (8/8 matching)
+  Provenance:     verified
+  Lineage:        verified
+  Markers:        unknown
+  Fingerprint:    match (similarity=1.00)
+  Evidence Level: none
+  Confidence:     low
+
+
+[TAMPERED RUN OUTPUT]
+Verification Result: IMPRINT-VR-r528B7quVdPPXSxBG_8TKg
+  Scope:          project
+  Overall:        MODIFIED
+  Cryptographic:  verified
+  Integrity:      mismatch (7/8 matching)
+  Provenance:     verified
+  Lineage:        verified
+  Markers:        unknown
+  Fingerprint:    partial_match (similarity=0.82)
+  Evidence Level: none
+  Confidence:     low
