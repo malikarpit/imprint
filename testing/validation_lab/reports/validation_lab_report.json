@@ -1,0 +1,1306 @@
+{
+  "lab_name": "IMPRINT Validation Laboratory",
+  "imprint_version": "0.2.0",
+  "timestamp": "2026-09-05T19:06:17.042955+00:00",
+  "total_scenarios": 26,
+  "passed_scenarios": 26,
+  "failed_scenarios": 0,
+  "pass_rate_percent": 100.0,
+  "total_duration_s": 0.573,
+  "category_summary": {
+    "clean": {
+      "total": 1,
+      "passed": 1
+    },
+    "integrity": {
+      "total": 8,
+      "passed": 8
+    },
+    "canonicalization": {
+      "total": 3,
+      "passed": 3
+    },
+    "markers": {
+      "total": 4,
+      "passed": 4
+    },
+    "provenance": {
+      "total": 2,
+      "passed": 2
+    },
+    "lineage": {
+      "total": 2,
+      "passed": 2
+    },
+    "crypto": {
+      "total": 3,
+      "passed": 3
+    },
+    "compound": {
+      "total": 1,
+      "passed": 1
+    },
+    "filesystem": {
+      "total": 2,
+      "passed": 2
+    }
+  },
+  "preflight_summary": {
+    "object_type": "imprint_preflight_report",
+    "schema_version": "1",
+    "project_root": "/private/var/folders/vt/scftdly545l49g8xn0046sxh0000gn/T/imprint_lab_3p75hobt/baseline_polyglot",
+    "project_name": "baseline_polyglot",
+    "timestamp": "2026-09-05T19:06:17.049911+00:00",
+    "summary": {
+      "total_discovered": 21,
+      "eligible_count": 13,
+      "imprinted_count": 13,
+      "metadata_only_count": 6,
+      "excluded_count": 0,
+      "unsupported_count": 2,
+      "unprocessable_count": 0,
+      "ambiguous_count": 0
+    },
+    "coverage": {
+      "discovery_coverage": 0.9047619047619048,
+      "eligible_coverage": 1.0,
+      "full_coverage": 0.9047619047619048
+    },
+    "compatibility_status": "partially_compatible",
+    "language_breakdown": {
+      "html": {
+        "count": 1,
+        "supported": true,
+        "files": [
+          "public/index.html"
+        ]
+      },
+      "css": {
+        "count": 1,
+        "supported": true,
+        "files": [
+          "public/style.css"
+        ]
+      },
+      "go": {
+        "count": 1,
+        "supported": false,
+        "files": [
+          "scripts/helper.go"
+        ]
+      },
+      "sql": {
+        "count": 1,
+        "supported": true,
+        "files": [
+          "db/schema.sql"
+        ]
+      },
+      "typescript": {
+        "count": 2,
+        "supported": true,
+        "files": [
+          "src/frontend_ts/app.ts",
+          "src/frontend_ts/types.ts"
+        ]
+      },
+      "python": {
+        "count": 3,
+        "supported": true,
+        "files": [
+          "src/python_pkg/service.py",
+          "src/python_pkg/__init__.py",
+          "src/python_pkg/math_ops.py"
+        ]
+      },
+      "cpp": {
+        "count": 2,
+        "supported": true,
+        "files": [
+          "src/native_cpp/matrix.hpp",
+          "src/native_cpp/matrix.cpp"
+        ]
+      },
+      "c": {
+        "count": 2,
+        "supported": true,
+        "files": [
+          "src/native_c/fast_ops.h",
+          "src/native_c/fast_ops.c"
+        ]
+      },
+      "javascript": {
+        "count": 1,
+        "supported": true,
+        "files": [
+          "src/frontend_js/client.js"
+        ]
+      }
+    },
+    "warnings": [
+      {
+        "path": "scripts/helper.go",
+        "owner": "compatibility",
+        "reason": "NO_ADAPTER",
+        "message": "Language 'Go' is recognized, but no Tier-1 adapter is registered."
+      },
+      {
+        "path": "assets/logo.png",
+        "owner": "compatibility",
+        "reason": "BINARY_UNSUPPORTED",
+        "message": "Binary format '.png' is not supported for AST analysis."
+      }
+    ],
+    "diagnostics": [
+      {
+        "path": "LICENSE",
+        "disposition": "metadata_only",
+        "owner": "project",
+        "capability_level": 2,
+        "language_id": null,
+        "adapter_id": null,
+        "file_type": "license",
+        "size_bytes": 623,
+        "reason_code": "METADATA_ONLY_FORMAT",
+        "message": "Structured format 'license' covered by metadata and content digest.",
+        "details": {}
+      },
+      {
+        "path": "config.yaml",
+        "disposition": "metadata_only",
+        "owner": "project",
+        "capability_level": 2,
+        "language_id": null,
+        "adapter_id": null,
+        "file_type": "yaml",
+        "size_bytes": 65,
+        "reason_code": "METADATA_ONLY_FORMAT",
+        "message": "Structured format 'yaml' covered by metadata and content digest.",
+        "details": {}
+      },
+      {
+        "path": "README.md",
+        "disposition": "metadata_only",
+        "owner": "project",
+        "capability_level": 2,
+        "language_id": null,
+        "adapter_id": null,
+        "file_type": "md",
+        "size_bytes": 222,
+        "reason_code": "METADATA_ONLY_FORMAT",
+        "message": "Structured format 'md' covered by metadata and content digest.",
+        "details": {}
+      },
+      {
+        "path": "package.json",
+        "disposition": "metadata_only",
+        "owner": "project",
+        "capability_level": 2,
+        "language_id": null,
+        "adapter_id": null,
+        "file_type": "json",
+        "size_bytes": 120,
+        "reason_code": "METADATA_ONLY_FORMAT",
+        "message": "Structured format 'json' covered by metadata and content digest.",
+        "details": {}
+      },
+      {
+        "path": "settings.toml",
+        "disposition": "metadata_only",
+        "owner": "project",
+        "capability_level": 2,
+        "language_id": null,
+        "adapter_id": null,
+        "file_type": "toml",
+        "size_bytes": 109,
+        "reason_code": "METADATA_ONLY_FORMAT",
+        "message": "Structured format 'toml' covered by metadata and content digest.",
+        "details": {}
+      },
+      {
+        "path": "public/index.html",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "html",
+        "adapter_id": "html_adapter",
+        "file_type": "html",
+        "size_bytes": 436,
+        "reason_code": null,
+        "message": "Eligible for full imprint as html source.",
+        "details": {}
+      },
+      {
+        "path": "public/style.css",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "css",
+        "adapter_id": "css_adapter",
+        "file_type": "css",
+        "size_bytes": 355,
+        "reason_code": null,
+        "message": "Eligible for full imprint as css source.",
+        "details": {}
+      },
+      {
+        "path": "scripts/helper.go",
+        "disposition": "unsupported",
+        "owner": "compatibility",
+        "capability_level": 1,
+        "language_id": "go",
+        "adapter_id": null,
+        "file_type": "go",
+        "size_bytes": 83,
+        "reason_code": "NO_ADAPTER",
+        "message": "Language 'Go' is recognized, but no Tier-1 adapter is registered.",
+        "details": {}
+      },
+      {
+        "path": "db/schema.sql",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "sql",
+        "adapter_id": "sql_adapter",
+        "file_type": "sql",
+        "size_bytes": 536,
+        "reason_code": null,
+        "message": "Eligible for full imprint as sql source.",
+        "details": {}
+      },
+      {
+        "path": "data/records.csv",
+        "disposition": "metadata_only",
+        "owner": "project",
+        "capability_level": 2,
+        "language_id": null,
+        "adapter_id": null,
+        "file_type": "csv",
+        "size_bytes": 53,
+        "reason_code": "METADATA_ONLY_FORMAT",
+        "message": "Structured format 'csv' covered by metadata and content digest.",
+        "details": {}
+      },
+      {
+        "path": "assets/logo.png",
+        "disposition": "unsupported",
+        "owner": "compatibility",
+        "capability_level": 1,
+        "language_id": null,
+        "adapter_id": null,
+        "file_type": "binary",
+        "size_bytes": 67,
+        "reason_code": "BINARY_UNSUPPORTED",
+        "message": "Binary format '.png' is not supported for AST analysis.",
+        "details": {}
+      },
+      {
+        "path": "src/frontend_ts/app.ts",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "typescript",
+        "adapter_id": "typescript_adapter",
+        "file_type": "ts",
+        "size_bytes": 217,
+        "reason_code": null,
+        "message": "Eligible for full imprint as typescript source.",
+        "details": {}
+      },
+      {
+        "path": "src/frontend_ts/types.ts",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "typescript",
+        "adapter_id": "typescript_adapter",
+        "file_type": "ts",
+        "size_bytes": 191,
+        "reason_code": null,
+        "message": "Eligible for full imprint as typescript source.",
+        "details": {}
+      },
+      {
+        "path": "src/python_pkg/service.py",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "python",
+        "adapter_id": "python_adapter",
+        "file_type": "py",
+        "size_bytes": 329,
+        "reason_code": null,
+        "message": "Eligible for full imprint as python source.",
+        "details": {}
+      },
+      {
+        "path": "src/python_pkg/__init__.py",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "python",
+        "adapter_id": "python_adapter",
+        "file_type": "py",
+        "size_bytes": 54,
+        "reason_code": null,
+        "message": "Eligible for full imprint as python source.",
+        "details": {}
+      },
+      {
+        "path": "src/python_pkg/math_ops.py",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "python",
+        "adapter_id": "python_adapter",
+        "file_type": "py",
+        "size_bytes": 630,
+        "reason_code": null,
+        "message": "Eligible for full imprint as python source.",
+        "details": {}
+      },
+      {
+        "path": "src/native_cpp/matrix.hpp",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "cpp",
+        "adapter_id": "cpp_adapter",
+        "file_type": "hpp",
+        "size_bytes": 508,
+        "reason_code": null,
+        "message": "Eligible for full imprint as cpp source.",
+        "details": {}
+      },
+      {
+        "path": "src/native_cpp/matrix.cpp",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "cpp",
+        "adapter_id": "cpp_adapter",
+        "file_type": "cpp",
+        "size_bytes": 199,
+        "reason_code": null,
+        "message": "Eligible for full imprint as cpp source.",
+        "details": {}
+      },
+      {
+        "path": "src/native_c/fast_ops.h",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "c",
+        "adapter_id": "c_adapter",
+        "file_type": "h",
+        "size_bytes": 216,
+        "reason_code": null,
+        "message": "Eligible for full imprint as c source.",
+        "details": {}
+      },
+      {
+        "path": "src/native_c/fast_ops.c",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "c",
+        "adapter_id": "c_adapter",
+        "file_type": "c",
+        "size_bytes": 349,
+        "reason_code": null,
+        "message": "Eligible for full imprint as c source.",
+        "details": {}
+      },
+      {
+        "path": "src/frontend_js/client.js",
+        "disposition": "imprinted",
+        "owner": "project",
+        "capability_level": 5,
+        "language_id": "javascript",
+        "adapter_id": "javascript_adapter",
+        "file_type": "js",
+        "size_bytes": 328,
+        "reason_code": null,
+        "message": "Eligible for full imprint as javascript source.",
+        "details": {}
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario_id": "CLEAN-01",
+      "category": "clean",
+      "name": "Clean Polyglot Project Baseline",
+      "passed": true,
+      "duration_s": 0.0238,
+      "expected": {
+        "overall_state": "fully_verified",
+        "integrity_status": "match",
+        "crypto_status": "verified"
+      },
+      "actual": {
+        "overall_state": "fully_verified",
+        "integrity_status": "match",
+        "crypto_status": "verified",
+        "conflicts": [],
+        "limitations": []
+      },
+      "mutation": {
+        "mutated": false
+      }
+    },
+    {
+      "scenario_id": "INT-01",
+      "category": "integrity",
+      "name": "Single-Byte Content Mutation",
+      "passed": true,
+      "duration_s": 0.0181,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "one_byte_change",
+        "target": "src/python_pkg/math_ops.py"
+      }
+    },
+    {
+      "scenario_id": "INT-02",
+      "category": "integrity",
+      "name": "Line Added to C Source",
+      "passed": true,
+      "duration_s": 0.0179,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "line_added",
+        "target": "src/native_c/fast_ops.c"
+      }
+    },
+    {
+      "scenario_id": "INT-03",
+      "category": "integrity",
+      "name": "Line Removed from JavaScript",
+      "passed": true,
+      "duration_s": 0.0182,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "line_removed",
+        "target": "src/frontend_js/client.js"
+      }
+    },
+    {
+      "scenario_id": "INT-04",
+      "category": "integrity",
+      "name": "Function Return Modified",
+      "passed": true,
+      "duration_s": 0.0176,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "function_modified",
+        "target": "src/python_pkg/math_ops.py"
+      }
+    },
+    {
+      "scenario_id": "INT-05",
+      "category": "integrity",
+      "name": "String Literal Tampered",
+      "passed": true,
+      "duration_s": 0.0177,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "string_modified",
+        "target": "src/python_pkg/service.py"
+      }
+    },
+    {
+      "scenario_id": "INT-06",
+      "category": "integrity",
+      "name": "Unmanifested Extra File Added",
+      "passed": true,
+      "duration_s": 0.0184,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "extra",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "extra",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "file_added",
+        "target": "src/python_pkg/extra_untracked.py"
+      }
+    },
+    {
+      "scenario_id": "INT-07",
+      "category": "integrity",
+      "name": "Signed File Deleted",
+      "passed": true,
+      "duration_s": 0.0179,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "file_deleted",
+        "target": "src/frontend_ts/types.ts"
+      }
+    },
+    {
+      "scenario_id": "INT-08",
+      "category": "integrity",
+      "name": "Signed File Renamed",
+      "passed": true,
+      "duration_s": 0.017,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "integrity",
+        "type": "file_renamed",
+        "target": "src/frontend_ts/app.ts"
+      }
+    },
+    {
+      "scenario_id": "C14N-01",
+      "category": "canonicalization",
+      "name": "CRLF Windows Line Endings",
+      "passed": true,
+      "duration_s": 0.017,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "canonicalization",
+        "type": "crlf_conversion",
+        "target": "src/python_pkg/service.py"
+      }
+    },
+    {
+      "scenario_id": "C14N-02",
+      "category": "canonicalization",
+      "name": "Unicode Normalization Alteration",
+      "passed": true,
+      "duration_s": 0.0178,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "canonicalization",
+        "type": "unicode_nfd",
+        "target": "README.md"
+      }
+    },
+    {
+      "scenario_id": "C14N-03",
+      "category": "canonicalization",
+      "name": "JSON Key Order Reordering in Manifest",
+      "passed": true,
+      "duration_s": 0.0171,
+      "expected": {
+        "overall_state": "fully_verified",
+        "integrity_status": "match",
+        "crypto_status": "verified"
+      },
+      "actual": {
+        "overall_state": "fully_verified",
+        "integrity_status": "match",
+        "crypto_status": "verified",
+        "conflicts": [],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "canonicalization",
+        "type": "json_key_order",
+        "target": ".imprint/manifest.json"
+      }
+    },
+    {
+      "scenario_id": "MRK-01",
+      "category": "markers",
+      "name": "Partial Marker Removal",
+      "passed": true,
+      "duration_s": 0.0183,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "markers",
+        "type": "partial_removal",
+        "target": "src/native_c/fast_ops.c"
+      }
+    },
+    {
+      "scenario_id": "MRK-02",
+      "category": "markers",
+      "name": "Full Marker Stripping",
+      "passed": true,
+      "duration_s": 0.0185,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "markers",
+        "type": "full_removal"
+      }
+    },
+    {
+      "scenario_id": "MRK-03",
+      "category": "markers",
+      "name": "Copied Foreign Project Marker",
+      "passed": true,
+      "duration_s": 0.0176,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "markers",
+        "type": "copied_foreign_marker",
+        "target": "src/frontend_js/client.js"
+      }
+    },
+    {
+      "scenario_id": "MRK-04",
+      "category": "markers",
+      "name": "Duplicated Marker Injection",
+      "passed": true,
+      "duration_s": 0.017,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "markers",
+        "type": "duplicated_marker",
+        "target": "public/index.html"
+      }
+    },
+    {
+      "scenario_id": "PRV-01",
+      "category": "provenance",
+      "name": "Wrong Project ID in Provenance Assertion",
+      "passed": true,
+      "duration_s": 0.0185,
+      "expected": {
+        "overall_state": "invalid",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "invalid",
+        "integrity_status": "match",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Provenance evidence does not bind this project and manifest.",
+          "Conflicting evidence: provenance_assertion from provenance.json"
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "provenance",
+        "type": "wrong_project_id",
+        "target": ".imprint/evidence/provenance.json"
+      }
+    },
+    {
+      "scenario_id": "PRV-02",
+      "category": "provenance",
+      "name": "Corrupted Provenance JSON File",
+      "passed": true,
+      "duration_s": 0.0189,
+      "expected": {
+        "overall_state": "invalid",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "invalid",
+        "integrity_status": "match",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Provenance evidence cannot be validated: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)",
+          "Conflicting evidence: provenance_assertion from provenance.json"
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "provenance",
+        "type": "corrupted_json",
+        "target": ".imprint/evidence/provenance.json"
+      }
+    },
+    {
+      "scenario_id": "LIN-01",
+      "category": "lineage",
+      "name": "Lineage Self-Loop Cycle",
+      "passed": true,
+      "duration_s": 0.017,
+      "expected": {
+        "overall_state": "invalid",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "invalid",
+        "integrity_status": "match",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Lineage evidence cannot be validated: Lineage self-loop rejected: IMPRINT-P-LAB000000001 -> IMPRINT-P-LAB000000001",
+          "Conflicting evidence: lineage_graph from lineage.json"
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "lineage",
+        "type": "self_loop",
+        "target": ".imprint/evidence/lineage.json"
+      }
+    },
+    {
+      "scenario_id": "LIN-02",
+      "category": "lineage",
+      "name": "Valid Diamond DAG",
+      "passed": true,
+      "duration_s": 0.0171,
+      "expected": {
+        "overall_state": "fully_verified",
+        "integrity_status": null,
+        "crypto_status": "verified"
+      },
+      "actual": {
+        "overall_state": "fully_verified",
+        "integrity_status": "match",
+        "crypto_status": "verified",
+        "conflicts": [],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "lineage",
+        "type": "diamond_dag",
+        "target": ".imprint/evidence/lineage.json"
+      }
+    },
+    {
+      "scenario_id": "CRP-01",
+      "category": "crypto",
+      "name": "Truncated Cryptographic Signature",
+      "passed": true,
+      "duration_s": 0.0169,
+      "expected": {
+        "overall_state": "invalid",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "invalid",
+        "integrity_status": "match",
+        "crypto_status": "signature_invalid",
+        "conflicts": [
+          "Conflicting evidence: manifest_signature from signature.json"
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "crypto",
+        "type": "truncated_signature",
+        "target": ".imprint/signature.json"
+      }
+    },
+    {
+      "scenario_id": "CRP-02",
+      "category": "crypto",
+      "name": "Missing Signature JSON Artifact",
+      "passed": true,
+      "duration_s": 0.019,
+      "expected": {
+        "overall_state": "partially_verified",
+        "integrity_status": null,
+        "crypto_status": "not_available"
+      },
+      "actual": {
+        "overall_state": "partially_verified",
+        "integrity_status": "match",
+        "crypto_status": "not_available",
+        "conflicts": [],
+        "limitations": [
+          "No signature.json found."
+        ]
+      },
+      "mutation": {
+        "vector": "crypto",
+        "type": "missing_signature",
+        "target": ".imprint/signature.json"
+      }
+    },
+    {
+      "scenario_id": "CRP-03",
+      "category": "crypto",
+      "name": "Wrong Public Key Substitution",
+      "passed": true,
+      "duration_s": 0.0171,
+      "expected": {
+        "overall_state": "invalid",
+        "integrity_status": null,
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "invalid",
+        "integrity_status": "match",
+        "crypto_status": "signature_invalid",
+        "conflicts": [
+          "Conflicting evidence: manifest_signature from signature.json"
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "crypto",
+        "type": "wrong_public_key",
+        "target": ".imprint/public_key.json"
+      }
+    },
+    {
+      "scenario_id": "CMP-01",
+      "category": "compound",
+      "name": "Tampered Content with Valid Signature",
+      "passed": true,
+      "duration_s": 0.017,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified"
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "mismatch",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "compound",
+        "type": "content_tampered_sig_intact",
+        "target": "src/python_pkg/service.py",
+        "notes": "Tests that integrity failure unconditionally overrides valid cryptographic signature."
+      }
+    },
+    {
+      "scenario_id": "FS-01",
+      "category": "filesystem",
+      "name": "Non-UTF8 Corrupted Source File",
+      "passed": true,
+      "duration_s": 0.0173,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "extra",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "extra",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "filesystem",
+        "type": "non_utf8_source",
+        "target": "src/native_c/encoding_corrupt.c"
+      }
+    },
+    {
+      "scenario_id": "FS-02",
+      "category": "filesystem",
+      "name": "Zero-Byte Unmanifested File",
+      "passed": true,
+      "duration_s": 0.0175,
+      "expected": {
+        "overall_state": "modified",
+        "integrity_status": "extra",
+        "crypto_status": null
+      },
+      "actual": {
+        "overall_state": "modified",
+        "integrity_status": "extra",
+        "crypto_status": "verified",
+        "conflicts": [
+          "Conflicting evidence: artifact_digest from manifest.json",
+          "Cryptographic signature valid but some integrity checks failed."
+        ],
+        "limitations": []
+      },
+      "mutation": {
+        "vector": "filesystem",
+        "type": "zero_byte_file",
+        "target": "src/python_pkg/empty_file.py"
+      }
+    }
+  ],
+  "fingerprint_benchmark": {
+    "variants": [
+      "F0_original",
+      "F1_formatting_only",
+      "F2_variable_rename",
+      "F3_function_rename",
+      "F4_function_reorder",
+      "F5_helper_extraction",
+      "F6_refactoring",
+      "F7_comment_removal",
+      "F8_structural_rewrite",
+      "F9_partial_rewrite",
+      "F10_ai_style_rewrite",
+      "F11_completely_different"
+    ],
+    "matrix": {
+      "F0_original": {
+        "F0_original": 1.0,
+        "F1_formatting_only": 0.853,
+        "F2_variable_rename": 0.658,
+        "F3_function_rename": 0.666,
+        "F4_function_reorder": 0.498,
+        "F5_helper_extraction": 0.496,
+        "F6_refactoring": 0.564,
+        "F7_comment_removal": 0.477,
+        "F8_structural_rewrite": 0.382,
+        "F9_partial_rewrite": 0.517,
+        "F10_ai_style_rewrite": 0.575,
+        "F11_completely_different": 0.475
+      },
+      "F1_formatting_only": {
+        "F0_original": 0.853,
+        "F1_formatting_only": 1.0,
+        "F2_variable_rename": 0.521,
+        "F3_function_rename": 0.519,
+        "F4_function_reorder": 0.435,
+        "F5_helper_extraction": 0.445,
+        "F6_refactoring": 0.435,
+        "F7_comment_removal": 0.344,
+        "F8_structural_rewrite": 0.352,
+        "F9_partial_rewrite": 0.386,
+        "F10_ai_style_rewrite": 0.467,
+        "F11_completely_different": 0.36
+      },
+      "F2_variable_rename": {
+        "F0_original": 0.658,
+        "F1_formatting_only": 0.521,
+        "F2_variable_rename": 1.0,
+        "F3_function_rename": 0.659,
+        "F4_function_reorder": 0.49,
+        "F5_helper_extraction": 0.488,
+        "F6_refactoring": 0.563,
+        "F7_comment_removal": 0.469,
+        "F8_structural_rewrite": 0.382,
+        "F9_partial_rewrite": 0.524,
+        "F10_ai_style_rewrite": 0.571,
+        "F11_completely_different": 0.468
+      },
+      "F3_function_rename": {
+        "F0_original": 0.666,
+        "F1_formatting_only": 0.519,
+        "F2_variable_rename": 0.659,
+        "F3_function_rename": 1.0,
+        "F4_function_reorder": 0.497,
+        "F5_helper_extraction": 0.496,
+        "F6_refactoring": 0.565,
+        "F7_comment_removal": 0.476,
+        "F8_structural_rewrite": 0.381,
+        "F9_partial_rewrite": 0.517,
+        "F10_ai_style_rewrite": 0.576,
+        "F11_completely_different": 0.475
+      },
+      "F4_function_reorder": {
+        "F0_original": 0.498,
+        "F1_formatting_only": 0.435,
+        "F2_variable_rename": 0.49,
+        "F3_function_rename": 0.497,
+        "F4_function_reorder": 1.0,
+        "F5_helper_extraction": 0.594,
+        "F6_refactoring": 0.49,
+        "F7_comment_removal": 0.391,
+        "F8_structural_rewrite": 0.402,
+        "F9_partial_rewrite": 0.422,
+        "F10_ai_style_rewrite": 0.519,
+        "F11_completely_different": 0.436
+      },
+      "F5_helper_extraction": {
+        "F0_original": 0.496,
+        "F1_formatting_only": 0.445,
+        "F2_variable_rename": 0.488,
+        "F3_function_rename": 0.496,
+        "F4_function_reorder": 0.594,
+        "F5_helper_extraction": 1.0,
+        "F6_refactoring": 0.491,
+        "F7_comment_removal": 0.39,
+        "F8_structural_rewrite": 0.388,
+        "F9_partial_rewrite": 0.421,
+        "F10_ai_style_rewrite": 0.516,
+        "F11_completely_different": 0.425
+      },
+      "F6_refactoring": {
+        "F0_original": 0.564,
+        "F1_formatting_only": 0.435,
+        "F2_variable_rename": 0.563,
+        "F3_function_rename": 0.565,
+        "F4_function_reorder": 0.49,
+        "F5_helper_extraction": 0.491,
+        "F6_refactoring": 1.0,
+        "F7_comment_removal": 0.465,
+        "F8_structural_rewrite": 0.311,
+        "F9_partial_rewrite": 0.512,
+        "F10_ai_style_rewrite": 0.624,
+        "F11_completely_different": 0.492
+      },
+      "F7_comment_removal": {
+        "F0_original": 0.477,
+        "F1_formatting_only": 0.344,
+        "F2_variable_rename": 0.469,
+        "F3_function_rename": 0.476,
+        "F4_function_reorder": 0.391,
+        "F5_helper_extraction": 0.39,
+        "F6_refactoring": 0.465,
+        "F7_comment_removal": 1.0,
+        "F8_structural_rewrite": 0.434,
+        "F9_partial_rewrite": 0.531,
+        "F10_ai_style_rewrite": 0.459,
+        "F11_completely_different": 0.429
+      },
+      "F8_structural_rewrite": {
+        "F0_original": 0.382,
+        "F1_formatting_only": 0.352,
+        "F2_variable_rename": 0.382,
+        "F3_function_rename": 0.381,
+        "F4_function_reorder": 0.402,
+        "F5_helper_extraction": 0.388,
+        "F6_refactoring": 0.311,
+        "F7_comment_removal": 0.434,
+        "F8_structural_rewrite": 1.0,
+        "F9_partial_rewrite": 0.335,
+        "F10_ai_style_rewrite": 0.348,
+        "F11_completely_different": 0.319
+      },
+      "F9_partial_rewrite": {
+        "F0_original": 0.517,
+        "F1_formatting_only": 0.386,
+        "F2_variable_rename": 0.524,
+        "F3_function_rename": 0.517,
+        "F4_function_reorder": 0.422,
+        "F5_helper_extraction": 0.421,
+        "F6_refactoring": 0.512,
+        "F7_comment_removal": 0.531,
+        "F8_structural_rewrite": 0.335,
+        "F9_partial_rewrite": 1.0,
+        "F10_ai_style_rewrite": 0.502,
+        "F11_completely_different": 0.468
+      },
+      "F10_ai_style_rewrite": {
+        "F0_original": 0.575,
+        "F1_formatting_only": 0.467,
+        "F2_variable_rename": 0.571,
+        "F3_function_rename": 0.576,
+        "F4_function_reorder": 0.519,
+        "F5_helper_extraction": 0.516,
+        "F6_refactoring": 0.624,
+        "F7_comment_removal": 0.459,
+        "F8_structural_rewrite": 0.348,
+        "F9_partial_rewrite": 0.502,
+        "F10_ai_style_rewrite": 1.0,
+        "F11_completely_different": 0.471
+      },
+      "F11_completely_different": {
+        "F0_original": 0.475,
+        "F1_formatting_only": 0.36,
+        "F2_variable_rename": 0.468,
+        "F3_function_rename": 0.475,
+        "F4_function_reorder": 0.436,
+        "F5_helper_extraction": 0.425,
+        "F6_refactoring": 0.492,
+        "F7_comment_removal": 0.429,
+        "F8_structural_rewrite": 0.319,
+        "F9_partial_rewrite": 0.468,
+        "F10_ai_style_rewrite": 0.471,
+        "F11_completely_different": 1.0
+      }
+    }
+  }
+}

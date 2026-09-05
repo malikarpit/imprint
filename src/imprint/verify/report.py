@@ -77,6 +77,7 @@ class VerificationResult:
     confidence: str = "low"
     conflicts: list[str] = field(default_factory=list)
     limitations: list[str] = field(default_factory=list)
+    coverage: Optional[dict[str, Any]] = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -111,6 +112,9 @@ class VerificationResult:
             "conflicts": self.conflicts,
             "limitations": self.limitations,
         }
+        if self.coverage is not None:
+            res["coverage"] = self.coverage
+        return res
 
     def to_human_report(self) -> str:
         """Human-readable report per VERIFICATION-SPEC.md §47."""
@@ -129,6 +133,12 @@ class VerificationResult:
             f"  Evidence Level: {self.evidence_level}",
             f"  Confidence:     {self.confidence}",
         ]
+        if self.coverage:
+            cov = self.coverage
+            lines.append(
+                f"  Coverage:       {cov.get('full_coverage', 0.0):.1%} "
+                f"({cov.get('imprinted_count', 0)} imprinted, {cov.get('metadata_only_count', 0)} metadata)"
+            )
         if self.conflicts:
             lines.append(f"  Conflicts:      {', '.join(self.conflicts)}")
         if self.limitations:

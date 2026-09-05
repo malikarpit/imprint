@@ -76,6 +76,19 @@ def _build_parser() -> argparse.ArgumentParser:
     p_inspect = sub.add_parser("inspect", parents=[parent], help="Inspect IMPRINT metadata (read-only)")
     p_inspect.add_argument("target", nargs="?", default=".", help="File or directory")
 
+    # preflight
+    p_preflight = sub.add_parser("preflight", parents=[parent], help="Non-mutating project preflight & compatibility scan")
+    p_preflight.add_argument("target", nargs="?", default=".", help="Target directory")
+    p_preflight.add_argument("--strict", action="store_true", help="Exit with non-zero code if any file is unprocessable or unsupported")
+
+    # doctor
+    p_doctor = sub.add_parser("doctor", parents=[parent], help="Diagnose project health and triage issues")
+    p_doctor.add_argument("target", nargs="?", default=".", help="Target directory")
+
+    # capabilities
+    p_cap = sub.add_parser("capabilities", parents=[parent], help="Display supported languages, formats, and engine features")
+    p_cap.add_argument("query", nargs="?", default=None, help="Optional language ID or file extension")
+
     # status
     sub.add_parser("status", parents=[parent], help="Project status dashboard")
 
@@ -133,6 +146,12 @@ def main(argv: Optional[list[str]] = None) -> int:
             return _cmd_fingerprint(args)
         elif args.command == "inspect":
             return _cmd_inspect(args)
+        elif args.command == "preflight":
+            return _cmd_preflight(args)
+        elif args.command == "doctor":
+            return _cmd_doctor(args)
+        elif args.command == "capabilities":
+            return _cmd_capabilities(args)
         elif args.command == "status":
             return _cmd_status(args)
         elif args.command == "key":
@@ -555,6 +574,73 @@ def _cmd_fingerprint(args: argparse.Namespace) -> int:
 def _cmd_inspect(args: argparse.Namespace) -> int:
     """Read-only inspection — CLI-SPEC.md §15."""
     target = Path(args.target).resolve()
+
+    # If inspecting a single non-JSON file (e.g. source code, binary, document)
+    if target.is_file() and target.suffix != ".json":
+        from imprint.diagnostics.classifier import FileClassifier
+        from imprint.markers import extract_markers
+        from imprint.fingerprint import extract_file_fingerprint
+
+        # Determine project root by looking upwards for .imprint or stopping at parent
+        root = target.parent
+        cur = target.parent
+        while cur != cur.parent:
+            if (cur / ".imprint").is_dir():
+                root = cur
+                break
+            cur = cur.parent
+
+        classifier = FileClassifier(root)
+        record = classifier.classify(target)
+
+        markers_found = []
+        try:
+            content = target.read_text("utf-8", errors="replace")
+            markers_found = extract_markers(content, str(target))
+        except Exception:
+            pass
+
+        fp_info = None
+        try:
+            content = target.read_text("utf-8", errors="replace")
+            fp = extract_file_fingerprint(content, str(target))
+            fp_info = {"feature_count": len(fp.features), "sample_size": fp.sample_count}
+        except Exception:
+            pass
+
+        if args.json:
+            out = record.to_dict()
+            out["markers"] = [
+                {
+                    "marker_id": m.marker_id,
+                    "level": m.level.value,
+                    "line_start": m.line_start,
+                    "line_end": m.line_end,
+                }
+                for m in markers_found
+            ]
+            out["fingerprint"] = fp_info
+            print(json.dumps(out, indent=2))
+        else:
+            print(f"FILE INSPECTION: {record.path}")
+            print("═" * 48)
+            print(f"  Disposition:      {record.disposition.value}")
+            print(f"  Owner:            {record.owner.value}")
+            print(f"  Capability Tier:  Level {int(record.capability_level)} ({record.capability_level.name})")
+            print(f"  Language:         {record.language_id or 'none'}")
+            print(f"  Adapter:          {record.adapter_id or 'none'}")
+            print(f"  File Size:        {record.size_bytes} bytes")
+            if record.reason_code:
+                print(f"  Reason Code:      {record.reason_code.value}")
+            if record.message:
+                print(f"  Message:          {record.message}")
+            print(f"  Markers Found:    {len(markers_found)}")
+            for m in markers_found[:5]:
+                print(f"    - [{m.level.value}] line {m.line_start}: {m.marker_id}")
+            if fp_info:
+                print(f"  Fingerprint:      {fp_info['feature_count']} features extracted")
+        return EXIT_SUCCESS
+
     files_to_inspect: list[Path] = []
 
     if target.is_file() and target.suffix == ".json":
@@ -592,6 +678,87 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
                         print(f"  {k}: {v}")
         except Exception:
             print("  (cannot parse)")
+    return EXIT_SUCCESS
+
+
+def _cmd_preflight(args: argparse.Namespace) -> int:
+    """Non-mutating project preflight & compatibility scan — PREFLIGHT-SPEC.md §3."""
+    from imprint.preflight import PreflightAnalyzer
+
+    raw_target = args.target if args.target and args.target != "." else (args.project or ".")
+    target = Path(raw_target).resolve()
+    analyzer = PreflightAnalyzer(target)
+    report = analyzer.analyze()
+
+    if args.json:
+        print(json.dumps(report.to_dict(), indent=2))
+    else:
+        print(report.to_human_report())
+
+    if getattr(args, "strict", False) and report.compatibility_status != "fully_compatible":
+        return EXIT_INCOMPLETE
+    return EXIT_SUCCESS
+
+
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    """Diagnose project health and triage issues — DIAGNOSTICS-SPEC.md §6."""
+    from imprint.diagnostics import ProjectDoctor
+    from imprint.preflight import PreflightAnalyzer
+
+    raw_target = args.target if args.target and args.target != "." else (args.project or ".")
+    target = Path(raw_target).resolve()
+    analyzer = PreflightAnalyzer(target)
+    preflight_rep = analyzer.analyze()
+    doctor = ProjectDoctor()
+    doc_rep = doctor.diagnose(preflight_rep)
+
+    if args.json:
+        print(json.dumps(doc_rep.to_dict(), indent=2))
+    else:
+        print(doc_rep.to_human_report())
+
+    if doc_rep.health_status == "HEALTHY":
+        return EXIT_SUCCESS
+    elif doc_rep.health_status == "COMPATIBILITY_GAP":
+        return EXIT_UNSUPPORTED
+    else:
+        return EXIT_VERIFICATION_FAILED
+
+
+def _cmd_capabilities(args: argparse.Namespace) -> int:
+    """Display supported languages, formats, and engine features — CAPABILITIES-SPEC.md §3."""
+    from imprint.capabilities import (
+        format_capabilities_table,
+        get_all_capabilities,
+        get_language_support,
+    )
+
+    if args.query:
+        support = get_language_support(args.query)
+        if support:
+            if args.json:
+                print(json.dumps(support.to_dict(), indent=2))
+            else:
+                print(f"Language: {support.display_name} ({support.language_id})")
+                print(f"  Tier:             {support.tier}")
+                print(f"  Extensions:       {', '.join(support.file_extensions)}")
+                print(f"  Comment style:    {support.comment_style}")
+                print(f"  AST support:      {'Yes' if support.ast_supported else 'No'}")
+                print(f"  Markers support:  {'Yes' if support.markers_supported else 'No'}")
+                print(f"  Fingerprint:      {'Yes' if support.fingerprint_supported else 'No'}")
+                print(f"  Notes:            {support.notes}")
+            return EXIT_SUCCESS
+        else:
+            if args.json:
+                print(json.dumps({"error": f"No language support found for '{args.query}'"}, indent=2))
+            else:
+                print(f"No language support found for query '{args.query}'.")
+            return EXIT_UNSUPPORTED
+
+    if args.json:
+        print(json.dumps(get_all_capabilities(), indent=2))
+    else:
+        print(format_capabilities_table())
     return EXIT_SUCCESS
 
 

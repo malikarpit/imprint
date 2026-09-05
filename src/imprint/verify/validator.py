@@ -482,6 +482,23 @@ def verify_project(
         if l not in limitations:
             limitations.append(l)
 
+    cov_summary = None
+    try:
+        from imprint.preflight import PreflightAnalyzer
+        analyzer = PreflightAnalyzer(project_root)
+        prep = analyzer.analyze(max_files=5_000)
+        cov_summary = {
+            "total_discovered": prep.total_discovered,
+            "eligible_count": prep.eligible_count,
+            "imprinted_count": prep.imprinted_count,
+            "metadata_only_count": prep.metadata_only_count,
+            "excluded_count": prep.excluded_count,
+            "eligible_coverage": round(prep.eligible_coverage, 4),
+            "full_coverage": round(prep.full_coverage, 4),
+        }
+    except Exception:
+        cov_summary = None
+
     return VerificationResult(
         result_id=result_id,
         scope=VerificationScope.PROJECT,
@@ -497,4 +514,5 @@ def verify_project(
         confidence=attribution_conclusion.confidence,
         conflicts=conflicts,
         limitations=limitations,
+        coverage=cov_summary,
     )
