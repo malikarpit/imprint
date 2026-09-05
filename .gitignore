@@ -24,3 +24,7 @@ IMPRINT-PRIVATE/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# External validation test projects
+validation/project-*/
+

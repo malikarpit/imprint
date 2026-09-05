@@ -296,6 +296,8 @@ def verify_project(
     # Determine integrity status.
     if integrity.modified > 0 or integrity.missing > 0:
         integrity.status = IntegrityStatus.MISMATCH
+    elif integrity.extra > 0:
+        integrity.status = IntegrityStatus.EXTRA
     elif integrity.matching == integrity.expected and integrity.expected > 0:
         integrity.status = IntegrityStatus.MATCH
     elif integrity.expected == 0:
@@ -309,7 +311,7 @@ def verify_project(
 
     # Stage 9: Determine overall state. Integrity mismatch always wins over a
     # valid signature because it describes the current covered bytes.
-    if integrity.status == IntegrityStatus.MISMATCH:
+    if integrity.status in (IntegrityStatus.MISMATCH, IntegrityStatus.EXTRA):
         overall = OverallState.MODIFIED
     elif conflicts or (crypto_status != "verified" and crypto_status != "not_available"):
         overall = OverallState.INVALID
@@ -366,7 +368,7 @@ def verify_project(
                 coverage=1.0,
             )
         )
-    elif integrity.status == IntegrityStatus.MISMATCH:
+    elif integrity.status in (IntegrityStatus.MISMATCH, IntegrityStatus.EXTRA):
         evidence_records.append(
             EvidenceRecord(
                 evidence_class=EvidenceClass.I,
