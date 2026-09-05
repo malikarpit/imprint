@@ -95,7 +95,7 @@ def _evaluate_evidence(
     lineage_refs = manifest_data.get("lineage_refs", [])
     if lineage_refs:
         try:
-            from imprint.registry.lineage import LineageEdge, LineageGraph, LineageRelation
+            from imprint.registry.lineage import LineageEdge, LineageError, LineageGraph, LineageRelation
             lineage = _read_evidence(imprint_dir, lineage_refs[0])
             graph = LineageGraph()
             if lineage.get("project_id") != project_id:
@@ -108,7 +108,7 @@ def _evaluate_evidence(
             if graph.detect_cycle():
                 raise ValueError("lineage graph contains a cycle")
             lineage_status = "verified"
-        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, KeyError, json.JSONDecodeError, LineageError) as exc:
             lineage_status = "conflicting"
             conflicts.append(f"Lineage evidence cannot be validated: {exc}")
 
