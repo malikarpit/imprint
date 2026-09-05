@@ -3,11 +3,11 @@
     "project-a-mgil": {
       "name": "MGIL Signal Processing",
       "type": "Python / Backend & Algorithms",
-      "project_id": "IMPRINT-P-WgHSFvjFxJh4Rd09H3oCMg",
-      "manifest_id": "IMPRINT-MF-g9gIRpGyv7rO70stug1X3A",
+      "project_id": "IMPRINT-P-0DLi-XxEal-oN1HThurrIA",
+      "manifest_id": "IMPRINT-MF-1Za_pfkg1h2UPLUkOmc7mw",
       "artifact_count": 121,
-      "signature_id": "IMPRINT-S-v6eXMiliSE4Qc1wPvaXanQ",
-      "signer_key_id": "IMPRINT-K-bHxizFsu12ICUFM3czU2pA",
+      "signature_id": "IMPRINT-S-PSrjy5lGM2UklWdwsgyVXg",
+      "signer_key_id": "IMPRINT-K-cnnXYIuxCvGs4ZppQv0SiQ",
       "overall_state": "fully_verified",
       "cryptographic_status": "verified",
       "integrity_status": "match",
@@ -23,16 +23,32 @@
       "lineage_status": "verified",
       "conflicts": [],
       "limitations": [],
-      "raw_status_output": "Project: MGIL Signal Processing\nID:      IMPRINT-P-WgHSFvjFxJh4Rd09H3oCMg\nProfile: standard\n\nManifest: present (IMPRINT-MF-g9gIRpGyv7rO70stug1X3A)\nArtifacts: 121\nSignature: present"
+      "preflight_coverage": {
+        "discovery_coverage": 0.9669421487603306,
+        "eligible_coverage": 1.0,
+        "full_coverage": 0.9669421487603306
+      },
+      "preflight_summary": {
+        "total_discovered": 121,
+        "eligible_count": 54,
+        "imprinted_count": 54,
+        "metadata_only_count": 63,
+        "excluded_count": 0,
+        "unsupported_count": 2,
+        "unprocessable_count": 0,
+        "ambiguous_count": 2
+      },
+      "doctor_health": "PROJECT_ACTION_REQUIRED",
+      "raw_status_output": "Project: MGIL Signal Processing\nID:      IMPRINT-P-0DLi-XxEal-oN1HThurrIA\nProfile: standard\n\nManifest: present (IMPRINT-MF-1Za_pfkg1h2UPLUkOmc7mw)\nArtifacts: 121\nSignature: present"
     },
     "project-b-career": {
       "name": "Career Explorer FullStack",
       "type": "TypeScript / React / Vite FullStack",
-      "project_id": "IMPRINT-P-JbDCpWAXROkGqC5xOuYUGQ",
-      "manifest_id": "IMPRINT-MF-t8SjmrCyW20nFpgU33dOYw",
+      "project_id": "IMPRINT-P-aKeyxeEZgrYVAAILAYrgHQ",
+      "manifest_id": "IMPRINT-MF-g_WJGmoL4du666SZ4jVTcg",
       "artifact_count": 95,
-      "signature_id": "IMPRINT-S--qWF3vtLGPXruMSaRgLwOg",
-      "signer_key_id": "IMPRINT-K-Bu7o9twcits9kXx3XzBeaw",
+      "signature_id": "IMPRINT-S-goBgq75MKjYKwDZsrmCSLQ",
+      "signer_key_id": "IMPRINT-K-3Rr0oYI8P1_7T9VK1PzA7Q",
       "overall_state": "fully_verified",
       "cryptographic_status": "verified",
       "integrity_status": "match",
@@ -48,16 +64,32 @@
       "lineage_status": "verified",
       "conflicts": [],
       "limitations": [],
-      "raw_status_output": "Project: Career Explorer FullStack\nID:      IMPRINT-P-JbDCpWAXROkGqC5xOuYUGQ\nProfile: standard\n\nManifest: present (IMPRINT-MF-t8SjmrCyW20nFpgU33dOYw)\nArtifacts: 95\nSignature: present"
+      "preflight_coverage": {
+        "discovery_coverage": 0.9263157894736842,
+        "eligible_coverage": 1.0,
+        "full_coverage": 0.9263157894736842
+      },
+      "preflight_summary": {
+        "total_discovered": 95,
+        "eligible_count": 62,
+        "imprinted_count": 62,
+        "metadata_only_count": 26,
+        "excluded_count": 0,
+        "unsupported_count": 6,
+        "unprocessable_count": 0,
+        "ambiguous_count": 1
+      },
+      "doctor_health": "PROJECT_ACTION_REQUIRED",
+      "raw_status_output": "Project: Career Explorer FullStack\nID:      IMPRINT-P-aKeyxeEZgrYVAAILAYrgHQ\nProfile: standard\n\nManifest: present (IMPRINT-MF-g_WJGmoL4du666SZ4jVTcg)\nArtifacts: 95\nSignature: present"
     },
     "project-c-minisign": {
       "name": "Minisign Crypto CLI",
       "type": "C / Cryptographic Security",
-      "project_id": "IMPRINT-P-KzjS8r8UGLx7GRtqadxD-w",
-      "manifest_id": "IMPRINT-MF-GvwNPu6UD32C4esl8UoAsA",
+      "project_id": "IMPRINT-P-bgkvfCObnqbAhXnibvtTNA",
+      "manifest_id": "IMPRINT-MF-KeMW86HFhGrRUIEsit5wAw",
       "artifact_count": 26,
-      "signature_id": "IMPRINT-S-7WyTeXVx7BgpOPmJ0dxWRA",
-      "signer_key_id": "IMPRINT-K-1vjVB9SKpK43FnSbm0fyaQ",
+      "signature_id": "IMPRINT-S-l6P0ydFg4nNb37YHgNwLWA",
+      "signer_key_id": "IMPRINT-K-TV-P6ck5vqGSlpEgnNpQyg",
       "overall_state": "fully_verified",
       "cryptographic_status": "verified",
       "integrity_status": "match",
@@ -73,16 +105,32 @@
       "lineage_status": "verified",
       "conflicts": [],
       "limitations": [],
-      "raw_status_output": "Project: Minisign Crypto CLI\nID:      IMPRINT-P-KzjS8r8UGLx7GRtqadxD-w\nProfile: standard\n\nManifest: present (IMPRINT-MF-GvwNPu6UD32C4esl8UoAsA)\nArtifacts: 26\nSignature: present"
+      "preflight_coverage": {
+        "discovery_coverage": 0.6538461538461539,
+        "eligible_coverage": 1.0,
+        "full_coverage": 0.6538461538461539
+      },
+      "preflight_summary": {
+        "total_discovered": 26,
+        "eligible_count": 9,
+        "imprinted_count": 9,
+        "metadata_only_count": 8,
+        "excluded_count": 0,
+        "unsupported_count": 6,
+        "unprocessable_count": 0,
+        "ambiguous_count": 3
+      },
+      "doctor_health": "PROJECT_ACTION_REQUIRED",
+      "raw_status_output": "Project: Minisign Crypto CLI\nID:      IMPRINT-P-bgkvfCObnqbAhXnibvtTNA\nProfile: standard\n\nManifest: present (IMPRINT-MF-KeMW86HFhGrRUIEsit5wAw)\nArtifacts: 26\nSignature: present"
     },
     "project-c-sqlmap": {
       "name": "SQLMap Penetration Suite",
       "type": "Python + SQL / Cybersecurity",
-      "project_id": "IMPRINT-P-Fc5RUrCcV2BVfelzqsHKng",
-      "manifest_id": "IMPRINT-MF-xjW1pjiMeVSNIS55Cbscog",
+      "project_id": "IMPRINT-P-tD0tEQnJqjwPpoxw8BFBrg",
+      "manifest_id": "IMPRINT-MF-z1Kp7wSts2IKPv28u447Jg",
       "artifact_count": 860,
-      "signature_id": "IMPRINT-S-yWHzLewHrPq6K2gbcZ_cFg",
-      "signer_key_id": "IMPRINT-K-Pkom8iIJcWODhmmYsFq6Rw",
+      "signature_id": "IMPRINT-S-wjg77SW_gUXbaQPACGIxzA",
+      "signer_key_id": "IMPRINT-K-HCc2VttzY0ebPAnGevMqOw",
       "overall_state": "fully_verified",
       "cryptographic_status": "verified",
       "integrity_status": "match",
@@ -98,7 +146,23 @@
       "lineage_status": "verified",
       "conflicts": [],
       "limitations": [],
-      "raw_status_output": "Project: SQLMap Penetration Suite\nID:      IMPRINT-P-Fc5RUrCcV2BVfelzqsHKng\nProfile: standard\n\nManifest: present (IMPRINT-MF-xjW1pjiMeVSNIS55Cbscog)\nArtifacts: 860\nSignature: present"
+      "preflight_coverage": {
+        "discovery_coverage": 0.9186046511627907,
+        "eligible_coverage": 1.0,
+        "full_coverage": 0.9186046511627907
+      },
+      "preflight_summary": {
+        "total_discovered": 860,
+        "eligible_count": 701,
+        "imprinted_count": 701,
+        "metadata_only_count": 89,
+        "excluded_count": 0,
+        "unsupported_count": 68,
+        "unprocessable_count": 0,
+        "ambiguous_count": 2
+      },
+      "doctor_health": "PROJECT_ACTION_REQUIRED",
+      "raw_status_output": "Project: SQLMap Penetration Suite\nID:      IMPRINT-P-tD0tEQnJqjwPpoxw8BFBrg\nProfile: standard\n\nManifest: present (IMPRINT-MF-z1Kp7wSts2IKPv28u447Jg)\nArtifacts: 860\nSignature: present"
     }
   },
   "step5": [

@@ -1,23 +1,34 @@
 # IMPRINT 0.2.0: Real-World Project Validation Report
 
-**Execution Timestamp:** 2026-09-05T18:50:15.409950+00:00
+**Execution Timestamp:** 2026-09-05T19:10:39.167018+00:00
 **Environment:** macOS (Darwin 27 arm64), Python 3.14.6
 **Tested Projects:**
-1. `project-a-mgil`: Python Signal Processing & Algorithms System (22+ Python files, TOML configs, test suites)
+1. `project-a-mgil`: Python Signal Processing & Algorithms System (54 Python/C files, TOML configs, test suites)
 2. `project-b-career`: Full-Stack Web Application (Vite + React + TypeScript + Python scripts)
 3. `project-c-minisign`: High-Performance Cryptographic Signature Tool in C (`minisign.c`, Makefiles)
-4. `project-c-sqlmap`: Large-scale Cybersecurity Penetration Testing Framework (Python + SQL engines)
+4. `project-c-sqlmap`: Large-scale Cybersecurity Penetration Testing Framework (860 files: Python + SQL engines)
 
 ---
 
-## Part 1: Step 4 Baseline Scan, Sign, and Verification Results
+## Part 1: Preflight & Diagnostics Triage Across Real-World Projects
+
+| Project Key | Archetype | Discovered | Eligible | Imprinted | Eligible Cov | Full Cov | Doctor Health |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **project-a-mgil** | Python / Backend & Algorithms | 121 | 54 | 54 | 100.0% | 96.7% | `PROJECT_ACTION_REQUIRED` |
+| **project-b-career** | TypeScript / React / Vite FullStack | 95 | 62 | 62 | 100.0% | 92.6% | `PROJECT_ACTION_REQUIRED` |
+| **project-c-minisign** | C / Cryptographic Security | 26 | 9 | 9 | 100.0% | 65.4% | `PROJECT_ACTION_REQUIRED` |
+| **project-c-sqlmap** | Python + SQL / Cybersecurity | 860 | 701 | 701 | 100.0% | 91.9% | `PROJECT_ACTION_REQUIRED` |
+
+---
+
+## Part 2: Step 4 Baseline Scan, Sign, and Verification Results
 
 | Project Key | Archetype | Artifacts | Signature ID | State | Crypto | Integrity | Fingerprint | Evidence Level | Conf |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **project-a-mgil** | Python / Backend & Algorithms | 121 | `IMPRINT-S-v6eXMili...` | `fully_verified` | `verified` | `match` (121/121) | `match (1.00)` | `cryptographic_proof` | `high` |
-| **project-b-career** | TypeScript / React / Vite FullStack | 95 | `IMPRINT-S--qWF3vtL...` | `fully_verified` | `verified` | `match` (95/95) | `match (1.00)` | `cryptographic_proof` | `high` |
-| **project-c-minisign** | C / Cryptographic Security | 26 | `IMPRINT-S-7WyTeXVx...` | `fully_verified` | `verified` | `match` (26/26) | `match (1.00)` | `cryptographic_proof` | `high` |
-| **project-c-sqlmap** | Python + SQL / Cybersecurity | 860 | `IMPRINT-S-yWHzLewH...` | `fully_verified` | `verified` | `match` (860/860) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-a-mgil** | Python / Backend & Algorithms | 121 | `IMPRINT-S-PSrjy5lG...` | `fully_verified` | `verified` | `match` (121/121) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-b-career** | TypeScript / React / Vite FullStack | 95 | `IMPRINT-S-goBgq75M...` | `fully_verified` | `verified` | `match` (95/95) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-c-minisign** | C / Cryptographic Security | 26 | `IMPRINT-S-l6P0ydFg...` | `fully_verified` | `verified` | `match` (26/26) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-c-sqlmap** | Python + SQL / Cybersecurity | 860 | `IMPRINT-S-wjg77SW_...` | `fully_verified` | `verified` | `match` (860/860) | `match (1.00)` | `cryptographic_proof` | `high` |
 
 ---
 

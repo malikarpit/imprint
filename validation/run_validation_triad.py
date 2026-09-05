@@ -78,6 +78,14 @@ def step4_baseline_validation() -> dict:
         if imprint_meta.exists():
             shutil.rmtree(imprint_meta)
 
+        # 1b. imprint preflight --json
+        code_pf, out_pf, _ = run_cli(["--project", str(p_path), "preflight", "--json"], cwd=p_path)
+        pf_data = json.loads(out_pf) if out_pf and code_pf == 0 else {}
+
+        # 1c. imprint doctor --json
+        code_doc, out_doc, _ = run_cli(["--project", str(p_path), "doctor", "--json"], cwd=p_path)
+        doc_data = json.loads(out_doc) if out_doc else {}
+
         # 2. imprint init
         code, out_init, err_init = run_cli(["--project", str(p_path), "init", "--name", info["name"]], cwd=p_path)
         print(f"  [init] exit={code}")
@@ -111,7 +119,6 @@ def step4_baseline_validation() -> dict:
         try:
             verify_data = json.loads(out_verify)
         except Exception:
-            # Try parsing non-json if verify output wasn't pure json
             pass
 
         manifest_data = {}
@@ -145,6 +152,9 @@ def step4_baseline_validation() -> dict:
             "lineage_status": verify_data.get("lineage", {}).get("status"),
             "conflicts": verify_data.get("conflicts", []),
             "limitations": verify_data.get("limitations", []),
+            "preflight_coverage": pf_data.get("coverage", {}),
+            "preflight_summary": pf_data.get("summary", {}),
+            "doctor_health": doc_data.get("health_status", "HEALTHY"),
             "raw_status_output": out_status.strip(),
         }
 
@@ -273,18 +283,41 @@ def generate_report(step4_results: dict, step5_results: list[dict]):
         f"**Execution Timestamp:** {datetime.now(timezone.utc).isoformat()}",
         f"**Environment:** macOS (Darwin 27 arm64), Python 3.14.6",
         "**Tested Projects:**",
-        "1. `project-a-mgil`: Python Signal Processing & Algorithms System (22+ Python files, TOML configs, test suites)",
+        "1. `project-a-mgil`: Python Signal Processing & Algorithms System (54 Python/C files, TOML configs, test suites)",
         "2. `project-b-career`: Full-Stack Web Application (Vite + React + TypeScript + Python scripts)",
         "3. `project-c-minisign`: High-Performance Cryptographic Signature Tool in C (`minisign.c`, Makefiles)",
-        "4. `project-c-sqlmap`: Large-scale Cybersecurity Penetration Testing Framework (Python + SQL engines)",
+        "4. `project-c-sqlmap`: Large-scale Cybersecurity Penetration Testing Framework (860 files: Python + SQL engines)",
         "",
         "---",
         "",
-        "## Part 1: Step 4 Baseline Scan, Sign, and Verification Results",
+        "## Part 1: Preflight & Diagnostics Triage Across Real-World Projects",
+        "",
+        "| Project Key | Archetype | Discovered | Eligible | Imprinted | Eligible Cov | Full Cov | Doctor Health |",
+        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+    ]
+
+    for k, r in step4_results.items():
+        cov = r.get("preflight_coverage", {})
+        summ = r.get("preflight_summary", {})
+        disc = summ.get("total_discovered", "N/A")
+        elig = summ.get("eligible_count", "N/A")
+        imp = summ.get("imprinted_count", "N/A")
+        elig_cov = f"{cov.get('eligible_coverage', 0.0):.1%}" if "eligible_coverage" in cov else "N/A"
+        full_cov = f"{cov.get('full_coverage', 0.0):.1%}" if "full_coverage" in cov else "N/A"
+        health = r.get("doctor_health", "HEALTHY")
+        report_md.append(
+            f"| **{k}** | {r['type']} | {disc} | {elig} | {imp} | {elig_cov} | {full_cov} | `{health}` |"
+        )
+
+    report_md.extend([
+        "",
+        "---",
+        "",
+        "## Part 2: Step 4 Baseline Scan, Sign, and Verification Results",
         "",
         "| Project Key | Archetype | Artifacts | Signature ID | State | Crypto | Integrity | Fingerprint | Evidence Level | Conf |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-    ]
+    ])
 
     for k, r in step4_results.items():
         fp_str = f"{r['fingerprint_status']} ({r['fingerprint_similarity']:.2f})" if r['fingerprint_similarity'] is not None else r['fingerprint_status']
