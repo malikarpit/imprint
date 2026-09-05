@@ -107,16 +107,21 @@ class KeyStore:
             return current
 
         # Permitted transitions per KEY-MANAGEMENT.md §15:
-        # ACTIVE -> RETIRED
-        # ACTIVE -> REVOKED
-        # RETIRED -> REVOKED
-        # RETIRED -> HISTORICAL
+        # ACTIVE -> RETIRED, REVOKED
+        # RETIRED -> HISTORICAL, REVOKED
+        # HISTORICAL -> REVOKED
         # REVOKED keys are terminal and CANNOT transition to any other state!
-        if current.status == KeyStatus.REVOKED:
-            raise KeyLifecycleError(f"Cannot transition revoked key {key_id} to {new_status.value}.")
+        valid_transitions: dict[KeyStatus, set[KeyStatus]] = {
+            KeyStatus.ACTIVE: {KeyStatus.RETIRED, KeyStatus.REVOKED},
+            KeyStatus.RETIRED: {KeyStatus.HISTORICAL, KeyStatus.REVOKED},
+            KeyStatus.HISTORICAL: {KeyStatus.REVOKED},
+            KeyStatus.REVOKED: set(),
+        }
 
-        if current.status == KeyStatus.RETIRED and new_status == KeyStatus.ACTIVE:
-            raise KeyLifecycleError(f"Cannot reactivate retired key {key_id}.")
+        if new_status not in valid_transitions.get(current.status, set()):
+            raise KeyLifecycleError(
+                f"Invalid key lifecycle transition from {current.status.value} to {new_status.value}."
+            )
 
         updated = KeyRecord(
             key_id=current.key_id,
