@@ -124,7 +124,7 @@ def run_validation_lab(output_dir: Optional[Path] = None) -> bool:
         baseline_dir = tmp_dir / "baseline_polyglot"
 
         print("=================================================================")
-        print("IMPRINT 0.2.0 VALIDATION LABORATORY: FULL HARNESS")
+        print(f"IMPRINT {IMPLEMENTATION_VERSION} VALIDATION LABORATORY: FULL HARNESS")
         print("=================================================================")
         print(f"Generating synthetic 8-language polyglot project at:\n  {baseline_dir}")
         create_clean_synthetic_project(baseline_dir)
@@ -291,7 +291,7 @@ def run_validation_lab(output_dir: Optional[Path] = None) -> bool:
 
     # Build Markdown Audit Report
     md_lines = [
-        "# IMPRINT 0.2.0 Validation Laboratory Comprehensive Audit",
+        f"# IMPRINT {IMPLEMENTATION_VERSION} Validation Laboratory Comprehensive Audit",
         "",
         f"**Date:** {timestamp}  ",
         f"**IMPRINT Version:** {IMPLEMENTATION_VERSION}  ",

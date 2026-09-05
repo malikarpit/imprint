@@ -20,6 +20,11 @@ def main() -> None:
     dist_dir = repo_root / "dist"
 
     print("Step 1: Building distribution artifacts...")
+    if dist_dir.exists():
+        for f in dist_dir.iterdir():
+            if f.is_file():
+                f.unlink()
+
     try:
         import build
     except ImportError:

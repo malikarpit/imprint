@@ -29,6 +29,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from imprint.version import IMPLEMENTATION_VERSION
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 IMPRINT_BIN = REPO_ROOT / ".venv" / "bin" / "imprint"
 VALIDATION_DIR = REPO_ROOT / "validation"
@@ -278,7 +280,7 @@ def step5_controlled_mutations(target_key: str = "project-a-mgil") -> list[dict]
 
 def generate_report(step4_results: dict, step5_results: list[dict]):
     report_md = [
-        "# IMPRINT 0.2.0: Real-World Project Validation Report",
+        f"# IMPRINT {IMPLEMENTATION_VERSION}: Real-World Project Validation Report",
         "",
         f"**Execution Timestamp:** {datetime.now(timezone.utc).isoformat()}",
         f"**Environment:** macOS (Darwin 27 arm64), Python 3.14.6",

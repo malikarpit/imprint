@@ -1,8 +1,8 @@
 {
   "benchmark_name": "IMPRINT Known-Ground-Truth Attribution Benchmark",
   "protocol": "IMPRINT-1",
-  "implementation_version": "0.2.0",
-  "timestamp": "2026-09-05T20:10:06.490228+00:00",
+  "implementation_version": "0.2.1",
+  "timestamp": "2026-09-05T20:16:15.992916+00:00",
   "total_samples": 27,
   "total_pairs_evaluated": 351,
   "transformation_averages": {

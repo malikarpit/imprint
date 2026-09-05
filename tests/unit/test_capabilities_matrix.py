@@ -34,9 +34,12 @@ def test_get_language_support_by_id_and_ext():
     assert none_res is None
 
 
+from imprint.version import IMPLEMENTATION_VERSION
+
+
 def test_get_all_capabilities_payload():
     caps = get_all_capabilities()
-    assert caps["engine_version"] == "0.2.0"
+    assert caps["engine_version"] == IMPLEMENTATION_VERSION
     assert "python" in caps["tier_1_languages"]
     assert "json" in caps["supported_metadata_formats"]
     assert caps["feature_flags"]["preflight_diagnostics"] is True

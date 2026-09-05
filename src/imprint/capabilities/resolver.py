@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Optional
 
+from imprint.version import IMPLEMENTATION_VERSION
 from .matrix import (
     SUPPORTED_FORMATS,
     TIER_1_LANGUAGES,
@@ -32,7 +33,7 @@ def get_language_support(query: str) -> Optional[LanguageSupportEntry]:
 def get_all_capabilities() -> dict[str, Any]:
     """Return dictionary representation of all engine capabilities."""
     return {
-        "engine_version": "0.2.0",
+        "engine_version": IMPLEMENTATION_VERSION,
         "spec_version": "IMPRINT-1",
         "tier_1_languages": {
             k: v.to_dict() for k, v in sorted(TIER_1_LANGUAGES.items())
@@ -53,7 +54,7 @@ def get_all_capabilities() -> dict[str, Any]:
 def format_capabilities_table() -> str:
     """Format human-readable capabilities report."""
     lines = [
-        "IMPRINT CAPABILITIES & SUPPORT MATRIX (v0.2.0)",
+        f"IMPRINT CAPABILITIES & SUPPORT MATRIX (v{IMPLEMENTATION_VERSION})",
         "═" * 72,
         f"{'Language':<12} {'Extensions':<22} {'AST':<6} {'Markers':<9} {'Fingerprint':<12}",
         "─" * 72,

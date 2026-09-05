@@ -1,12 +1,12 @@
 {
   "lab_name": "IMPRINT Validation Laboratory",
-  "imprint_version": "0.2.0",
-  "timestamp": "2026-09-05T20:06:18.702564+00:00",
+  "imprint_version": "0.2.1",
+  "timestamp": "2026-09-05T20:16:10.670252+00:00",
   "total_scenarios": 38,
   "passed_scenarios": 38,
   "failed_scenarios": 0,
   "pass_rate_percent": 100.0,
-  "total_duration_s": 0.841,
+  "total_duration_s": 0.934,
   "category_summary": {
     "clean": {
       "total": 1,
@@ -52,9 +52,9 @@
   "preflight_summary": {
     "object_type": "imprint_preflight_report",
     "schema_version": "1",
-    "project_root": "/private/var/folders/vt/scftdly545l49g8xn0046sxh0000gn/T/imprint_lab_y1xcrk7e/scenario_38_DIAG-12",
+    "project_root": "/private/var/folders/vt/scftdly545l49g8xn0046sxh0000gn/T/imprint_lab_hyik75nd/scenario_38_DIAG-12",
     "project_name": "scenario_38_DIAG-12",
-    "timestamp": "2026-09-05T20:06:19.435980+00:00",
+    "timestamp": "2026-09-05T20:16:11.487482+00:00",
     "summary": {
       "total_discovered": 23,
       "eligible_count": 13,
@@ -509,7 +509,7 @@
       "category": "clean",
       "name": "Clean Polyglot Project Baseline",
       "passed": true,
-      "duration_s": 0.0204,
+      "duration_s": 0.0265,
       "expected": {
         "overall_state": "fully_verified",
         "integrity_status": "match",
@@ -531,7 +531,7 @@
       "category": "integrity",
       "name": "Single-Byte Content Mutation",
       "passed": true,
-      "duration_s": 0.0178,
+      "duration_s": 0.0194,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -558,7 +558,7 @@
       "category": "integrity",
       "name": "Line Added to C Source",
       "passed": true,
-      "duration_s": 0.0175,
+      "duration_s": 0.0187,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -612,7 +612,7 @@
       "category": "integrity",
       "name": "Function Return Modified",
       "passed": true,
-      "duration_s": 0.0174,
+      "duration_s": 0.0178,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -639,7 +639,7 @@
       "category": "integrity",
       "name": "String Literal Tampered",
       "passed": true,
-      "duration_s": 0.0173,
+      "duration_s": 0.018,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -666,7 +666,7 @@
       "category": "integrity",
       "name": "Unmanifested Extra File Added",
       "passed": true,
-      "duration_s": 0.018,
+      "duration_s": 0.0183,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -693,7 +693,7 @@
       "category": "integrity",
       "name": "Signed File Deleted",
       "passed": true,
-      "duration_s": 0.0191,
+      "duration_s": 0.0185,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -720,7 +720,7 @@
       "category": "integrity",
       "name": "Signed File Renamed",
       "passed": true,
-      "duration_s": 0.0224,
+      "duration_s": 0.0187,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -747,7 +747,7 @@
       "category": "canonicalization",
       "name": "CRLF Windows Line Endings",
       "passed": true,
-      "duration_s": 0.0222,
+      "duration_s": 0.0176,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -774,7 +774,7 @@
       "category": "canonicalization",
       "name": "Unicode Normalization Alteration",
       "passed": true,
-      "duration_s": 0.02,
+      "duration_s": 0.0196,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -801,7 +801,7 @@
       "category": "canonicalization",
       "name": "JSON Key Order Reordering in Manifest",
       "passed": true,
-      "duration_s": 0.018,
+      "duration_s": 0.0205,
       "expected": {
         "overall_state": "fully_verified",
         "integrity_status": "match",
@@ -825,7 +825,7 @@
       "category": "markers",
       "name": "Partial Marker Removal",
       "passed": true,
-      "duration_s": 0.0204,
+      "duration_s": 0.0217,
       "expected": {
         "overall_state": "modified",
         "integrity_status": null,
@@ -852,7 +852,7 @@
       "category": "markers",
       "name": "Full Marker Stripping",
       "passed": true,
-      "duration_s": 0.0191,
+      "duration_s": 0.0244,
       "expected": {
         "overall_state": "modified",
         "integrity_status": null,
@@ -878,7 +878,7 @@
       "category": "markers",
       "name": "Copied Foreign Project Marker",
       "passed": true,
-      "duration_s": 0.0173,
+      "duration_s": 0.0209,
       "expected": {
         "overall_state": "modified",
         "integrity_status": null,
@@ -905,7 +905,7 @@
       "category": "markers",
       "name": "Duplicated Marker Injection",
       "passed": true,
-      "duration_s": 0.0172,
+      "duration_s": 0.0197,
       "expected": {
         "overall_state": "modified",
         "integrity_status": null,
@@ -932,7 +932,7 @@
       "category": "provenance",
       "name": "Wrong Project ID in Provenance Assertion",
       "passed": true,
-      "duration_s": 0.0169,
+      "duration_s": 0.0184,
       "expected": {
         "overall_state": "invalid",
         "integrity_status": null,
@@ -959,7 +959,7 @@
       "category": "provenance",
       "name": "Corrupted Provenance JSON File",
       "passed": true,
-      "duration_s": 0.0189,
+      "duration_s": 0.0209,
       "expected": {
         "overall_state": "invalid",
         "integrity_status": null,
@@ -986,7 +986,7 @@
       "category": "lineage",
       "name": "Lineage Self-Loop Cycle",
       "passed": true,
-      "duration_s": 0.0168,
+      "duration_s": 0.0192,
       "expected": {
         "overall_state": "invalid",
         "integrity_status": null,
@@ -1013,7 +1013,7 @@
       "category": "lineage",
       "name": "Valid Diamond DAG",
       "passed": true,
-      "duration_s": 0.0168,
+      "duration_s": 0.0191,
       "expected": {
         "overall_state": "fully_verified",
         "integrity_status": null,
@@ -1037,7 +1037,7 @@
       "category": "crypto",
       "name": "Truncated Cryptographic Signature",
       "passed": true,
-      "duration_s": 0.0168,
+      "duration_s": 0.0194,
       "expected": {
         "overall_state": "invalid",
         "integrity_status": null,
@@ -1063,7 +1063,7 @@
       "category": "crypto",
       "name": "Missing Signature JSON Artifact",
       "passed": true,
-      "duration_s": 0.0178,
+      "duration_s": 0.0185,
       "expected": {
         "overall_state": "partially_verified",
         "integrity_status": null,
@@ -1089,7 +1089,7 @@
       "category": "crypto",
       "name": "Wrong Public Key Substitution",
       "passed": true,
-      "duration_s": 0.0174,
+      "duration_s": 0.0181,
       "expected": {
         "overall_state": "invalid",
         "integrity_status": null,
@@ -1115,7 +1115,7 @@
       "category": "compound",
       "name": "Tampered Content with Valid Signature",
       "passed": true,
-      "duration_s": 0.0169,
+      "duration_s": 0.0179,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -1143,7 +1143,7 @@
       "category": "filesystem",
       "name": "Non-UTF8 Corrupted Source File",
       "passed": true,
-      "duration_s": 0.017,
+      "duration_s": 0.0202,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1170,7 +1170,7 @@
       "category": "filesystem",
       "name": "Zero-Byte Unmanifested File",
       "passed": true,
-      "duration_s": 0.017,
+      "duration_s": 0.0184,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1197,7 +1197,7 @@
       "category": "diagnostics",
       "name": "Unknown Language Source",
       "passed": true,
-      "duration_s": 0.0207,
+      "duration_s": 0.0187,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1224,7 +1224,7 @@
       "category": "diagnostics",
       "name": "Unsupported File Extension",
       "passed": true,
-      "duration_s": 0.0177,
+      "duration_s": 0.0189,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1251,7 +1251,7 @@
       "category": "diagnostics",
       "name": "Malformed Source Code Syntax Error",
       "passed": true,
-      "duration_s": 0.0166,
+      "duration_s": 0.0178,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -1278,7 +1278,7 @@
       "category": "diagnostics",
       "name": "Adapter Parser Internal Exception",
       "passed": true,
-      "duration_s": 0.0175,
+      "duration_s": 0.0196,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1305,7 +1305,7 @@
       "category": "diagnostics",
       "name": "Permission Denied on Source File",
       "passed": true,
-      "duration_s": 0.0174,
+      "duration_s": 0.0193,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1332,7 +1332,7 @@
       "category": "diagnostics",
       "name": "Broken Symlink in Tree",
       "passed": true,
-      "duration_s": 0.0181,
+      "duration_s": 0.0186,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -1359,7 +1359,7 @@
       "category": "diagnostics",
       "name": "Binary Data File Injected",
       "passed": true,
-      "duration_s": 0.0173,
+      "duration_s": 0.0187,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1386,7 +1386,7 @@
       "category": "diagnostics",
       "name": "Deliberate Policy Exclusion Filter",
       "passed": true,
-      "duration_s": 0.0171,
+      "duration_s": 0.0195,
       "expected": {
         "overall_state": "fully_verified",
         "integrity_status": "match",
@@ -1410,7 +1410,7 @@
       "category": "diagnostics",
       "name": "Ambiguous Extensionless File",
       "passed": true,
-      "duration_s": 0.0176,
+      "duration_s": 0.018,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "extra",
@@ -1437,7 +1437,7 @@
       "category": "diagnostics",
       "name": "Non-UTF8 Invalid Encoding",
       "passed": true,
-      "duration_s": 0.0183,
+      "duration_s": 0.0177,
       "expected": {
         "overall_state": "modified",
         "integrity_status": "mismatch",
@@ -1475,7 +1475,7 @@
         "integrity_status": "match",
         "crypto_status": "verified",
         "conflicts": [
-          "Provenance evidence cannot be validated: [Errno 2] No such file or directory: '/private/var/folders/vt/scftdly545l49g8xn0046sxh0000gn/T/imprint_lab_y1xcrk7e/scenario_37_DIAG-11/.imprint/evidence/provenance.json'",
+          "Provenance evidence cannot be validated: [Errno 2] No such file or directory: '/private/var/folders/vt/scftdly545l49g8xn0046sxh0000gn/T/imprint_lab_hyik75nd/scenario_37_DIAG-11/.imprint/evidence/provenance.json'",
           "Conflicting evidence: provenance_assertion from provenance.json"
         ],
         "limitations": []
@@ -1491,7 +1491,7 @@
       "category": "diagnostics",
       "name": "Mixed Polyglot Multi-Failure Project",
       "passed": true,
-      "duration_s": 0.0166,
+      "duration_s": 0.0181,
       "expected": {
         "overall_state": "modified",
         "integrity_status": null,

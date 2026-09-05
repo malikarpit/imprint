@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "imprint"
-version = "0.2.0"
+version = "0.2.1"
 description = "IMPRINT — Personal Engineering Identity & Attribution Framework"
 readme = "docs/README.md"
 license = { text = "MIT" }

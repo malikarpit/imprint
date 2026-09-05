@@ -1,16 +1,16 @@
 {
-  "audit_version": "2.0.0",
-  "generated_at_utc": "2026-09-05T19:15:00Z",
+  "audit_version": "2.1.0",
+  "generated_at_utc": "2026-09-05T20:18:00Z",
   "framework": {
     "name": "IMPRINT-1",
     "title": "Personal Engineering Identity & Attribution Framework",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "protocol": "IMPRINT-1",
     "git": {
-      "branch": "validation/0.1.1",
-      "tag": "v0.2.0-verified",
+      "branch": "validation/0.2.1",
+      "tag": "v0.2.1-verified",
       "baseline_commit": "df370f3",
-      "latest_commit": "d6e789f",
+      "latest_commit": "bdcfc5f",
       "status": "clean"
     },
     "environment": {
@@ -20,18 +20,18 @@
     }
   },
   "test_execution_summary": {
-    "total_tests": 153,
-    "passed": 153,
+    "total_tests": 203,
+    "passed": 203,
     "failed": 0,
     "skipped": 0,
     "errors": 0,
     "pass_rate_percentage": 100.0,
-    "duration_seconds": 3.71,
+    "duration_seconds": 12.67,
     "subsystem_breakdown": {
       "unit": {
-        "tests": 76,
+        "tests": 103,
         "status": "passed",
-        "scope": "Domain models, diagnostics models, reason codes, decision tree, doctor triage, capabilities matrix, cryptography, canonicalization, markers, hashing, derivation, registry"
+        "scope": "Domain models, diagnostics models, failure ownership triage, reason codes, decision tree, doctor explanations, capabilities matrix, cryptography, canonicalization, markers, hashing, derivation, registry, vault resilience, cross-platform invariance, targeted subsystem coverage"
       },
       "language_adapters": {
         "tests": 8,
@@ -39,14 +39,14 @@
         "scope": "Python, C, C++, JavaScript, TypeScript, HTML, CSS, SQL"
       },
       "integration": {
-        "tests": 18,
+        "tests": 21,
         "status": "passed",
-        "scope": "Preflight scan, doctor triage, capabilities query, inspect diagnostics, validation lab runner under pytest, key lifecycle, git integration"
+        "scope": "Preflight scan, doctor triage, capabilities query, inspect diagnostics, validation lab runner under pytest, key lifecycle, git integration, clean install in isolated venv, attribution benchmark runner"
       },
       "e2e": {
-        "tests": 26,
+        "tests": 30,
         "status": "passed",
-        "scope": "Multilingual development lifecycle, evidence persistence, provenance binding, lineage DAGs, fingerprint resistance, tamper detection"
+        "scope": "Multilingual development lifecycle, evidence persistence, provenance binding, lineage DAGs, git history lifecycle commit DAGs, fingerprint resistance, tamper detection"
       },
       "security": {
         "tests": 20,
@@ -57,31 +57,48 @@
         "tests": 5,
         "status": "passed",
         "scope": "Evidence synthesis matrix, non-claims boundary, confidence capping, multi-class aggregation (P, I, L, M, F, H)"
+      },
+      "compatibility": {
+        "tests": 3,
+        "status": "passed",
+        "scope": "v0.2.0 signed fixture verification, manifest schema and generator backward compatibility, decoupled CLI output validation"
       }
     }
   },
   "validation_lab_summary": {
     "status": "verified",
-    "total_scenarios": 26,
-    "passed_scenarios": 26,
+    "total_scenarios": 38,
+    "passed_scenarios": 38,
     "failed_scenarios": 0,
     "pass_rate_percentage": 100.0,
     "suites_tested": [
-      "clean",
-      "integrity",
       "canonicalization",
-      "markers",
-      "provenance",
-      "lineage",
-      "crypto",
+      "clean",
       "compound",
-      "filesystem"
+      "crypto",
+      "diagnostics",
+      "filesystem",
+      "integrity",
+      "lineage",
+      "markers",
+      "provenance"
     ],
     "fingerprint_benchmark": {
       "variants": 12,
       "pairwise_comparisons": 144,
       "matrix_status": "complete"
     }
+  },
+  "attribution_benchmark_summary": {
+    "status": "verified",
+    "samples_evaluated": 27,
+    "pairwise_comparisons": 351,
+    "precision_at_tau_070": 100.0,
+    "precision_at_tau_060": 91.7,
+    "recall_at_tau_070": 8.9,
+    "recall_at_tau_050": 42.2,
+    "f1_score_at_tau_050": 0.447,
+    "separability_status": "verified"
   },
   "real_world_validation_summary": {
     "status": "verified",
@@ -99,24 +116,24 @@
     }
   },
   "code_coverage": {
-    "total_statements": 4334,
-    "missed_statements": 641,
-    "overall_coverage_percentage": 85.0,
+    "total_statements": 4562,
+    "missed_statements": 575,
+    "overall_coverage_percentage": 87.0,
     "subsystem_coverage": {
       "core": 90.0,
-      "crypto": 91.0,
-      "fingerprint": 89.0,
-      "verify": 88.0,
+      "crypto": 93.0,
+      "fingerprint": 91.0,
+      "verify": 96.0,
       "markers": 89.0,
-      "registry": 92.0,
-      "languages": 91.0,
-      "preflight": 95.0,
-      "diagnostics": 85.0,
-      "capabilities": 95.0,
-      "formats": 81.0,
+      "registry": 95.0,
+      "languages": 94.0,
+      "preflight": 98.0,
+      "diagnostics": 88.0,
+      "capabilities": 100.0,
+      "formats": 97.0,
       "integrations": 84.0,
-      "utils": 77.0,
-      "vault": 81.0,
+      "utils": 92.0,
+      "vault": 94.0,
       "cli": 83.0
     }
   },
@@ -124,15 +141,15 @@
     "status": "verified",
     "artifacts": [
       {
-        "filename": "imprint-0.2.0-py3-none-any.whl",
+        "filename": "imprint-0.2.1-py3-none-any.whl",
         "format": "wheel",
-        "sha256": "c721e8da9e7afa232fc77cb133e47d723c5d6d09f99f835584ba0442d5c41534",
+        "sha256": "7c7a2a92ea4a1d35a7475b92dbc06f4065c73a3ecc151549de1de0c1cc6a8242",
         "checksum_verified": true
       },
       {
-        "filename": "imprint-0.2.0.tar.gz",
+        "filename": "imprint-0.2.1.tar.gz",
         "format": "sdist",
-        "sha256": "c3793776faece6d88950ba2acd9fd34c389f69a9b47fde56ce2a76ddbe698905",
+        "sha256": "6f7fbb19e47afa7ec1c105613667f993f97c9ac5c51cacc771acef8d5ca5cadb",
         "checksum_verified": true
       }
     ]
@@ -146,7 +163,10 @@
       "INV-04: Markers or fingerprints alone never produce cryptographic_proof",
       "INV-05: Missing artifacts yield MODIFIED state with missing integrity status",
       "INV-06: Unmanifested extra files yield MODIFIED state with extra integrity status",
-      "INV-07: Zero Silent Omissions: every file receives explicit disposition and owner"
+      "INV-07: Zero Silent Omissions: every file receives explicit disposition and owner",
+      "INV-08: Decoupled Verification & Coverage: verification state never alters coverage metrics",
+      "INV-09: Vault Hardening: wrong passphrases, truncated payloads, and corrupted tags fail closed",
+      "INV-10: Cross-Platform Path & Encoding Invariance: CRLF and Unicode NFC produce byte-deterministic results"
     ]
   }
 }

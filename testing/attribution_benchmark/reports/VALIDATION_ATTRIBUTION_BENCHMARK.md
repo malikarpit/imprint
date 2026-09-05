@@ -1,7 +1,7 @@
 # IMPRINT Known-Ground-Truth Attribution Benchmark
 
-**Implementation Version**: `0.2.0`  
-**Timestamp**: `2026-09-05T20:10:06.490228+00:00`  
+**Implementation Version**: `0.2.1`  
+**Timestamp**: `2026-09-05T20:16:15.992916+00:00`  
 **Total Samples**: 27 (3 specifications × 9 transformation variants)  
 **Pairwise Evaluations**: 351 pairs  
 

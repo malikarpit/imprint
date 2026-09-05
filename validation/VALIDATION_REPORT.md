@@ -1,6 +1,6 @@
-# IMPRINT 0.2.0: Real-World Project Validation Report
+# IMPRINT 0.2.1: Real-World Project Validation Report
 
-**Execution Timestamp:** 2026-09-05T19:10:39.167018+00:00
+**Execution Timestamp:** 2026-09-05T20:17:10.483442+00:00
 **Environment:** macOS (Darwin 27 arm64), Python 3.14.6
 **Tested Projects:**
 1. `project-a-mgil`: Python Signal Processing & Algorithms System (54 Python/C files, TOML configs, test suites)
@@ -25,10 +25,10 @@
 
 | Project Key | Archetype | Artifacts | Signature ID | State | Crypto | Integrity | Fingerprint | Evidence Level | Conf |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **project-a-mgil** | Python / Backend & Algorithms | 121 | `IMPRINT-S-PSrjy5lG...` | `fully_verified` | `verified` | `match` (121/121) | `match (1.00)` | `cryptographic_proof` | `high` |
-| **project-b-career** | TypeScript / React / Vite FullStack | 95 | `IMPRINT-S-goBgq75M...` | `fully_verified` | `verified` | `match` (95/95) | `match (1.00)` | `cryptographic_proof` | `high` |
-| **project-c-minisign** | C / Cryptographic Security | 26 | `IMPRINT-S-l6P0ydFg...` | `fully_verified` | `verified` | `match` (26/26) | `match (1.00)` | `cryptographic_proof` | `high` |
-| **project-c-sqlmap** | Python + SQL / Cybersecurity | 860 | `IMPRINT-S-wjg77SW_...` | `fully_verified` | `verified` | `match` (860/860) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-a-mgil** | Python / Backend & Algorithms | 121 | `IMPRINT-S-YDn2cOeW...` | `fully_verified` | `verified` | `match` (121/121) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-b-career** | TypeScript / React / Vite FullStack | 95 | `IMPRINT-S-I-4J8VJk...` | `fully_verified` | `verified` | `match` (95/95) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-c-minisign** | C / Cryptographic Security | 26 | `IMPRINT-S-nvgcniEl...` | `fully_verified` | `verified` | `match` (26/26) | `match (1.00)` | `cryptographic_proof` | `high` |
+| **project-c-sqlmap** | Python + SQL / Cybersecurity | 860 | `IMPRINT-S-q3OwxY8e...` | `fully_verified` | `verified` | `match` (860/860) | `match (1.00)` | `cryptographic_proof` | `high` |
 
 ---
 
