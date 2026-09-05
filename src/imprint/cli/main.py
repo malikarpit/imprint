@@ -76,6 +76,15 @@ def _build_parser() -> argparse.ArgumentParser:
     p_inspect = sub.add_parser("inspect", parents=[parent], help="Inspect IMPRINT metadata (read-only)")
     p_inspect.add_argument("target", nargs="?", default=".", help="File or directory")
 
+    # stamp
+    p_stamp = sub.add_parser("stamp", parents=[parent], help="Inject visible or structural attribution markers into project files")
+    p_stamp.add_argument("target", nargs="?", default=".", help="Target file or project root directory")
+    p_stamp.add_argument("--visible", action="store_true", help="Stamp README.md with M1 visible badge and attribution block")
+    p_stamp.add_argument("--header", action="store_true", help="Stamp source files with M3 structural comment headers")
+    p_stamp.add_argument("--identity", type=str, default=None, help="Identity ID to stamp (defaults to active identity)")
+    p_stamp.add_argument("--project-id", type=str, default=None, help="Project ID to stamp (defaults to project config)")
+    p_stamp.add_argument("--dry-run", action="store_true", help="Show files that would be modified without changing them")
+
     # preflight
     p_preflight = sub.add_parser("preflight", parents=[parent], help="Non-mutating project preflight & compatibility scan")
     p_preflight.add_argument("target", nargs="?", default=".", help="Target directory")
@@ -146,6 +155,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             return _cmd_fingerprint(args)
         elif args.command == "inspect":
             return _cmd_inspect(args)
+        elif args.command == "stamp":
+            return _cmd_stamp(args)
         elif args.command == "preflight":
             return _cmd_preflight(args)
         elif args.command == "doctor":
@@ -678,6 +689,132 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
                         print(f"  {k}: {v}")
         except Exception:
             print("  (cannot parse)")
+    return EXIT_SUCCESS
+
+
+def _cmd_stamp(args: argparse.Namespace) -> int:
+    """Inject visible and/or structural attribution markers into project files."""
+    from imprint.markers.engine import inject_header_marker
+    from imprint.markers.visible import inject_readme_attribution
+
+    raw_target = args.target if args.target and args.target != "." else (args.project or ".")
+    target_path = Path(raw_target).resolve()
+
+    # Locate project root (look for .imprint upward if target is a file)
+    if target_path.is_file():
+        project_root = target_path.parent
+        curr = target_path.parent
+        while curr != curr.parent:
+            if (curr / ".imprint").exists():
+                project_root = curr
+                break
+            curr = curr.parent
+    else:
+        project_root = target_path
+
+    # Determine project_id
+    project_id = args.project_id
+    if not project_id:
+        cfg_file = project_root / ".imprint" / "config.json"
+        if cfg_file.exists():
+            try:
+                cfg = json.loads(cfg_file.read_text("utf-8"))
+                project_id = cfg.get("project_id")
+            except Exception:
+                pass
+    if not project_id:
+        project_id = f"IMPRINT-P-{project_root.name}"
+
+    # Determine identity_id
+    identity_id = args.identity
+    if not identity_id:
+        sig_file = project_root / ".imprint" / "signature.json"
+        if sig_file.exists():
+            try:
+                sig = json.loads(sig_file.read_text("utf-8"))
+                identity_id = sig.get("signer", {}).get("identity_id")
+            except Exception:
+                pass
+    if not identity_id:
+        identity_id = f"IMPRINT-M1-{project_root.name}-author"
+
+    stamped_files: list[str] = []
+
+    # Case 1: Target is a single file
+    if target_path.is_file():
+        rel = target_path.relative_to(project_root) if target_path.is_relative_to(project_root) else target_path
+        content = target_path.read_text("utf-8", errors="replace")
+        suffix = target_path.suffix.lower()
+
+        if suffix in (".md", ".markdown", ".rst") or target_path.name.lower().startswith("readme"):
+            new_content = inject_readme_attribution(content, identity_id, project_id)
+        else:
+            comment_prefix = "#"
+            if suffix in (".ts", ".tsx", ".js", ".jsx", ".c", ".h", ".cpp", ".hpp"):
+                comment_prefix = "//"
+            elif suffix == ".sql":
+                comment_prefix = "--"
+            new_content = inject_header_marker(content, identity_id, project_id, comment_prefix=comment_prefix)
+
+        if new_content != content:
+            if not args.dry_run:
+                target_path.write_text(new_content, encoding="utf-8")
+            stamped_files.append(str(rel))
+            print(f"Stamped: {rel} ({'dry-run' if args.dry_run else 'modified'})")
+        else:
+            print(f"Already stamped: {rel}")
+        return EXIT_SUCCESS
+
+    # Case 2: Target is project root or directory
+    do_visible = args.visible or (not args.visible and not args.header)
+    do_header = args.header or (not args.visible and not args.header)
+
+    # Visible stamping in README
+    if do_visible:
+        for r_name in ("README.md", "readme.md", "README.markdown", "README"):
+            r_file = project_root / r_name
+            if r_file.exists():
+                content = r_file.read_text("utf-8", errors="replace")
+                new_content = inject_readme_attribution(content, identity_id, project_id)
+                if new_content != content:
+                    if not args.dry_run:
+                        r_file.write_text(new_content, encoding="utf-8")
+                    stamped_files.append(r_name)
+                    print(f"Stamped visible marker: {r_name}")
+                else:
+                    print(f"Visible marker already present: {r_name}")
+                break
+
+    # Header stamping in source files
+    if do_header:
+        from imprint.verify.scanner import scan_project
+        for rel_str in scan_project(project_root):
+            if rel_str.startswith(".imprint"):
+                continue
+            f_path = project_root / rel_str
+            suffix = f_path.suffix.lower()
+            if suffix not in (".py", ".ts", ".tsx", ".js", ".jsx", ".c", ".h", ".cpp", ".sql"):
+                continue
+            try:
+                content = f_path.read_text("utf-8", errors="replace")
+                comment_prefix = "#"
+                if suffix in (".ts", ".tsx", ".js", ".jsx", ".c", ".h", ".cpp"):
+                    comment_prefix = "//"
+                elif suffix == ".sql":
+                    comment_prefix = "--"
+                new_content = inject_header_marker(content, identity_id, project_id, comment_prefix=comment_prefix)
+                if new_content != content:
+                    if not args.dry_run:
+                        f_path.write_text(new_content, encoding="utf-8")
+                    stamped_files.append(rel_str)
+                    if len(stamped_files) <= 10:
+                        print(f"Stamped header marker: {rel_str}")
+            except Exception:
+                continue
+        if len(stamped_files) > 10:
+            print(f"... and {len(stamped_files) - 10} additional source files stamped.")
+
+    print(f"\nDone. Stamped {len(stamped_files)} file(s) with identity '{identity_id}' and project '{project_id}'.")
     return EXIT_SUCCESS
 
 

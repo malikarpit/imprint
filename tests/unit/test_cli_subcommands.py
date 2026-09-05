@@ -79,3 +79,57 @@ def test_cli_full_project_workflow(tmp_path, capsys):
     captured = capsys.readouterr()
     data = json.loads(captured.out)
     assert data["overall_state"] in ("fully_verified", "cryptographically_verified")
+
+
+def test_cli_stamp_command(tmp_path, capsys):
+    proj_dir = tmp_path / "stamp_project"
+    proj_dir.mkdir()
+    readme = proj_dir / "README.md"
+    readme.write_text("# Stamp Project\n\nSome intro text.\n", encoding="utf-8")
+    script = proj_dir / "tool.py"
+    script.write_text("#!/usr/bin/env python\nprint('tool running')\n", encoding="utf-8")
+
+    # Init project
+    assert main(["--project", str(proj_dir), "init", "--name", "stamp-demo"]) == EXIT_SUCCESS
+    capsys.readouterr()
+
+    # Dry-run stamp
+    assert main(["--project", str(proj_dir), "stamp", "--dry-run", str(script)]) == EXIT_SUCCESS
+    captured = capsys.readouterr()
+    assert "dry-run" in captured.out
+
+    # Actual stamp on single file
+    assert main(["--project", str(proj_dir), "stamp", str(script)]) == EXIT_SUCCESS
+    content_script = script.read_text("utf-8")
+    lines = content_script.splitlines()
+    assert lines[0] == "#!/usr/bin/env python"
+    assert "IMPRINT-identity:" in lines[1]
+    assert "IMPRINT-project:" in lines[1]
+
+    # Stamp visible on README
+    assert main(["--project", str(proj_dir), "stamp", "--visible", str(proj_dir)]) == EXIT_SUCCESS
+    content_readme = readme.read_text("utf-8")
+    assert "[![IMPRINT]" in content_readme
+    assert "## Attribution" in content_readme
+
+    # Inspect verifies markers are recognized
+    assert main(["inspect", str(readme)]) == EXIT_SUCCESS
+    cap_readme = capsys.readouterr()
+    assert "Markers Found:" in cap_readme.out
+    assert "m1_visible" in cap_readme.out
+
+    assert main(["inspect", str(script)]) == EXIT_SUCCESS
+    cap_script = capsys.readouterr()
+    assert "Markers Found:" in cap_script.out
+    assert "m3_structural" in cap_script.out
+
+    # Sign and verify recognizes markers: present
+    assert main(["--project", str(proj_dir), "sign"]) == EXIT_SUCCESS
+    capsys.readouterr()
+
+    assert main(["--project", str(proj_dir), "verify", "--json"]) == EXIT_SUCCESS
+    verify_out = capsys.readouterr()
+    verify_data = json.loads(verify_out.out)
+    assert verify_data["overall_state"] == "fully_verified"
+    assert verify_data["markers"]["status"] == "present"
+

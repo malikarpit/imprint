@@ -70,6 +70,13 @@ def extract_markers(
             except Exception:
                 _log.debug("Skipping malformed metadata marker at %s:%d", file_path, i)
 
+    # M1 Visible markers (documentation, readmes, text)
+    try:
+        from .visible import extract_visible_markers
+        markers.extend(extract_visible_markers(content, file_path))
+    except Exception:
+        pass
+
     return markers
 
 
@@ -82,6 +89,7 @@ def inject_header_marker(
     """Inject an M3 structural header marker at the top of a source file.
 
     If a marker already exists, no change is made.
+    Preserves shebang (#!...) on line 1 if present.
     """
     marker_line = (
         f"{comment_prefix} IMPRINT-identity: {identity_id}  "
@@ -90,6 +98,12 @@ def inject_header_marker(
     # Check if already present.
     if identity_id in content and project_id in content:
         return content
+
+    if content.startswith("#!"):
+        parts = content.split("\n", 1)
+        shebang = parts[0]
+        rest = parts[1] if len(parts) > 1 else ""
+        return f"{shebang}\n{marker_line}\n{rest}"
     return marker_line + "\n" + content
 
 
