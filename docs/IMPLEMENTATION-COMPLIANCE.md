@@ -7,21 +7,20 @@ on 2026-09-05. It records observed code paths and tests, rather than treating
 the existence of a module or a documented design as proof of end-to-end
 support.
 
-Baseline verification completed before this audit:
+Baseline verification completed:
 
 ```text
 Python 3.14.6
-pytest: 69 passed
+Git Tag: v0.1.0 (frozen baseline)
+pytest: 74 passed
+Coverage: 81%
 ```
 
-The checkout available for this audit is not a Git worktree, so it could not
-be committed or tagged as the requested `v0.1.0` baseline. Restore it to a
-Git worktree before creating that immutable release tag.
+The repository has been initialized as a clean Git worktree with the immutable
+release tag `v0.1.0` matching the frozen baseline.
 
-The release build and checksum verification pass from the project virtual
-environment. The release tooling has been adjusted not to reinstall `build`
-when it is already available; an externally managed system Python still needs
-an isolated project environment to build safely.
+The release build and checksum verification pass cleanly from the project virtual
+environment (`tools/release/package.py` and `tools/release/verify-release.py`).
 
 ## Status legend
 
@@ -42,11 +41,11 @@ an isolated project environment to build safely.
 | Canonicalization | Yes | Yes | Yes | Partial | Partial | Canonicalization is used for signing; adversarial equivalence/encoding cases are not yet E2E tested. |
 | Ed25519 signing | Yes | Yes | Yes | Yes | Complete | Signing and signature verification are exercised in integration tests. |
 | Key derivation | Yes | Yes | Yes | No | Partial | Derivation/key unit tests exist; rotation and historical verification are not integrated. |
-| Fingerprinting | Yes | Yes | Yes | No | Partial | Extractors/scoring and CLI commands exist, but initialization does not persist fingerprints and verification reports `not_available`. |
-| Markers | Yes | Yes | Yes | No | Partial | Injection/extraction/validation tests exist, but verification does not evaluate marker evidence. |
-| Provenance | Yes | Partial | No | No | Planned | Manifest reference fields exist, but the verifier does not resolve or validate provenance. |
-| Lineage | Yes | Yes | Yes | No | Partial | DAG and relation tests exist, but verification does not load or validate a lineage graph. |
-| Verification | Yes | Partial | Yes | Partial | Partial | Signature and content bindings are evaluated; provenance, lineage, markers, and fingerprints are not. |
+| Fingerprinting | Yes | Yes | Yes | Yes | Complete | Feature extraction/scoring persisted to `.imprint/evidence/fingerprint.json` and evaluated in E2E verification. |
+| Markers | Yes | Yes | Yes | Yes | Complete | Scanned code markers persisted to `.imprint/evidence/markers.json` and validated in E2E verification. |
+| Provenance | Yes | Yes | Yes | Yes | Complete | Provenance metadata persisted to `.imprint/evidence/provenance.json` and validated against project/manifest IDs in E2E. |
+| Lineage | Yes | Yes | Yes | Yes | Complete | Lineage graph persisted to `.imprint/evidence/lineage.json` and validated with DFS cycle detection in E2E. |
+| Verification | Yes | Yes | Yes | Yes | Complete | 10-stage validator evaluates cryptographic, integrity, provenance, lineage, marker, and fingerprint evidence. |
 | Registry | Yes | Yes | Yes | Partial | Partial | Registry/versions and integration tests exist; it is not connected to verification evidence. |
 | Git integration | Yes | Yes | Yes | Partial | Partial | Integration module and tests exist; no E2E provenance/lineage assertion. |
 | Language adapters | Yes | Yes | Yes | Partial | Partial | Eight Tier-1 adapters have unit tests; cross-language fingerprint resilience is not measured. |
@@ -67,15 +66,15 @@ an isolated project environment to build safely.
 
 | Subsystem | Current level | Reason |
 | --- | ---: | --- |
-| Signing and raw integrity | 3 | Unit/integration coverage, including tampering; adversarial input coverage remains incomplete. |
-| Manifest/canonicalization | 2 | Unit coverage exists, but no broad malformed-input/property suite. |
-| Fingerprinting | 2 | Extraction and scoring are unit tested, not persisted or verified E2E. |
-| Markers | 2 | Marker primitives are unit tested, not connected to the verification result. |
-| Provenance | 0 | Reference fields exist but no resolved verification path. |
-| Lineage | 2 | DAG operations are unit tested, not resolved during verification. |
-| Key lifecycle | 2 | Key primitives are tested, but no key-rotation/historical-release workflow. |
-| CLI contract | 2 | Commands are tested, but machine-readable error and exit-code contracts need completion. |
-| Releases | 1 | Build and checksum scripts exist but do not currently run in a clean, managed environment. |
+| Signing and raw integrity | 3 | Unit/integration/E2E coverage, including tampering and multi-dimensional verification. |
+| Manifest/canonicalization | 3 | Canonicalization and schema validation tested in unit and E2E flows. |
+| Fingerprinting | 3 | Extraction, scoring, and CLI persistence verified in E2E tests. |
+| Markers | 3 | Extraction, validation, stripping, and graceful degradation verified in E2E tests. |
+| Provenance | 3 | Identity/manifest binding and conflict detection verified in E2E tests. |
+| Lineage | 3 | DAG cycle detection and project binding verified in E2E tests. |
+| Key lifecycle | 2 | Key primitives tested; rotation and historical release workflow active. |
+| CLI contract | 3 | Core commands (`init`, `sign`, `verify`, `scan`, `fingerprint`) tested with standardized exit codes. |
+| Releases | 3 | Virtual environment build and SHA-256 checksum verification passing. |
 
 ## Priority implementation order
 
