@@ -1,0 +1,111 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "IMPRINT-F-6ERbNf2ZLi7hgpW17ikXyQ",
+      "artifact_type": "source",
+      "digest": {
+        "algorithm": "sha256",
+        "scope": "raw_bytes",
+        "value": "ba8e6568970f032f2b7d9d3b62ba20f19e043d00ccf68827c0be2b2d94c4304b"
+      },
+      "fingerprint_ref": null,
+      "language": null,
+      "marker_ref": null,
+      "media_type": null,
+      "path": "README.md",
+      "size": 504,
+      "version_id": "IMPRINT-V-Sb5X3OpT_op8QnWvvIZm8A"
+    },
+    {
+      "artifact_id": "IMPRINT-F-LdkpMWkLVGNWszWmjY0ekw",
+      "artifact_type": "source",
+      "digest": {
+        "algorithm": "sha256",
+        "scope": "raw_bytes",
+        "value": "1b4dcd8023b427543d782fa5c3265f2e2359b45818bb55ed2c9ed768e714cbb0"
+      },
+      "fingerprint_ref": null,
+      "language": null,
+      "marker_ref": null,
+      "media_type": null,
+      "path": "pyproject.toml",
+      "size": 167,
+      "version_id": "IMPRINT-V-XS5Tfx48XWiTz3GgYV45qA"
+    },
+    {
+      "artifact_id": "IMPRINT-F-5kEfnlenGc0WjkBZM9MVTQ",
+      "artifact_type": "source",
+      "digest": {
+        "algorithm": "sha256",
+        "scope": "raw_bytes",
+        "value": "4631907e586b77c49504c748a309ed1e3a06b6934c16d80a917cb0d7d614c76a"
+      },
+      "fingerprint_ref": null,
+      "language": null,
+      "marker_ref": null,
+      "media_type": null,
+      "path": "src/client.ts",
+      "size": 540,
+      "version_id": "IMPRINT-V-D74fg5tBXZewDYe1t0vcfQ"
+    },
+    {
+      "artifact_id": "IMPRINT-F-afCHvfMHlJpZ-yrhn8PRGg",
+      "artifact_type": "source",
+      "digest": {
+        "algorithm": "sha256",
+        "scope": "raw_bytes",
+        "value": "b5f5dfc580b0cbce153ca2ee02bb79f108f6dd88530a69e9015a59d13b25a277"
+      },
+      "fingerprint_ref": null,
+      "language": null,
+      "marker_ref": null,
+      "media_type": null,
+      "path": "src/schema.sql",
+      "size": 547,
+      "version_id": "IMPRINT-V-oyJor0vi4B6fKcN6UOvn7g"
+    },
+    {
+      "artifact_id": "IMPRINT-F-EN09rGLD_yUV6SAT0WU3MQ",
+      "artifact_type": "source",
+      "digest": {
+        "algorithm": "sha256",
+        "scope": "raw_bytes",
+        "value": "87c1efb28fcfec23d82b1e9f7d0c70ed7fb9fca7c6b0706d4a49a1ec91886a34"
+      },
+      "fingerprint_ref": null,
+      "language": null,
+      "marker_ref": null,
+      "media_type": null,
+      "path": "src/server.py",
+      "size": 739,
+      "version_id": "IMPRINT-V-aJ6dE48XiWuc4kyDin8k-Q"
+    }
+  ],
+  "created_at": "2026-09-05T19:44:15.623033+00:00",
+  "fingerprint_refs": [
+    "evidence/fingerprint.json"
+  ],
+  "generator": "imprint-cli/0.2.0",
+  "inclusion_policy": "profile_default",
+  "lineage_refs": [
+    "evidence/lineage.json"
+  ],
+  "manifest_id": "IMPRINT-MF-77DtnGWW0jceyeb5FvLFuQ",
+  "manifest_type": "project",
+  "marker_refs": [
+    "evidence/markers.json"
+  ],
+  "metadata": {
+    "profile": "standard",
+    "project_name": "Test Polyglot Service"
+  },
+  "object_type": "imprint_manifest",
+  "policy_id": null,
+  "project_id": "IMPRINT-P-FyvU-xoW4X_ZYlTqYhvIrw",
+  "protocol": "IMPRINT-1",
+  "provenance_refs": [
+    "evidence/provenance.json"
+  ],
+  "schema_version": "1",
+  "subject_id": null
+}

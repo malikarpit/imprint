@@ -789,7 +789,7 @@ def _cmd_stamp(args: argparse.Namespace) -> int:
     if do_header:
         from imprint.verify.scanner import scan_project
         for rel_str in scan_project(project_root):
-            if rel_str.startswith(".imprint"):
+            if str(rel_str).startswith(".imprint"):
                 continue
             f_path = project_root / rel_str
             suffix = f_path.suffix.lower()

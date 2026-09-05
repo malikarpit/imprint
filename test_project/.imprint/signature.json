@@ -1,0 +1,35 @@
+{
+  "object_type": "imprint_signature",
+  "schema_version": "1",
+  "signature_id": "IMPRINT-S-qK5RguhATpBmxBnFAVUauQ",
+  "protocol": "IMPRINT-1",
+  "algorithm": {
+    "signature_algorithm": "ed25519",
+    "hash_algorithm": "sha256"
+  },
+  "signer": {
+    "identity_id": "IMPRINT-M1-dq8vKfZknmUiXV9Y7zNvFg",
+    "key_id": "IMPRINT-K-KhEb1c_inMFYIemXm8Td0w"
+  },
+  "signed_object": {
+    "object_type": "manifest",
+    "object_id": "IMPRINT-MF-77DtnGWW0jceyeb5FvLFuQ",
+    "digest": {
+      "algorithm": "sha256",
+      "value": "f649dacc72e9d37cc179d9df3929222b8a5a132e5191e13a5c78800a511a6bbb"
+    }
+  },
+  "canonicalization": {
+    "profile": "imprint-c14n-1"
+  },
+  "context": {
+    "protocol_version": "IMPRINT-1",
+    "domain": "IMPRINT/MANIFEST",
+    "object_type": "manifest",
+    "object_id": "IMPRINT-MF-77DtnGWW0jceyeb5FvLFuQ",
+    "operation": "sign",
+    "canonicalization": "imprint-c14n-1",
+    "payload_digest": "f649dacc72e9d37cc179d9df3929222b8a5a132e5191e13a5c78800a511a6bbb"
+  },
+  "signature": "sOQBkaRUxOUqMw2OvtZrfvZogbCXYR1QY8RoLw6uFd96WawJV8YonkxccN3eD54nGLPiYTfQnQBZ+zz80vfhAQ=="
+}
