@@ -128,7 +128,7 @@ def _evaluate_evidence(
                 except OSError:
                     continue
             if not expected:
-                markers_status = "unknown"
+                markers_status = "not_available"
             elif expected <= actual:
                 markers_status = "present"
             elif expected & actual:
@@ -322,6 +322,164 @@ def verify_project(
     else:
         overall = OverallState.INCONCLUSIVE
 
+    # Stage 10: Synthesize multi-class evidence and evaluate attribution.
+    from imprint.verify.attribution import (
+        EvidenceClass,
+        EvidenceRecord,
+        EvidenceReliability,
+        EvidenceStatus,
+        EvidenceStrength,
+        evaluate_attribution,
+    )
+
+    evidence_records: list[EvidenceRecord] = []
+    if crypto_status == "verified":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.P,
+                evidence_type="manifest_signature",
+                source="signature.json",
+                status=EvidenceStatus.CONFIRMED,
+                strength=EvidenceStrength.VERY_STRONG,
+                reliability=EvidenceReliability.VERY_HIGH,
+            )
+        )
+    elif crypto_status in ("signature_invalid", "content_mismatch", "malformed_object", "key_not_trusted"):
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.P,
+                evidence_type="manifest_signature",
+                source="signature.json",
+                status=EvidenceStatus.CONFLICTING,
+            )
+        )
+
+    if integrity.status == IntegrityStatus.MATCH:
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.I,
+                evidence_type="artifact_digest",
+                source="manifest.json",
+                status=EvidenceStatus.CONFIRMED,
+                strength=EvidenceStrength.VERY_STRONG,
+                reliability=EvidenceReliability.VERY_HIGH,
+                coverage=1.0,
+            )
+        )
+    elif integrity.status == IntegrityStatus.MISMATCH:
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.I,
+                evidence_type="artifact_digest",
+                source="manifest.json",
+                status=EvidenceStatus.CONFLICTING,
+                coverage=(integrity.matching / integrity.expected) if integrity.expected > 0 else 0.0,
+            )
+        )
+
+    if provenance_status == "verified":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.L,
+                evidence_type="provenance_assertion",
+                source="provenance.json",
+                status=EvidenceStatus.CONFIRMED,
+                strength=EvidenceStrength.STRONG,
+                reliability=EvidenceReliability.HIGH,
+            )
+        )
+    elif provenance_status == "conflicting":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.L,
+                evidence_type="provenance_assertion",
+                source="provenance.json",
+                status=EvidenceStatus.CONFLICTING,
+            )
+        )
+
+    if lineage_status == "verified":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.L,
+                evidence_type="lineage_graph",
+                source="lineage.json",
+                status=EvidenceStatus.CONFIRMED,
+                strength=EvidenceStrength.STRONG,
+                reliability=EvidenceReliability.HIGH,
+            )
+        )
+    elif lineage_status == "conflicting":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.L,
+                evidence_type="lineage_graph",
+                source="lineage.json",
+                status=EvidenceStatus.CONFLICTING,
+            )
+        )
+
+    if markers_status == "present":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.M,
+                evidence_type="source_marker",
+                source="code_files",
+                status=EvidenceStatus.OBSERVED,
+                strength=EvidenceStrength.STRONG,
+                reliability=EvidenceReliability.MEDIUM,
+            )
+        )
+    elif markers_status == "partial":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.M,
+                evidence_type="source_marker",
+                source="code_files",
+                status=EvidenceStatus.OBSERVED,
+                strength=EvidenceStrength.MODERATE,
+                reliability=EvidenceReliability.LOW,
+            )
+        )
+    elif markers_status == "malformed":
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.M,
+                evidence_type="source_marker",
+                source="code_files",
+                status=EvidenceStatus.CONFLICTING,
+            )
+        )
+
+    if fingerprint.status in ("match", "partial_match", "low_similarity"):
+        fp_strength = (
+            EvidenceStrength.VERY_STRONG
+            if fingerprint.similarity >= 0.9
+            else EvidenceStrength.STRONG
+            if fingerprint.similarity >= 0.75
+            else EvidenceStrength.MODERATE
+        )
+        evidence_records.append(
+            EvidenceRecord(
+                evidence_class=EvidenceClass.F,
+                evidence_type="project_fingerprint",
+                source="fingerprint.json",
+                status=EvidenceStatus.OBSERVED,
+                strength=fp_strength,
+                reliability=EvidenceReliability.HIGH,
+                coverage=fingerprint.coverage,
+                details={"similarity": fingerprint.similarity},
+            )
+        )
+
+    attribution_conclusion = evaluate_attribution(evidence_records)
+    for c in attribution_conclusion.conflicts:
+        if c not in conflicts:
+            conflicts.append(c)
+    for l in attribution_conclusion.limitations:
+        if l not in limitations:
+            limitations.append(l)
+
     return VerificationResult(
         result_id=result_id,
         scope=VerificationScope.PROJECT,
@@ -333,6 +491,8 @@ def verify_project(
         lineage_status=lineage_status,
         markers_status=markers_status,
         fingerprint=fingerprint,
+        evidence_level=attribution_conclusion.evidence_level,
+        confidence=attribution_conclusion.confidence,
         conflicts=conflicts,
         limitations=limitations,
     )
