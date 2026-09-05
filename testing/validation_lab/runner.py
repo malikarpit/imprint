@@ -187,7 +187,31 @@ def run_validation_lab(output_dir: Optional[Path] = None) -> bool:
                 not sc.must_have_conflicts or len(ver_result.conflicts) > 0
             )
 
-            passed = bool(overall_match and integrity_match and crypto_match and conflicts_match)
+            # Diagnostic checks
+            diag_match = True
+            if sc.expected_diagnostic_owner or sc.expected_reason_code or sc.expected_health_status:
+                analyzer = PreflightAnalyzer(sc_dir)
+                preflight_rep = analyzer.analyze()
+                doc_rep = doctor.diagnose(preflight_rep)
+
+                if sc.expected_health_status and doc_rep.health_status != sc.expected_health_status:
+                    diag_match = False
+
+                target_path = mutation_info.get("target")
+                if target_path and (sc.expected_diagnostic_owner or sc.expected_reason_code):
+                    rec = next(
+                        (d for d in preflight_rep.diagnostics if d.path == target_path or d.path.endswith(target_path)),
+                        None,
+                    )
+                    if not rec:
+                        diag_match = False
+                    else:
+                        if sc.expected_diagnostic_owner and rec.owner != sc.expected_diagnostic_owner:
+                            diag_match = False
+                        if sc.expected_reason_code and rec.reason_code != sc.expected_reason_code:
+                            diag_match = False
+
+            passed = bool(overall_match and integrity_match and crypto_match and conflicts_match and diag_match)
             if not passed:
                 all_passed = False
 
@@ -200,8 +224,8 @@ def run_validation_lab(output_dir: Optional[Path] = None) -> bool:
             status_icon = "✓ PASS" if passed else "✗ FAIL"
             print(f"  {status_icon} [{sc.scenario_id:<8}] {sc.name}")
             if not passed:
-                print(f"      Expected: overall={sc.expected_overall.value}")
-                print(f"      Got:      overall={ver_result.overall_state.value}, integrity={ver_result.integrity.status.value}, crypto={ver_result.cryptographic_status}")
+                print(f"      Expected: overall={sc.expected_overall.value}, diag_owner={sc.expected_diagnostic_owner}, reason={sc.expected_reason_code}")
+                print(f"      Got:      overall={ver_result.overall_state.value}, integrity={ver_result.integrity.status.value}, crypto={ver_result.cryptographic_status}, diag_match={diag_match}")
                 print(f"      Conflicts: {ver_result.conflicts}")
 
             scenario_results.append({

@@ -207,6 +207,28 @@ def _build_manifest_and_evidence(
     now = utc_now()
     manifest_id = generate_id("MF")
 
+    old_manifest_id = None
+    existing_manifest_path = imprint_dir / "manifest.json"
+    if existing_manifest_path.exists():
+        try:
+            old_manifest_id = json.loads(existing_manifest_path.read_text("utf-8")).get("manifest_id")
+        except Exception:
+            pass
+
+    git_meta = {}
+    try:
+        from imprint.integrations.git import GitIntegration
+        git = GitIntegration(project_root)
+        if git.is_repo():
+            gstate = git.get_state()
+            git_meta = {
+                "commit": gstate.commit,
+                "branch": gstate.branch,
+                "is_dirty": gstate.is_dirty,
+            }
+    except Exception:
+        pass
+
     # Scan project files.
     files = scan_project(project_root)
     artifacts = []
@@ -252,7 +274,11 @@ def _build_manifest_and_evidence(
         "marker_refs": ["evidence/markers.json"],
         "lineage_refs": ["evidence/lineage.json"],
         "provenance_refs": ["evidence/provenance.json"],
-        "metadata": {"project_name": project_name, "profile": profile},
+        "metadata": {
+            "project_name": project_name,
+            "profile": profile,
+            **({"git": git_meta} if git_meta else {}),
+        },
     }
 
     # Write manifest.
@@ -299,13 +325,31 @@ def _build_manifest_and_evidence(
     }, indent=2, sort_keys=True), encoding="utf-8")
 
     lineage_path = evidence_dir / "lineage.json"
-    if not lineage_path.exists():
-        lineage_path.write_text(json.dumps({
-            "object_type": "imprint_lineage_graph",
-            "schema_version": "1",
-            "project_id": project_id,
-            "edges": [],
-        }, indent=2, sort_keys=True), encoding="utf-8")
+    existing_edges = []
+    if lineage_path.exists():
+        try:
+            old_lineage = json.loads(lineage_path.read_text("utf-8"))
+            existing_edges = old_lineage.get("edges", [])
+        except Exception:
+            pass
+
+    sig_path = imprint_dir / "signature.json"
+    if sig_path.exists() and old_manifest_id and old_manifest_id != manifest_id:
+        # Avoid duplicate edges
+        if not any(e.get("source_id") == old_manifest_id and e.get("target_id") == manifest_id for e in existing_edges):
+            existing_edges.append({
+                "source_id": old_manifest_id,
+                "target_id": manifest_id,
+                "relation": "derived_from",
+                "note": f"Evolved to manifest {manifest_id}",
+            })
+
+    lineage_path.write_text(json.dumps({
+        "object_type": "imprint_lineage_graph",
+        "schema_version": "1",
+        "project_id": project_id,
+        "edges": existing_edges,
+    }, indent=2, sort_keys=True), encoding="utf-8")
 
     return manifest
 

@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from imprint.diagnostics.models import DiagnosticOwner
+from imprint.diagnostics.reason_codes import ReasonCode
 from imprint.verify.report import IntegrityStatus, OverallState
 from . import generate_mutations as m
 
@@ -27,6 +29,9 @@ class ScenarioDefinition:
     expected_integrity_status: Optional[IntegrityStatus] = None
     expected_crypto_status: Optional[str] = None
     must_have_conflicts: bool = False
+    expected_diagnostic_owner: Optional[DiagnosticOwner] = None
+    expected_reason_code: Optional[ReasonCode] = None
+    expected_health_status: Optional[str] = None
     notes: str = ""
 
 
@@ -311,7 +316,143 @@ COMPOUND_FILESYSTEM_SUITE: list[ScenarioDefinition] = [
     ),
 ]
 
-# Master list of all 30 systematic attack scenarios
+# ---------------------------------------------------------------------------
+# Suite 9: Diagnostics & Failure Ownership (DIAG-01 to DIAG-12)
+# ---------------------------------------------------------------------------
+DIAGNOSTICS_SUITE: list[ScenarioDefinition] = [
+    ScenarioDefinition(
+        scenario_id="DIAG-01",
+        category="diagnostics",
+        name="Unknown Language Source",
+        description="Add Rust source file without registered adapter (owner=COMPATIBILITY, reason=NO_ADAPTER).",
+        mutate_fn=m.mutate_diag_01_unknown_language,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.EXTRA,
+        expected_diagnostic_owner=DiagnosticOwner.COMPATIBILITY,
+        expected_reason_code=ReasonCode.NO_ADAPTER,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-02",
+        category="diagnostics",
+        name="Unsupported File Extension",
+        description="Add file with unknown extension .xyz (owner=COMPATIBILITY, reason=UNSUPPORTED_EXTENSION).",
+        mutate_fn=m.mutate_diag_02_unsupported_extension,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.EXTRA,
+        expected_diagnostic_owner=DiagnosticOwner.COMPATIBILITY,
+        expected_reason_code=ReasonCode.UNSUPPORTED_EXTENSION,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-03",
+        category="diagnostics",
+        name="Malformed Source Code Syntax Error",
+        description="Inject syntax error into signed Python file (owner=PROJECT, reason=PARSER_ERROR).",
+        mutate_fn=m.mutate_diag_03_syntax_error,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.MISMATCH,
+        expected_diagnostic_owner=DiagnosticOwner.PROJECT,
+        expected_reason_code=ReasonCode.PARSER_ERROR,
+        expected_health_status="PROJECT_ACTION_REQUIRED",
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-04",
+        category="diagnostics",
+        name="Adapter Parser Internal Exception",
+        description="Trigger unhandled exception in adapter parser (owner=IMPRINT, reason=ADAPTER_CRASH).",
+        mutate_fn=m.mutate_diag_04_adapter_crash,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.EXTRA,
+        expected_diagnostic_owner=DiagnosticOwner.IMPRINT,
+        expected_reason_code=ReasonCode.ADAPTER_CRASH,
+        expected_health_status="IMPRINT_BUG_SUSPECTED",
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-05",
+        category="diagnostics",
+        name="Permission Denied on Source File",
+        description="Remove read permissions on source file (owner=PROJECT, reason=PERMISSION_DENIED).",
+        mutate_fn=m.mutate_diag_05_permission_denied,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.EXTRA,
+        expected_diagnostic_owner=DiagnosticOwner.PROJECT,
+        expected_reason_code=ReasonCode.PERMISSION_DENIED,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-06",
+        category="diagnostics",
+        name="Broken Symlink in Tree",
+        description="Inject broken symlink into source tree (owner=PROJECT, reason=SYMLINK_REJECTED).",
+        mutate_fn=m.mutate_diag_06_broken_symlink,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.MISMATCH,
+        expected_diagnostic_owner=DiagnosticOwner.PROJECT,
+        expected_reason_code=ReasonCode.SYMLINK_REJECTED,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-07",
+        category="diagnostics",
+        name="Binary Data File Injected",
+        description="Add binary file with null bytes (owner=COMPATIBILITY, reason=BINARY_UNSUPPORTED).",
+        mutate_fn=m.mutate_diag_07_binary_file,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.EXTRA,
+        expected_diagnostic_owner=DiagnosticOwner.COMPATIBILITY,
+        expected_reason_code=ReasonCode.BINARY_UNSUPPORTED,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-08",
+        category="diagnostics",
+        name="Deliberate Policy Exclusion Filter",
+        description="Exclude file matching project policy pattern (owner=POLICY, reason=POLICY_EXCLUDED).",
+        mutate_fn=m.mutate_diag_08_policy_exclusion,
+        expected_overall=OverallState.FULLY_VERIFIED,
+        expected_integrity_status=IntegrityStatus.MATCH,
+        expected_diagnostic_owner=DiagnosticOwner.POLICY,
+        expected_reason_code=ReasonCode.POLICY_EXCLUDED,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-09",
+        category="diagnostics",
+        name="Ambiguous Extensionless File",
+        description="Add extensionless script without shebang (owner=PROJECT, reason=LANGUAGE_DETECTION_UNCERTAIN).",
+        mutate_fn=m.mutate_diag_09_ambiguous_extension,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.EXTRA,
+        expected_diagnostic_owner=DiagnosticOwner.PROJECT,
+        expected_reason_code=ReasonCode.LANGUAGE_DETECTION_UNCERTAIN,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-10",
+        category="diagnostics",
+        name="Non-UTF8 Invalid Encoding",
+        description="Inject invalid multi-byte non-UTF8 sequence (owner=PROJECT, reason=ENCODING_ERROR).",
+        mutate_fn=m.mutate_diag_10_invalid_encoding,
+        expected_overall=OverallState.MODIFIED,
+        expected_integrity_status=IntegrityStatus.MISMATCH,
+        expected_diagnostic_owner=DiagnosticOwner.PROJECT,
+        expected_reason_code=ReasonCode.ENCODING_ERROR,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-11",
+        category="diagnostics",
+        name="Missing Manifest Evidence Reference",
+        description="Delete required evidence artifact from evidence directory.",
+        mutate_fn=m.mutate_diag_11_missing_manifest_evidence,
+        expected_overall=OverallState.INVALID,
+        must_have_conflicts=True,
+    ),
+    ScenarioDefinition(
+        scenario_id="DIAG-12",
+        category="diagnostics",
+        name="Mixed Polyglot Multi-Failure Project",
+        description="Complex polyglot state with simultaneous syntax error, unsupported language, and policy exclusion.",
+        mutate_fn=m.mutate_diag_12_mixed_polyglot_failures,
+        expected_overall=OverallState.MODIFIED,
+        expected_health_status="PROJECT_ACTION_REQUIRED",
+    ),
+]
+
+# Master list of all 38 systematic attack scenarios
 ALL_SCENARIOS: list[ScenarioDefinition] = (
     CLEAN_SUITE
     + INTEGRITY_SUITE
@@ -321,6 +462,7 @@ ALL_SCENARIOS: list[ScenarioDefinition] = (
     + LINEAGE_SUITE
     + CRYPTO_SUITE
     + COMPOUND_FILESYSTEM_SUITE
+    + DIAGNOSTICS_SUITE
 )
 
 # For backward compatibility

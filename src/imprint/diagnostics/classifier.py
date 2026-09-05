@@ -119,12 +119,12 @@ class FileClassifier:
         Enforces the 7-stage diagnostic decision tree.
         """
         if isinstance(path, str):
-            full_path = (self.project_root / path).resolve()
+            raw_path = self.project_root / path
             rel_str = path.replace("\\", "/")
         else:
-            full_path = path.resolve()
+            raw_path = path
             try:
-                rel_str = str(full_path.relative_to(self.project_root)).replace("\\", "/")
+                rel_str = str(raw_path.relative_to(self.project_root)).replace("\\", "/")
             except ValueError:
                 rel_str = str(path).replace("\\", "/")
 
@@ -134,8 +134,8 @@ class FileClassifier:
         if self.is_excluded(rel_str):
             size = 0
             try:
-                if full_path.exists():
-                    size = full_path.stat().st_size
+                if raw_path.exists():
+                    size = raw_path.stat().st_size
             except OSError:
                 pass
             return FileDiagnosticRecord(
@@ -152,6 +152,20 @@ class FileClassifier:
         # -------------------------------------------------------------------
         # Stage 2: Symlink & Path Security Check
         # -------------------------------------------------------------------
+        # Symlink check before resolve
+        if raw_path.is_symlink():
+            return FileDiagnosticRecord(
+                path=rel_str,
+                disposition=FileDisposition.UNPROCESSABLE,
+                owner=DiagnosticOwner.PROJECT,
+                capability_level=CapabilityLevel.LEVEL_0_UNRECOGNIZED,
+                file_type="symlink",
+                reason_code=ReasonCode.SYMLINK_REJECTED,
+                message="Symlink rejected by IMPRINT security policy.",
+            )
+
+        full_path = raw_path.resolve()
+
         # Path traversal / escape check
         try:
             full_path.relative_to(self.project_root)
@@ -164,18 +178,6 @@ class FileClassifier:
                 file_type="path_traversal",
                 reason_code=ReasonCode.PATH_TRAVERSAL_REJECTED,
                 message=f"Path escapes project root: {rel_str}",
-            )
-
-        # Symlink check
-        if full_path.is_symlink():
-            return FileDiagnosticRecord(
-                path=rel_str,
-                disposition=FileDisposition.UNPROCESSABLE,
-                owner=DiagnosticOwner.PROJECT,
-                capability_level=CapabilityLevel.LEVEL_0_UNRECOGNIZED,
-                file_type="symlink",
-                reason_code=ReasonCode.SYMLINK_REJECTED,
-                message="Symlink rejected by IMPRINT security policy.",
             )
 
         # -------------------------------------------------------------------

@@ -390,3 +390,126 @@ def mutate_compound_tampered_with_valid_signature(project_dir: Path) -> dict[str
         "target": "src/python_pkg/service.py",
         "notes": "Tests that integrity failure unconditionally overrides valid cryptographic signature.",
     }
+
+
+# ---------------------------------------------------------------------------
+# 8. Diagnostic & Failure Ownership Mutations (DIAG-01 to DIAG-12)
+# ---------------------------------------------------------------------------
+
+def mutate_diag_01_unknown_language(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "src" / "native_c" / "extra_algo.rs"
+    target.write_text("fn calculate() -> i32 { 42 }\n", encoding="utf-8")
+    return {"vector": "diagnostics", "type": "unknown_language", "target": "src/native_c/extra_algo.rs"}
+
+
+def mutate_diag_02_unsupported_extension(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "src" / "custom" / "archive.xyz"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("CUSTOM_BINARY_ENCODED_STREAM\n", encoding="utf-8")
+    return {"vector": "diagnostics", "type": "unsupported_extension", "target": "src/custom/archive.xyz"}
+
+
+def mutate_diag_03_syntax_error(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "src" / "python_pkg" / "math_ops.py"
+    target.write_text("def broken_syntax(\n    total = [1, 2,\n", encoding="utf-8")
+    return {"vector": "diagnostics", "type": "syntax_error", "target": "src/python_pkg/math_ops.py"}
+
+
+class LabCrashingAdapter:
+    @property
+    def language_id(self) -> str:
+        return "pycrash"
+
+    @property
+    def file_extensions(self) -> tuple[str, ...]:
+        return (".pycrash",)
+
+    def comment_prefix(self) -> str:
+        return "#"
+
+    def parse(self, content: str, file_path: str = ""):
+        raise RuntimeError("Synthetic internal AST recursion bug in IMPRINT engine")
+
+    def extract_comments(self, content: str):
+        return []
+
+    def extract_imports(self, content: str):
+        return []
+
+    def extract_functions(self, content: str):
+        return []
+
+    def extract_fingerprint_features(self, content: str):
+        return []
+
+
+def mutate_diag_04_adapter_crash(project_dir: Path) -> dict[str, Any]:
+    from imprint.languages.registry import get_registry
+    registry = get_registry()
+    if not registry.get_by_extension(".pycrash"):
+        registry.register(LabCrashingAdapter())  # type: ignore[arg-type]
+
+    target = project_dir / "src" / "python_pkg" / "crash_test.pycrash"
+    target.write_text("# will cause crash\n", encoding="utf-8")
+    return {"vector": "diagnostics", "type": "adapter_crash", "target": "src/python_pkg/crash_test.pycrash"}
+
+
+def mutate_diag_05_permission_denied(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "src" / "python_pkg" / "unreadable.py"
+    target.write_text("hidden = 1\n", encoding="utf-8")
+    import os
+    os.chmod(target, 0o000)
+    return {"vector": "diagnostics", "type": "permission_denied", "target": "src/python_pkg/unreadable.py"}
+
+
+def mutate_diag_06_broken_symlink(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "src" / "python_pkg" / "service.py"
+    target.unlink()
+    try:
+        target.symlink_to(project_dir / "src" / "python_pkg" / "nonexistent_target.py")
+    except OSError:
+        pass
+    return {"vector": "diagnostics", "type": "broken_symlink", "target": "src/python_pkg/service.py"}
+
+
+def mutate_diag_07_binary_file(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "src" / "assets" / "blob.bin"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(b"\x00\x01\x02\x03\x04\x00\x05")
+    return {"vector": "diagnostics", "type": "binary_file", "target": "src/assets/blob.bin"}
+
+
+def mutate_diag_08_policy_exclusion(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / ".env"
+    target.write_text("SECRET_API_KEY=lab_secret\n", encoding="utf-8")
+    return {"vector": "diagnostics", "type": "policy_exclusion", "target": ".env"}
+
+
+def mutate_diag_09_ambiguous_extension(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "bin" / "worker_script"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("run worker process without header\n", encoding="utf-8")
+    return {"vector": "diagnostics", "type": "ambiguous_extension", "target": "bin/worker_script"}
+
+
+def mutate_diag_10_invalid_encoding(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / "src" / "python_pkg" / "math_ops.py"
+    target.write_bytes(b"# Python math\nx = \"\x80\x81\xfe\xff\"\n")
+    return {"vector": "diagnostics", "type": "invalid_encoding", "target": "src/python_pkg/math_ops.py"}
+
+
+def mutate_diag_11_missing_manifest_evidence(project_dir: Path) -> dict[str, Any]:
+    target = project_dir / ".imprint" / "evidence" / "provenance.json"
+    if target.exists():
+        target.unlink()
+    return {"vector": "diagnostics", "type": "missing_manifest_evidence", "target": ".imprint/evidence/provenance.json"}
+
+
+def mutate_diag_12_mixed_polyglot_failures(project_dir: Path) -> dict[str, Any]:
+    p1 = project_dir / "src" / "python_pkg" / "math_ops.py"
+    p1.write_text("def broken_syntax(\n", encoding="utf-8")
+    p2 = project_dir / "src" / "extra.rs"
+    p2.write_text("fn test() {}\n", encoding="utf-8")
+    p3 = project_dir / ".env"
+    p3.write_text("FOO=bar\n", encoding="utf-8")
+    return {"vector": "diagnostics", "type": "mixed_polyglot_failures", "target": "src/python_pkg/math_ops.py"}

@@ -17,6 +17,6 @@ def test_validation_lab_execution(tmp_path):
 
     import json
     data = json.loads(json_path.read_text(encoding="utf-8"))
-    assert data["total_scenarios"] == 26
-    assert data["passed_scenarios"] == 26
+    assert data["total_scenarios"] == 38
+    assert data["passed_scenarios"] == 38
     assert data["pass_rate_percent"] == 100.0
