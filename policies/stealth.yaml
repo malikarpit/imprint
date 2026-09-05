@@ -1,0 +1,10 @@
+profile: stealth
+description: "Stealth attribution profile — cryptographic signatures and fingerprints without visible markers."
+signing_required: true
+markers_enabled:
+  - m5_crypto_ref
+fingerprint_enabled: true
+visible_attribution: false
+lineage_tracking: true
+verification_level: standard
+confirmation_level: medium

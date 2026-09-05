@@ -1,0 +1,26 @@
+{
+  "valid_ids": [
+    "IMPRINT-R-0123456789abcdef",
+    "IMPRINT-M1-fedcba9876543210",
+    "IMPRINT-P-proj123456789abc",
+    "IMPRINT-F-art1234567890abc",
+    "IMPRINT-V-ver1234567890abc",
+    "IMPRINT-K-key1234567890abc",
+    "IMPRINT-S-sig1234567890abc",
+    "IMPRINT-MF-man1234567890ab",
+    "IMPRINT-FP-fp1234567890abc",
+    "IMPRINT-L-lin1234567890abc",
+    "IMPRINT-VR-vr1234567890abc",
+    "IMPRINT-EV-ev1234567890abc"
+  ],
+  "invalid_ids": [
+    "",
+    "IMPRINT-",
+    "IMPRINT-UNKNOWN-12345678",
+    "IMPRINT-P-short",
+    "IMPRINT-P-with space!",
+    "imprint-p-0123456789abcdef",
+    "IMPRINT-P-$$$special$$$",
+    "P-0123456789abcdef"
+  ]
+}

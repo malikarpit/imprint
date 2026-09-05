@@ -1,0 +1,643 @@
+"""IMPRINT-1 CLI main entry point.
+
+Source: CLI-SPEC.md §2–§3.
+Command hierarchy: init, identity, project, artifact, sign, verify, scan,
+fingerprint, inspect, status, key, registry, policy, version.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Optional
+
+from imprint.utils.logging import configure_logging
+from imprint.version import IMPLEMENTATION_VERSION, PROTOCOL_VERSION, SCHEMA_VERSION
+
+# Exit codes per CLI-SPEC.md §28.
+EXIT_SUCCESS = 0
+EXIT_VERIFICATION_FAILED = 1
+EXIT_INVALID_INPUT = 2
+EXIT_UNSUPPORTED = 3
+EXIT_INCOMPLETE = 4
+EXIT_INTERNAL_ERROR = 5
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parent = argparse.ArgumentParser(add_help=False)
+    parent.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="Machine-readable JSON output")
+    parent.add_argument("--quiet", action="store_true", default=argparse.SUPPRESS, help="Suppress non-essential output")
+    parent.add_argument("--verbose", action="store_true", default=argparse.SUPPRESS, help="Verbose output")
+    parent.add_argument("--no-color", action="store_true", default=argparse.SUPPRESS, help="Disable colour output")
+    parent.add_argument("--project", type=str, default=argparse.SUPPRESS, help="Project root directory")
+
+    parser = argparse.ArgumentParser(
+        prog="imprint",
+        description="IMPRINT — Personal Engineering Identity & Attribution Framework",
+        parents=[parent],
+    )
+    parser.add_argument("--version", action="version", version=f"IMPRINT {IMPLEMENTATION_VERSION}")
+
+    sub = parser.add_subparsers(dest="command", help="Available commands")
+
+    # init
+    p_init = sub.add_parser("init", parents=[parent], help="Initialize an IMPRINT project")
+    p_init.add_argument("--name", type=str, help="Project name")
+    p_init.add_argument("--profile", type=str, default="standard", help="Profile: minimal/stealth/standard/maximum")
+    p_init.add_argument("--dry-run", action="store_true", help="Show what would be changed")
+
+    # sign
+    p_sign = sub.add_parser("sign", parents=[parent], help="Sign the project manifest")
+    p_sign.add_argument("--release", action="store_true", help="Create release-level signature")
+    p_sign.add_argument("--dry-run", action="store_true", help="Report without signing")
+    p_sign.add_argument("--non-interactive", action="store_true")
+
+    # verify
+    p_verify = sub.add_parser("verify", parents=[parent], help="Verify project/artifact")
+    p_verify.add_argument("target", nargs="?", default=".", help="Target to verify")
+
+    # scan
+    p_scan = sub.add_parser("scan", parents=[parent], help="Scan for IMPRINT evidence")
+    p_scan.add_argument("target", nargs="?", default=".", help="Target to scan")
+    p_scan.add_argument("--deep", action="store_true", help="Deep scan")
+
+    # fingerprint
+    p_fp = sub.add_parser("fingerprint", parents=[parent], help="Fingerprint operations")
+    fp_sub = p_fp.add_subparsers(dest="fp_command")
+    fp_sub.add_parser("create", parents=[parent], help="Create fingerprint")
+    fp_sub.add_parser("inspect", parents=[parent], help="Inspect fingerprint")
+    p_fp_cmp = fp_sub.add_parser("compare", parents=[parent], help="Compare fingerprints")
+    p_fp_cmp.add_argument("path_a", help="First project/file")
+    p_fp_cmp.add_argument("path_b", help="Second project/file")
+
+    # inspect
+    p_inspect = sub.add_parser("inspect", parents=[parent], help="Inspect IMPRINT metadata (read-only)")
+    p_inspect.add_argument("target", nargs="?", default=".", help="File or directory")
+
+    # status
+    sub.add_parser("status", parents=[parent], help="Project status dashboard")
+
+    # key
+    p_key = sub.add_parser("key", parents=[parent], help="Key management")
+    key_sub = p_key.add_subparsers(dest="key_command")
+    key_sub.add_parser("list", parents=[parent], help="List keys")
+    key_sub.add_parser("generate", parents=[parent], help="Generate a new key")
+    key_sub.add_parser("show", parents=[parent], help="Show key info")
+
+    # identity
+    p_id = sub.add_parser("identity", parents=[parent], help="Identity operations")
+    id_sub = p_id.add_subparsers(dest="id_command")
+    id_sub.add_parser("show", parents=[parent], help="Show identity")
+    id_sub.add_parser("status", parents=[parent], help="Identity status")
+
+    # project
+    p_proj = sub.add_parser("project", parents=[parent], help="Project operations")
+    proj_sub = p_proj.add_subparsers(dest="proj_command")
+    proj_sub.add_parser("show", parents=[parent], help="Show project info")
+    proj_sub.add_parser("status", parents=[parent], help="Project status")
+
+    # version (detailed)
+    sub.add_parser("version-info", parents=[parent], help="Show detailed version info")
+
+    return parser
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    """CLI entry point."""
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    args.project = getattr(args, "project", ".")
+    args.json = getattr(args, "json", False)
+    args.quiet = getattr(args, "quiet", False)
+    args.verbose = getattr(args, "verbose", False)
+    args.no_color = getattr(args, "no_color", False)
+
+    configure_logging(verbose=args.verbose, quiet=args.quiet)
+
+    if not args.command:
+        parser.print_help()
+        return EXIT_SUCCESS
+
+    try:
+        if args.command == "init":
+            return _cmd_init(args)
+        elif args.command == "sign":
+            return _cmd_sign(args)
+        elif args.command == "verify":
+            return _cmd_verify(args)
+        elif args.command == "scan":
+            return _cmd_scan(args)
+        elif args.command == "fingerprint":
+            return _cmd_fingerprint(args)
+        elif args.command == "inspect":
+            return _cmd_inspect(args)
+        elif args.command == "status":
+            return _cmd_status(args)
+        elif args.command == "key":
+            return _cmd_key(args)
+        elif args.command == "identity":
+            return _cmd_identity(args)
+        elif args.command == "version-info":
+            return _cmd_version_info(args)
+        else:
+            parser.print_help()
+            return EXIT_INVALID_INPUT
+    except KeyboardInterrupt:
+        print("\nInterrupted.", file=sys.stderr)
+        return EXIT_INTERNAL_ERROR
+    except Exception as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return EXIT_INTERNAL_ERROR
+
+
+# ---------------------------------------------------------------------------
+# Command implementations.
+# ---------------------------------------------------------------------------
+
+def _cmd_init(args: argparse.Namespace) -> int:
+    """Initialize a project — CLI-SPEC.md §4."""
+    from imprint.core.file_id import generate_id
+    from imprint.core.manifest import Manifest, ManifestType, ArtifactBinding
+    from imprint.core.artifact import ArtifactVersion
+    from imprint.crypto.hashing import hash_file
+    from imprint.crypto.signing import generate_signing_keypair, public_key_bytes
+    from imprint.crypto.canonicalization import canonicalize_json
+    from imprint.utils.time import utc_now
+    from imprint.verify.scanner import scan_project
+    from imprint.fingerprint.engine import extract_project_fingerprint
+    from imprint.markers import extract_markers
+
+    project_root = Path(args.project).resolve()
+    project_name = args.name or project_root.name
+
+    if args.dry_run:
+        print(f"Would initialize IMPRINT project '{project_name}' at {project_root}")
+        print(f"  Profile: {args.profile}")
+        print(f"  Would create: .imprint/")
+        return EXIT_SUCCESS
+
+    # Create .imprint directory.
+    imprint_dir = project_root / ".imprint"
+    imprint_dir.mkdir(exist_ok=True)
+
+    # Generate identifiers.
+    project_id = generate_id("P")
+    manifest_id = generate_id("MF")
+    now = utc_now()
+
+    # Scan project files.
+    files = scan_project(project_root)
+    artifacts = []
+    for rel_path in files:
+        file_path = project_root / rel_path
+        if str(rel_path).startswith(".imprint"):
+            continue
+        digest = hash_file(file_path)
+        artifact_id = generate_id("F")
+        version_id = generate_id("V")
+        artifacts.append({
+            "artifact_id": artifact_id,
+            "version_id": version_id,
+            "path": str(rel_path),
+            "artifact_type": "source",
+            "media_type": None,
+            "size": file_path.stat().st_size,
+            "digest": {
+                "algorithm": "sha256",
+                "value": digest,
+                "scope": "raw_bytes",
+            },
+            "language": None,
+            "fingerprint_ref": None,
+            "marker_ref": None,
+        })
+
+    # Build manifest.
+    manifest = {
+        "object_type": "imprint_manifest",
+        "manifest_id": manifest_id,
+        "protocol": "IMPRINT-1",
+        "schema_version": "1",
+        "manifest_type": "project",
+        "project_id": project_id,
+        "created_at": now.isoformat(),
+        "subject_id": None,
+        "policy_id": None,
+        "inclusion_policy": "profile_default",
+        "generator": f"imprint-cli/{IMPLEMENTATION_VERSION}",
+        "artifacts": sorted(artifacts, key=lambda a: a["path"]),
+        "fingerprint_refs": ["evidence/fingerprint.json"],
+        "marker_refs": ["evidence/markers.json"],
+        "lineage_refs": ["evidence/lineage.json"],
+        "provenance_refs": ["evidence/provenance.json"],
+        "metadata": {"project_name": project_name, "profile": args.profile},
+    }
+
+    # Write manifest.
+    manifest_path = imprint_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
+
+    # Persist evidence snapshots referenced by the manifest. These are facts
+    # for later comparison, not assertions of human authorship.
+    evidence_dir = imprint_dir / "evidence"
+    evidence_dir.mkdir(exist_ok=True)
+    project_fingerprint = extract_project_fingerprint(project_root)
+    (evidence_dir / "fingerprint.json").write_text(
+        json.dumps(project_fingerprint.to_dict(), indent=2, sort_keys=True), encoding="utf-8"
+    )
+
+    marker_records = []
+    for rel_path in files:
+        try:
+            content = (project_root / rel_path).read_text("utf-8", errors="replace")
+            for marker in extract_markers(content, str(rel_path)):
+                marker_records.append({
+                    "marker_id": marker.marker_id,
+                    "level": marker.level.value,
+                    "content": marker.content,
+                    "file_path": marker.file_path,
+                    "line_start": marker.line_start,
+                    "line_end": marker.line_end,
+                    "identity_ref": marker.identity_ref,
+                    "project_ref": marker.project_ref,
+                })
+        except (OSError, UnicodeError):
+            continue
+    (evidence_dir / "markers.json").write_text(json.dumps({
+        "object_type": "imprint_marker_evidence",
+        "schema_version": "1",
+        "project_id": project_id,
+        "markers": marker_records,
+    }, indent=2, sort_keys=True), encoding="utf-8")
+    (evidence_dir / "provenance.json").write_text(json.dumps({
+        "object_type": "imprint_provenance_assertion",
+        "schema_version": "1",
+        "project_id": project_id,
+        "manifest_id": manifest_id,
+        "created_at": now.isoformat(),
+    }, indent=2, sort_keys=True), encoding="utf-8")
+    (evidence_dir / "lineage.json").write_text(json.dumps({
+        "object_type": "imprint_lineage_graph",
+        "schema_version": "1",
+        "project_id": project_id,
+        "edges": [],
+    }, indent=2, sort_keys=True), encoding="utf-8")
+
+    # Write project config.
+    config = {
+        "project_id": project_id,
+        "project_name": project_name,
+        "protocol": "IMPRINT-1",
+        "profile": args.profile,
+        "created_at": now.isoformat(),
+    }
+    config_path = imprint_dir / "config.json"
+    config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
+
+    if not args.quiet:
+        print(f"Initialized IMPRINT project: {project_name}")
+        print(f"  Project ID:  {project_id}")
+        print(f"  Manifest ID: {manifest_id}")
+        print(f"  Profile:     {args.profile}")
+        print(f"  Artifacts:   {len(artifacts)}")
+        print(f"  Location:    {imprint_dir}")
+
+    if args.json:
+        print(json.dumps(config, indent=2))
+
+    return EXIT_SUCCESS
+
+
+def _cmd_sign(args: argparse.Namespace) -> int:
+    """Sign the project manifest — CLI-SPEC.md §9."""
+    from imprint.crypto.signing import generate_signing_keypair, sign_object, public_key_bytes
+    from imprint.core.file_id import generate_id
+    from imprint.vault import VaultStorage, EncryptedFileProvider
+    import getpass
+
+    project_root = Path(args.project).resolve()
+    imprint_dir = project_root / ".imprint"
+    manifest_path = imprint_dir / "manifest.json"
+
+    if not manifest_path.exists():
+        print("Error: No manifest.json found. Run 'imprint init' first.", file=sys.stderr)
+        return EXIT_INVALID_INPUT
+
+    manifest_data = json.loads(manifest_path.read_text("utf-8"))
+    project_id = manifest_data.get("project_id", "unknown")
+
+    if args.dry_run:
+        print("Would sign manifest:")
+        print(f"  Project:  {project_id}")
+        print(f"  Manifest: {manifest_data.get('manifest_id')}")
+        return EXIT_SUCCESS
+
+    # Generate or load key.
+    private_key, pub_key = generate_signing_keypair()
+    key_id = generate_id("K")
+    identity_id = generate_id("M1")
+
+    # Show signing context (CLI-SPEC.md §32).
+    if not args.non_interactive and not args.quiet:
+        print("Signing context:")
+        print(f"  Identity:  {identity_id}")
+        print(f"  Key:       {key_id}")
+        print(f"  Project:   {project_id}")
+        print(f"  Manifest:  {manifest_data.get('manifest_id')}")
+
+    # Sign.
+    sig = sign_object(
+        private_key,
+        manifest_data,
+        signer_identity_id=identity_id,
+        signer_key_id=key_id,
+        object_type="manifest",
+        object_id=manifest_data.get("manifest_id", ""),
+    )
+
+    # Write signature.
+    sig_path = imprint_dir / "signature.json"
+    sig_path.write_text(json.dumps(sig.to_dict(), indent=2), encoding="utf-8")
+
+    # Write public key.
+    pub_path = imprint_dir / "public_key.json"
+    pub_data = {
+        "key_id": key_id,
+        "identity_id": identity_id,
+        "algorithm": "ed25519",
+        "public_key_hex": public_key_bytes(pub_key).hex(),
+    }
+    pub_path.write_text(json.dumps(pub_data, indent=2), encoding="utf-8")
+
+    if not args.quiet:
+        print(f"\nSigned: {sig.signature_id}")
+
+    if args.json:
+        print(json.dumps(sig.to_dict(), indent=2))
+
+    return EXIT_SUCCESS
+
+
+def _cmd_verify(args: argparse.Namespace) -> int:
+    """Verify project — CLI-SPEC.md §11."""
+    from imprint.verify import verify_project
+    from imprint.crypto.signing import load_public_key
+
+    raw_target = args.target if args.target and args.target != "." else (args.project or ".")
+    target = Path(raw_target).resolve()
+
+    # Try to load public key from .imprint/.
+    def resolve_key(identity_id: str, key_id: str):
+        pub_path = target / ".imprint" / "public_key.json"
+        if pub_path.exists():
+            data = json.loads(pub_path.read_text("utf-8"))
+            if data.get("key_id") == key_id:
+                return load_public_key(bytes.fromhex(data["public_key_hex"]))
+        return None
+
+    result = verify_project(target, resolve_public_key=resolve_key)
+
+    if args.json:
+        print(json.dumps(result.to_dict(), indent=2))
+    else:
+        print(result.to_human_report())
+
+    if result.overall_state.value in ("fully_verified", "cryptographically_verified"):
+        return EXIT_SUCCESS
+    elif result.overall_state.value in ("modified", "invalid"):
+        return EXIT_VERIFICATION_FAILED
+    else:
+        return EXIT_INCOMPLETE
+
+
+def _cmd_scan(args: argparse.Namespace) -> int:
+    """Scan for evidence — CLI-SPEC.md §12."""
+    from imprint.verify.scanner import scan_project, discover_imprint_dir
+    from imprint.markers import extract_markers
+    from imprint.languages import get_registry
+
+    raw_target = args.target if args.target and args.target != "." else (args.project or ".")
+    target = Path(raw_target).resolve()
+    files = scan_project(target)
+    registry = get_registry()
+
+    has_imprint = discover_imprint_dir(target) is not None
+    supported_files = 0
+    marker_count = 0
+
+    for rel in files:
+        fp = target / rel
+        adapter = registry.get_by_file(str(rel))
+        if adapter:
+            supported_files += 1
+        try:
+            content = fp.read_text("utf-8", errors="replace")
+            markers = extract_markers(content, str(rel))
+            marker_count += len(markers)
+        except Exception:
+            pass
+
+    result = {
+        "project_root": str(target),
+        "total_files": len(files),
+        "supported_languages": supported_files,
+        "markers_found": marker_count,
+        "imprint_dir": has_imprint,
+    }
+
+    if args.json:
+        print(json.dumps(result, indent=2))
+    else:
+        print(f"Scan: {target.name}")
+        print(f"  Files:              {len(files)}")
+        print(f"  Language-supported: {supported_files}")
+        print(f"  Markers found:      {marker_count}")
+        print(f"  .imprint/ present:  {has_imprint}")
+
+    return EXIT_SUCCESS
+
+
+def _cmd_fingerprint(args: argparse.Namespace) -> int:
+    """Fingerprint operations — CLI-SPEC.md §13–§14."""
+    from imprint.fingerprint import extract_file_fingerprint, compare_fingerprints
+
+    if args.fp_command == "create":
+        project_root = Path(args.project).resolve()
+        from imprint.verify.scanner import scan_project
+        files = scan_project(project_root)
+        fps = []
+        for rel in files[:50]:  # Limit for performance.
+            fp_path = project_root / rel
+            try:
+                content = fp_path.read_text("utf-8", errors="replace")
+                fp = extract_file_fingerprint(content, str(rel))
+                fps.append(fp)
+            except Exception:
+                pass
+        if fps:
+            from imprint.fingerprint import extract_project_fingerprint
+            proj_fp = extract_project_fingerprint(fps)
+            if args.json:
+                print(json.dumps(proj_fp.to_dict(), indent=2))
+            else:
+                print(f"Fingerprint: {proj_fp.fingerprint_id}")
+                print(f"  Features: {len(proj_fp.features)}")
+                print(f"  Coverage: {proj_fp.quality.coverage if proj_fp.quality else 0}")
+        return EXIT_SUCCESS
+
+    elif args.fp_command == "compare":
+        path_a = Path(args.path_a).resolve()
+        path_b = Path(args.path_b).resolve()
+        try:
+            content_a = path_a.read_text("utf-8", errors="replace")
+            content_b = path_b.read_text("utf-8", errors="replace")
+            fp_a = extract_file_fingerprint(content_a, str(path_a))
+            fp_b = extract_file_fingerprint(content_b, str(path_b))
+            result = compare_fingerprints(fp_a, fp_b)
+            if args.json:
+                print(json.dumps({
+                    "similarity": result.overall_similarity,
+                    "per_family": result.per_family,
+                    "coverage": result.coverage,
+                    "strength": result.strength,
+                    "confidence": result.confidence,
+                }, indent=2))
+            else:
+                print(f"Similarity: {result.overall_similarity:.4f}")
+                for fam, score in result.per_family.items():
+                    print(f"  {fam}: {score:.4f}")
+                print(f"Strength: {result.strength}")
+                print(f"Confidence: {result.confidence}")
+        except Exception as exc:
+            print(f"Error: {exc}", file=sys.stderr)
+            return EXIT_INTERNAL_ERROR
+        return EXIT_SUCCESS
+
+    return EXIT_SUCCESS
+
+
+def _cmd_inspect(args: argparse.Namespace) -> int:
+    """Read-only inspection — CLI-SPEC.md §15."""
+    target = Path(args.target).resolve()
+    files_to_inspect: list[Path] = []
+
+    if target.is_file() and target.suffix == ".json":
+        files_to_inspect = [target]
+    else:
+        imprint_dir = None
+        if target.is_dir():
+            if target.name == ".imprint":
+                imprint_dir = target
+            elif (target / ".imprint").is_dir():
+                imprint_dir = target / ".imprint"
+        elif target.parent.name == ".imprint":
+            imprint_dir = target.parent
+        elif (target.parent / ".imprint").is_dir():
+            imprint_dir = target.parent / ".imprint"
+
+        if imprint_dir and imprint_dir.exists():
+            files_to_inspect = [f for f in sorted(imprint_dir.iterdir()) if f.is_file() and f.suffix == ".json"]
+
+    if not files_to_inspect:
+        print("No IMPRINT metadata found.")
+        return EXIT_INCOMPLETE
+
+    for f in files_to_inspect:
+        print(f"\n--- {f.name} ---")
+        try:
+            data = json.loads(f.read_text("utf-8"))
+            if args.json:
+                print(json.dumps(data, indent=2))
+            else:
+                for k, v in data.items():
+                    if isinstance(v, (list, dict)):
+                        print(f"  {k}: [{len(v)} items]" if isinstance(v, list) else f"  {k}: {{...}}")
+                    else:
+                        print(f"  {k}: {v}")
+        except Exception:
+            print("  (cannot parse)")
+    return EXIT_SUCCESS
+
+
+def _cmd_status(args: argparse.Namespace) -> int:
+    """Project dashboard — CLI-SPEC.md §16."""
+    project_root = Path(args.project).resolve()
+    imprint_dir = project_root / ".imprint"
+
+    if not imprint_dir.exists():
+        print("No IMPRINT project found. Run 'imprint init'.")
+        return EXIT_INCOMPLETE
+
+    config_path = imprint_dir / "config.json"
+    if config_path.exists():
+        config = json.loads(config_path.read_text("utf-8"))
+        print(f"Project: {config.get('project_name', 'unknown')}")
+        print(f"ID:      {config.get('project_id', 'unknown')}")
+        print(f"Profile: {config.get('profile', 'unknown')}")
+
+    manifest_path = imprint_dir / "manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text("utf-8"))
+        artifacts = manifest.get("artifacts", [])
+        print(f"\nManifest: present ({manifest.get('manifest_id', '')})")
+        print(f"Artifacts: {len(artifacts)}")
+    else:
+        print("\nManifest: absent")
+
+    sig_path = imprint_dir / "signature.json"
+    print(f"Signature: {'present' if sig_path.exists() else 'absent'}")
+
+    return EXIT_SUCCESS
+
+
+def _cmd_key(args: argparse.Namespace) -> int:
+    """Key operations — CLI-SPEC.md §17."""
+    if args.key_command == "generate":
+        from imprint.crypto.signing import generate_signing_keypair, public_key_bytes
+        from imprint.crypto.fingerprints import short_fingerprint
+        from imprint.core.file_id import generate_id
+
+        priv, pub = generate_signing_keypair()
+        key_id = generate_id("K")
+        pub_bytes = public_key_bytes(pub)
+        fp = short_fingerprint(pub_bytes)
+
+        print(f"Generated key: {key_id}")
+        print(f"  Algorithm:   ed25519")
+        print(f"  Fingerprint: {fp}")
+        print(f"  Public key:  {pub_bytes.hex()}")
+        # Private key NOT shown (CLI-SPEC.md §17).
+        return EXIT_SUCCESS
+
+    elif args.key_command == "list":
+        print("Keys: (use init + sign to create project keys)")
+        return EXIT_SUCCESS
+
+    return EXIT_SUCCESS
+
+
+def _cmd_identity(args: argparse.Namespace) -> int:
+    """Identity operations — CLI-SPEC.md §5."""
+    print("Identity operations — use 'imprint init' to create a project identity.")
+    return EXIT_SUCCESS
+
+
+def _cmd_version_info(args: argparse.Namespace) -> int:
+    """Detailed version info — CLI-SPEC.md §23."""
+    info = {
+        "protocol": PROTOCOL_VERSION,
+        "implementation": IMPLEMENTATION_VERSION,
+        "schema": SCHEMA_VERSION,
+    }
+    if args.json:
+        print(json.dumps(info, indent=2))
+    else:
+        for k, v in info.items():
+            print(f"  {k}: {v}")
+    return EXIT_SUCCESS
+
+
+if __name__ == "__main__":
+    sys.exit(main())

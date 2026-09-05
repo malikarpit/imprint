@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imprint.example/schemas/registry-1.json",
+  "title": "IMPRINT-1 Registry",
+  "description": "Baseline conceptual schema for a private IMPRINT registry snapshot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "root_identity",
+    "projects",
+    "artifacts",
+    "releases"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1(?:\\.\\d+){0,2}$"
+    },
+    "registry_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-REG-[A-Za-z0-9_-]{8,128}$"
+    },
+    "root_identity": {
+      "type": "string",
+      "pattern": "^IMPRINT-R-[A-Za-z0-9_-]{8,128}$"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project_id",
+          "status"
+        ],
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^IMPRINT-P-[A-Za-z0-9_-]{8,128}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived",
+              "retired"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "project_id"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "pattern": "^IMPRINT-F-[A-Za-z0-9_-]{8,128}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^IMPRINT-P-[A-Za-z0-9_-]{8,128}$"
+          }
+        }
+      }
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "release_id",
+          "project_id"
+        ],
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "pattern": "^IMPRINT-Q-[A-Za-z0-9_-]{8,128}$"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^IMPRINT-P-[A-Za-z0-9_-]{8,128}$"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      }
+    }
+  }
+}

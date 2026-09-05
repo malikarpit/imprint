@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imprint.dev/schemas/v1/identity.schema.json",
+  "title": "IMPRINT Identity Schema",
+  "type": "object",
+  "required": [
+    "object_type",
+    "schema_version",
+    "identity_id",
+    "protocol",
+    "status"
+  ],
+  "properties": {
+    "object_type": {
+      "type": "string",
+      "enum": ["imprint_root_identity", "imprint_master_identity", "imprint_persona"]
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "protocol": {
+      "type": "string",
+      "enum": ["IMPRINT-1"]
+    },
+    "identity_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-(R|M1|P|F|K)-[A-Za-z0-9_-]{8,128}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "suspended", "superseded", "revoked", "compromised", "expired", "retired"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key_id", "algorithm", "public_key", "status"],
+        "properties": {
+          "key_id": { "type": "string", "pattern": "^IMPRINT-K-[A-Za-z0-9_-]{8,128}$" },
+          "algorithm": { "type": "string", "enum": ["ed25519"] },
+          "public_key": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+          "status": { "type": "string", "enum": ["active", "revoked", "expired", "suspended"] }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

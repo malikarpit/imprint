@@ -1,0 +1,20 @@
+profile: custom
+description: "Example custom profile with selected marker levels and high assurance verification."
+signing_required: true
+markers_enabled:
+  - m1_visible
+  - m2_metadata
+  - m3_structural
+  - m5_crypto_ref
+fingerprint_enabled: true
+visible_attribution: true
+lineage_tracking: true
+verification_level: maximum
+confirmation_level: high
+overrides:
+  "docs/**":
+    markers_enabled:
+      - m1_visible
+  "src/**":
+    markers_enabled:
+      - m3_structural

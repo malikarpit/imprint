@@ -1,0 +1,328 @@
+"""IMPRINT-1 full verification validator.
+
+Source: VERIFICATION-SPEC.md §2 — 10-stage pipeline.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Optional
+
+from imprint.core.exceptions import VerificationError
+from imprint.core.file_id import generate_id
+from imprint.crypto.hashing import hash_file, verify_digest
+from imprint.crypto.verification import (
+    CryptoVerificationResult,
+    CryptoVerificationStatus,
+    verify_signature_object,
+)
+from .report import (
+    FingerprintSummary,
+    IntegrityStatus,
+    IntegritySummary,
+    OverallState,
+    VerificationResult,
+    VerificationScope,
+)
+from .scanner import scan_project, discover_imprint_dir
+
+
+def _read_evidence(imprint_dir: Path, reference: str) -> dict[str, Any]:
+    """Load a manifest-relative evidence object without permitting traversal."""
+    candidate = (imprint_dir / reference).resolve()
+    root = imprint_dir.resolve()
+    if candidate != root and root not in candidate.parents:
+        raise ValueError(f"Evidence reference escapes .imprint: {reference}")
+    return json.loads(candidate.read_text("utf-8"))
+
+
+def _fingerprint_from_dict(data: dict[str, Any]):
+    """Rehydrate the public fingerprint representation for comparison."""
+    from imprint.fingerprint.model import (
+        FeatureStability, FingerprintFamily, FingerprintFeature,
+        FingerprintObject, FingerprintQuality, FingerprintScope,
+    )
+
+    source = data.get("source", {})
+    feature_set = data.get("feature_set", {})
+    quality_data = data.get("quality", {})
+    return FingerprintObject(
+        fingerprint_id=data["fingerprint_id"],
+        generation=int(data["generation"]),
+        feature_set_id=feature_set["id"],
+        feature_set_version=feature_set["version"],
+        scope=FingerprintScope(source["scope"]),
+        sample_count=int(source["sample_count"]),
+        language=source.get("language"),
+        quality=FingerprintQuality(
+            coverage=float(quality_data.get("coverage", 0.0)),
+            parser_confidence=float(quality_data.get("parser_confidence", 0.0)),
+        ),
+        features=[FingerprintFeature(
+            id=item["id"], family=FingerprintFamily(item["family"]),
+            value=item.get("value"), stability=FeatureStability(item["stability"]),
+            reliability=float(item["reliability"]), sample_size=int(item.get("sample_size", 0)),
+        ) for item in data.get("features", [])],
+    )
+
+
+def _evaluate_evidence(
+    project_root: Path, imprint_dir: Path, manifest_data: dict[str, Any], limitations: list[str],
+) -> tuple[str, str, str, FingerprintSummary, list[str]]:
+    """Evaluate declared evidence without turning it into an authorship claim."""
+    conflicts: list[str] = []
+    project_id = manifest_data.get("project_id")
+    manifest_id = manifest_data.get("manifest_id")
+    provenance_status = "not_available"
+    lineage_status = "not_available"
+    markers_status = "not_available"
+    fingerprint = FingerprintSummary()
+
+    provenance_refs = manifest_data.get("provenance_refs", [])
+    if provenance_refs:
+        try:
+            provenance = _read_evidence(imprint_dir, provenance_refs[0])
+            if provenance.get("project_id") == project_id and provenance.get("manifest_id") == manifest_id:
+                provenance_status = "verified"
+            else:
+                provenance_status = "conflicting"
+                conflicts.append("Provenance evidence does not bind this project and manifest.")
+        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+            provenance_status = "conflicting"
+            conflicts.append(f"Provenance evidence cannot be validated: {exc}")
+
+    lineage_refs = manifest_data.get("lineage_refs", [])
+    if lineage_refs:
+        try:
+            from imprint.registry.lineage import LineageEdge, LineageGraph, LineageRelation
+            lineage = _read_evidence(imprint_dir, lineage_refs[0])
+            graph = LineageGraph()
+            if lineage.get("project_id") != project_id:
+                raise ValueError("lineage project_id does not match manifest")
+            for edge in lineage.get("edges", []):
+                graph.add(LineageEdge(
+                    source_id=edge["source_id"], target_id=edge["target_id"],
+                    relation=LineageRelation(edge["relation"]), note=edge.get("note"),
+                ))
+            if graph.detect_cycle():
+                raise ValueError("lineage graph contains a cycle")
+            lineage_status = "verified"
+        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+            lineage_status = "conflicting"
+            conflicts.append(f"Lineage evidence cannot be validated: {exc}")
+
+    marker_refs = manifest_data.get("marker_refs", [])
+    if marker_refs:
+        try:
+            from imprint.markers import extract_markers
+            stored = _read_evidence(imprint_dir, marker_refs[0]).get("markers", [])
+            expected = {(m.get("file_path"), m.get("marker_id"), m.get("content")) for m in stored}
+            actual = set()
+            for rel_path in scan_project(project_root):
+                if str(rel_path).startswith(".imprint"):
+                    continue
+                try:
+                    content = (project_root / rel_path).read_text("utf-8", errors="replace")
+                    actual.update((m.file_path, m.marker_id, m.content) for m in extract_markers(content, str(rel_path)))
+                except OSError:
+                    continue
+            if not expected:
+                markers_status = "unknown"
+            elif expected <= actual:
+                markers_status = "present"
+            elif expected & actual:
+                markers_status = "partial"
+            else:
+                markers_status = "absent"
+        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+            markers_status = "malformed"
+            conflicts.append(f"Marker evidence cannot be validated: {exc}")
+
+    fingerprint_refs = manifest_data.get("fingerprint_refs", [])
+    if fingerprint_refs:
+        try:
+            from imprint.fingerprint.engine import extract_project_fingerprint
+            from imprint.fingerprint.scoring import compare_fingerprints
+            stored = _fingerprint_from_dict(_read_evidence(imprint_dir, fingerprint_refs[0]))
+            current = extract_project_fingerprint(project_root)
+            comparison = compare_fingerprints(stored, current)
+            fingerprint = FingerprintSummary(
+                status=("match" if comparison.overall_similarity >= 0.999 else
+                        "partial_match" if comparison.overall_similarity >= 0.5 else "low_similarity"),
+                similarity=comparison.overall_similarity,
+                coverage=comparison.coverage,
+            )
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+            fingerprint = FingerprintSummary(status="unavailable")
+            limitations.append(f"Fingerprint evidence cannot be evaluated: {exc}")
+
+    return provenance_status, lineage_status, markers_status, fingerprint, conflicts
+
+
+def verify_project(
+    project_root: Path,
+    resolve_public_key: Any = None,
+) -> VerificationResult:
+    """Full project verification pipeline (VERIFICATION-SPEC.md §2).
+
+    Stages: parse → validate → resolve identity → validate context →
+    verify crypto → verify content bindings → evaluate markers/fingerprints →
+    evaluate lineage → produce evidence → produce conclusion.
+    """
+    result_id = generate_id("VR")
+    limitations: list[str] = []
+    conflicts: list[str] = []
+
+    # Stage 1: Locate .imprint/ directory.
+    imprint_dir = discover_imprint_dir(project_root)
+    if imprint_dir is None:
+        return VerificationResult(
+            result_id=result_id,
+            scope=VerificationScope.PROJECT,
+            overall_state=OverallState.UNSUPPORTED,
+            limitations=["No .imprint/ directory found."],
+        )
+
+    # Stage 2: Load manifest.
+    manifest_path = imprint_dir / "manifest.json"
+    if not manifest_path.exists():
+        return VerificationResult(
+            result_id=result_id,
+            scope=VerificationScope.PROJECT,
+            overall_state=OverallState.EVIDENCE_PRESENT,
+            cryptographic_status="not_available",
+            limitations=["No manifest.json found."],
+        )
+
+    try:
+        manifest_data = json.loads(manifest_path.read_text("utf-8"))
+    except Exception as exc:
+        return VerificationResult(
+            result_id=result_id,
+            scope=VerificationScope.PROJECT,
+            overall_state=OverallState.INVALID,
+            limitations=[f"Cannot parse manifest: {exc}"],
+        )
+
+    project_id = manifest_data.get("project_id")
+
+    # Stage 3: Load and verify signature.
+    signature_path = imprint_dir / "signature.json"
+    crypto_status = "not_available"
+    if signature_path.exists():
+        try:
+            sig_data = json.loads(signature_path.read_text("utf-8"))
+            if resolve_public_key is None:
+                def _auto_resolve_key(identity_id: str, key_id: str = ""):
+                    # Check identity.json
+                    id_path = imprint_dir / "identity.json"
+                    if id_path.exists():
+                        try:
+                            id_data = json.loads(id_path.read_text("utf-8"))
+                            for k in id_data.get("keys", []):
+                                if not key_id or k.get("key_id") == key_id:
+                                    from imprint.crypto.signing import load_public_key
+                                    return load_public_key(bytes.fromhex(k["public_key"]))
+                        except Exception:
+                            pass
+                    # Check public_key.json
+                    pub_path = imprint_dir / "public_key.json"
+                    if pub_path.exists():
+                        try:
+                            pub_data = json.loads(pub_path.read_text("utf-8"))
+                            if not key_id or pub_data.get("key_id") == key_id:
+                                from imprint.crypto.signing import load_public_key
+                                return load_public_key(bytes.fromhex(pub_data["public_key_hex"]))
+                        except Exception:
+                            pass
+                    return None
+                resolve_public_key = _auto_resolve_key
+
+            crypto_result = verify_signature_object(
+                sig_data, manifest_data, resolve_public_key
+            )
+            crypto_status = crypto_result.status.value
+        except Exception as exc:
+            crypto_status = "malformed_object"
+            limitations.append(f"Signature verification error: {exc}")
+    else:
+        limitations.append("No signature.json found.")
+
+    # Stage 4: Verify content bindings (integrity check).
+    artifacts = manifest_data.get("artifacts", [])
+    integrity = IntegritySummary(
+        expected=len(artifacts),
+    )
+
+    scanned_files = set(str(p) for p in scan_project(project_root))
+
+    for binding in artifacts:
+        path = binding.get("path", "")
+        digest_info = binding.get("digest", {})
+        expected_digest = digest_info.get("value", "")
+
+        file_path = project_root / path
+        if not file_path.exists():
+            integrity.missing += 1
+            continue
+
+        integrity.checked += 1
+        actual_digest = hash_file(file_path)
+
+        if verify_digest(expected_digest, actual_digest):
+            integrity.matching += 1
+        else:
+            integrity.modified += 1
+
+    # Count extra files.
+    manifest_paths = {b.get("path", "") for b in artifacts}
+    for scanned in scanned_files:
+        if scanned not in manifest_paths and not scanned.startswith(".imprint"):
+            integrity.extra += 1
+
+    # Determine integrity status.
+    if integrity.modified > 0 or integrity.missing > 0:
+        integrity.status = IntegrityStatus.MISMATCH
+    elif integrity.matching == integrity.expected and integrity.expected > 0:
+        integrity.status = IntegrityStatus.MATCH
+    elif integrity.expected == 0:
+        integrity.status = IntegrityStatus.UNSUPPORTED
+
+    # Stages 5–8: validate independently declared attribution evidence.
+    provenance_status, lineage_status, markers_status, fingerprint, evidence_conflicts = _evaluate_evidence(
+        project_root, imprint_dir, manifest_data, limitations
+    )
+    conflicts.extend(evidence_conflicts)
+
+    # Stage 9: Determine overall state. Integrity mismatch always wins over a
+    # valid signature because it describes the current covered bytes.
+    if integrity.status == IntegrityStatus.MISMATCH:
+        overall = OverallState.MODIFIED
+    elif conflicts:
+        overall = OverallState.INVALID
+    elif crypto_status == "verified" and integrity.status == IntegrityStatus.MATCH:
+        overall = OverallState.FULLY_VERIFIED
+    elif crypto_status == "verified":
+        overall = OverallState.CRYPTOGRAPHICALLY_VERIFIED
+    elif integrity.status == IntegrityStatus.MATCH:
+        overall = OverallState.PARTIALLY_VERIFIED
+    elif crypto_status in ("signature_invalid", "content_mismatch"):
+        overall = OverallState.INVALID
+    else:
+        overall = OverallState.INCONCLUSIVE
+
+    return VerificationResult(
+        result_id=result_id,
+        scope=VerificationScope.PROJECT,
+        overall_state=overall,
+        project_id=project_id,
+        cryptographic_status=crypto_status,
+        integrity=integrity,
+        provenance_status=provenance_status,
+        lineage_status=lineage_status,
+        markers_status=markers_status,
+        fingerprint=fingerprint,
+        conflicts=conflicts,
+        limitations=limitations,
+    )

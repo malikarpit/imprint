@@ -1,0 +1,86 @@
+# IMPRINT-1 MAXIMUM profile
+# For high-value projects, important releases, research, and security tooling.
+
+profile:
+  id: maximum
+  version: "1"
+
+identity:
+  include_public_identity: true
+  include_display_name: configurable
+  project_identity: true
+  artifact_identity: true
+  release_identity: true
+
+crypto:
+  signing_required: true
+  hash_algorithm: sha256
+  signature_algorithm: ed25519
+  key_scope: dedicated_project_or_release
+  require_explicit_confirmation_for_high_privilege: true
+  prefer_hardware_provider: true
+
+manifest:
+  enabled: true
+  include_artifacts: true
+  include_fingerprints: true
+  include_markers: true
+  include_lineage: true
+  include_policy: true
+  include_build_context: true
+  full_coverage_target: 1.0
+
+fingerprint:
+  enabled: true
+  depth: deep
+  lexical: true
+  stylistic: true
+  structural: true
+  architectural: true
+  semantic: true
+  behavioral: optional
+  generated_code: downweight
+  vendor_code: exclude
+  preserve_historical_profile: true
+
+markers:
+  visible: true
+  metadata: true
+  structural: true
+  distributed: true
+  crypto_reference: true
+  density: adaptive
+  redundancy_target: high
+
+verification:
+  strictness: strict
+  verify_signatures_when_present: true
+  require_fingerprint_for_attribution_report: true
+  require_manifest_for_release: true
+
+privacy:
+  publish_display_name: configurable
+  publish_fingerprint: false
+  network_operations: disabled_by_default
+
+ui:
+  attribution_visibility: subtle
+  about_reference: true
+  main_screen_marker: false
+
+git:
+  scan_repository: true
+  include_commits: true
+  include_tags: true
+  verify_signed_tags: true
+  create_hooks: optional
+  release_verification: true
+
+ci:
+  verify_on_build: true
+  sign_release: true
+  require_delegated_key: true
+  prohibit_root_key: true
+
+audit:
+  level: detailed

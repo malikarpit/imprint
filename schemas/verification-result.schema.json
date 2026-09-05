@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imprint.example/schemas/verification-result-1.json",
+  "title": "IMPRINT-1 Verification Result",
+  "description": "Baseline machine-readable verification result. This schema intentionally separates cryptographic status from inferential evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "result_id",
+    "scope",
+    "overall_state",
+    "cryptographic",
+    "integrity",
+    "attribution"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1(?:\\.\\d+){0,2}$"
+    },
+    "result_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-VR-[A-Za-z0-9_-]{8,128}$"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "file",
+        "artifact",
+        "project",
+        "release",
+        "build",
+        "manifest",
+        "identity",
+        "evidence_package"
+      ]
+    },
+    "overall_state": {
+      "type": "string",
+      "enum": [
+        "fully_verified",
+        "cryptographically_verified",
+        "partially_verified",
+        "evidence_present",
+        "modified",
+        "invalid",
+        "inconclusive",
+        "unsupported"
+      ]
+    },
+    "cryptographic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "invalid_signature",
+            "unknown_signer",
+            "key_revoked",
+            "key_expired",
+            "key_unauthorized",
+            "unsupported_algorithm",
+            "unsupported_protocol",
+            "canonicalization_mismatch",
+            "malformed_signature",
+            "not_checked",
+            "not_available"
+          ]
+        },
+        "signer_id": {
+          "type": "string"
+        },
+        "key_id": {
+          "type": "string"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "match",
+            "mismatch",
+            "partial",
+            "not_checked",
+            "not_available"
+          ]
+        },
+        "expected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "matching": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extra": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "supported",
+            "asserted",
+            "conflicting",
+            "unknown",
+            "not_available"
+          ]
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "supported",
+            "asserted",
+            "conflicting",
+            "unknown",
+            "not_available"
+          ]
+        }
+      }
+    },
+    "markers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "present",
+            "partial",
+            "absent",
+            "malformed",
+            "conflicting",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "match",
+            "partial_match",
+            "low_similarity",
+            "insufficient_sample",
+            "incompatible",
+            "unavailable"
+          ]
+        },
+        "similarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_level"],
+      "properties": {
+        "evidence_level": {
+          "type": "string",
+          "enum": [
+            "none",
+            "weak",
+            "limited",
+            "moderate",
+            "strong",
+            "very_strong"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ]
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

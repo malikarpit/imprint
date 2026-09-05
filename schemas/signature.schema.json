@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imprint.example/schemas/signature-1.json",
+  "title": "IMPRINT-1 Signature Object",
+  "description": "Conceptual baseline schema for an IMPRINT-1 cryptographic signature record. This schema is intentionally conservative and will be refined as the manifest and canonicalization specifications are finalized.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "object_type",
+    "schema_version",
+    "signature_id",
+    "protocol",
+    "algorithm",
+    "signer",
+    "signed_object",
+    "canonicalization",
+    "signature"
+  ],
+  "properties": {
+    "object_type": {
+      "const": "imprint_signature"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1(?:\\.\\d+){0,2}$"
+    },
+    "signature_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-S-[A-Za-z0-9_-]{8,128}$"
+    },
+    "protocol": {
+      "type": "string",
+      "const": "IMPRINT-1"
+    },
+    "algorithm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signature_algorithm",
+        "hash_algorithm"
+      ],
+      "properties": {
+        "signature_algorithm": {
+          "type": "string",
+          "enum": [
+            "ed25519"
+          ]
+        },
+        "hash_algorithm": {
+          "type": "string",
+          "enum": [
+            "sha256"
+          ]
+        }
+      }
+    },
+    "signer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity_id",
+        "key_id"
+      ],
+      "properties": {
+        "identity_id": {
+          "type": "string",
+          "pattern": "^IMPRINT-(R|M|P)-[A-Za-z0-9_-]{8,128}$"
+        },
+        "key_id": {
+          "type": "string",
+          "pattern": "^IMPRINT-K-[A-Za-z0-9_-]{8,128}$"
+        }
+      }
+    },
+    "signed_object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_type",
+        "object_id",
+        "digest"
+      ],
+      "properties": {
+        "object_type": {
+          "type": "string",
+          "enum": [
+            "identity",
+            "project",
+            "artifact",
+            "manifest",
+            "release",
+            "attestation",
+            "delegation"
+          ]
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 256
+        },
+        "digest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "value"
+          ],
+          "properties": {
+            "algorithm": {
+              "type": "string",
+              "const": "sha256"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[A-Fa-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "canonicalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "signature": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "minLength": 32
+    }
+  }
+}

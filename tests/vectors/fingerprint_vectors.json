@@ -1,0 +1,30 @@
+{
+  "sample_fingerprint": {
+    "object_type": "imprint_fingerprint",
+    "schema_version": "1",
+    "fingerprint_id": "IMPRINT-FP-testfp1234567890",
+    "generation": 1,
+    "feature_set": {
+      "id": "imprint-features-1",
+      "version": "1.0"
+    },
+    "source": {
+      "scope": "project",
+      "sample_count": 10
+    },
+    "quality": {
+      "coverage": 0.95,
+      "parser_confidence": 0.99
+    },
+    "features": [
+      {
+        "id": "indent_style",
+        "family": "stylistic",
+        "value": {"style": "spaces", "avg_spaces": 4},
+        "stability": "moderate",
+        "reliability": 0.85,
+        "sample_size": 100
+      }
+    ]
+  }
+}

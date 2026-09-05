@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imprint.dev/schemas/v1/manifest.schema.json",
+  "title": "IMPRINT Manifest Schema",
+  "type": "object",
+  "required": [
+    "object_type",
+    "schema_version",
+    "manifest_id",
+    "protocol",
+    "manifest_type",
+    "project_id",
+    "artifacts"
+  ],
+  "properties": {
+    "object_type": {
+      "type": "string",
+      "enum": ["imprint_manifest"]
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-MF-[A-Za-z0-9_-]{8,128}$"
+    },
+    "protocol": {
+      "type": "string",
+      "enum": ["IMPRINT-1"]
+    },
+    "manifest_type": {
+      "type": "string",
+      "enum": ["project", "artifact", "release", "build", "evidence"]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-P-[A-Za-z0-9_-]{8,128}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact_id", "version_id", "path", "digest"],
+        "properties": {
+          "artifact_id": { "type": "string", "pattern": "^IMPRINT-F-[A-Za-z0-9_-]{8,128}$" },
+          "version_id": { "type": "string", "pattern": "^IMPRINT-V-[A-Za-z0-9_-]{8,128}$" },
+          "path": { "type": "string" },
+          "digest": {
+            "type": "object",
+            "required": ["algorithm", "value"],
+            "properties": {
+              "algorithm": { "type": "string", "enum": ["sha256"] },
+              "value": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

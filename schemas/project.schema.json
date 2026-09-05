@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imprint.dev/schemas/v1/project.schema.json",
+  "title": "IMPRINT Project Identity Schema",
+  "type": "object",
+  "required": [
+    "object_type",
+    "schema_version",
+    "project_id",
+    "name",
+    "status"
+  ],
+  "properties": {
+    "object_type": {
+      "type": "string",
+      "enum": ["imprint_project_identity", "imprint_project"]
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-P-[A-Za-z0-9_-]{8,128}$"
+    },
+    "owner_identity_id": {
+      "type": "string",
+      "pattern": "^IMPRINT-M1-[A-Za-z0-9_-]{8,128}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "archived", "retired"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "keys": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

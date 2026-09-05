@@ -1,0 +1,68 @@
+# IMPRINT-1 MINIMAL profile
+# Safe starting point for small or experimental projects.
+
+profile:
+  id: minimal
+  version: "1"
+
+identity:
+  include_public_identity: true
+  include_display_name: false
+  project_identity: true
+  artifact_identity: true
+
+crypto:
+  signing_required: false
+  hash_algorithm: sha256
+  signature_algorithm: ed25519
+  key_scope: project
+
+manifest:
+  enabled: true
+  include_artifacts: true
+  include_fingerprints: false
+  include_markers: true
+  include_lineage: false
+  include_policy: true
+
+fingerprint:
+  enabled: true
+  depth: light
+  lexical: true
+  stylistic: false
+  structural: true
+  architectural: false
+  semantic: false
+  behavioral: false
+  generated_code: exclude
+  vendor_code: exclude
+
+markers:
+  visible: false
+  metadata: true
+  structural: false
+  distributed: false
+  crypto_reference: true
+  density: low
+
+verification:
+  strictness: advisory
+  verify_signatures_when_present: true
+  require_fingerprint: false
+
+privacy:
+  publish_display_name: false
+  publish_fingerprint: false
+  network_operations: disabled
+
+ui:
+  attribution_visibility: hidden_from_ui
+
+git:
+  scan_repository: false
+  include_commits: false
+  include_tags: false
+
+ci:
+  verify_on_build: false
+  sign_release: false

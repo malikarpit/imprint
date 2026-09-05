@@ -1,0 +1,25 @@
+{
+  "sample_manifest": {
+    "object_type": "imprint_manifest",
+    "schema_version": "1",
+    "manifest_id": "IMPRINT-MF-testmanifest1234",
+    "protocol": "IMPRINT-1",
+    "manifest_type": "project",
+    "project_id": "IMPRINT-P-testproject12345",
+    "created_at": "2026-09-05T00:00:00Z",
+    "artifacts": [
+      {
+        "artifact_id": "IMPRINT-F-testartifact1234",
+        "version_id": "IMPRINT-V-testversion12345",
+        "path": "src/main.py",
+        "artifact_type": "source",
+        "size": 1024,
+        "digest": {
+          "algorithm": "sha256",
+          "value": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "scope": "raw_bytes"
+        }
+      }
+    ]
+  }
+}

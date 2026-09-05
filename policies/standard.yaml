@@ -1,0 +1,74 @@
+# IMPRINT-1 STANDARD profile
+# Recommended default for ordinary projects.
+
+profile:
+  id: standard
+  version: "1"
+
+identity:
+  include_public_identity: true
+  include_display_name: optional
+  project_identity: true
+  artifact_identity: true
+
+crypto:
+  signing_required: true
+  hash_algorithm: sha256
+  signature_algorithm: ed25519
+  key_scope: project
+  require_explicit_confirmation_for_high_privilege: true
+
+manifest:
+  enabled: true
+  include_artifacts: true
+  include_fingerprints: true
+  include_markers: true
+  include_lineage: true
+  include_policy: true
+
+fingerprint:
+  enabled: true
+  depth: standard
+  lexical: true
+  stylistic: true
+  structural: true
+  architectural: true
+  semantic: true
+  behavioral: false
+  generated_code: downweight
+  vendor_code: exclude
+
+markers:
+  visible: true
+  metadata: true
+  structural: true
+  distributed: adaptive
+  crypto_reference: true
+  density: adaptive
+
+verification:
+  strictness: standard
+  verify_signatures_when_present: true
+  require_fingerprint: false
+
+privacy:
+  publish_display_name: optional
+  publish_fingerprint: false
+  network_operations: disabled
+
+ui:
+  attribution_visibility: subtle
+  about_reference: true
+  main_screen_marker: false
+
+git:
+  scan_repository: true
+  include_commits: true
+  include_tags: true
+  verify_signed_tags: true
+  create_hooks: false
+
+ci:
+  verify_on_build: true
+  sign_release: false
+  require_delegated_key: true

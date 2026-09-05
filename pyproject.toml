@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "imprint"
+version = "0.1.0"
+description = "IMPRINT — Personal Engineering Identity & Attribution Framework"
+readme = "docs/README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Arpit Malik" },
+]
+
+dependencies = [
+    "cryptography>=42.0.0",
+    "jsonschema>=4.21.0",
+    "pyyaml>=6.0.1",
+]
+
+[project.optional-dependencies]
+keychain = [
+    "keyring>=24.0.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+]
+
+[project.scripts]
+imprint = "imprint.cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imprint"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
