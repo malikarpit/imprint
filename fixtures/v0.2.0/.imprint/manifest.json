@@ -1,0 +1,63 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "IMPRINT-F-COMPAT000001",
+      "artifact_type": "source",
+      "digest": {
+        "algorithm": "sha256",
+        "scope": "raw_bytes",
+        "value": "5e0b9c01c27b09e297106322d366faed42a2713525c18d7273ccc81d8091b7e5"
+      },
+      "fingerprint_ref": null,
+      "language": null,
+      "marker_ref": null,
+      "media_type": null,
+      "path": "README.md",
+      "size": 485,
+      "version_id": "IMPRINT-V-COMPAT000001"
+    },
+    {
+      "artifact_id": "IMPRINT-F-COMPAT000002",
+      "artifact_type": "source",
+      "digest": {
+        "algorithm": "sha256",
+        "scope": "raw_bytes",
+        "value": "6b675a5bc2624cc44bd7c84fec6e841645eacdab7f27ca96cf1cbf8d53cdb8ac"
+      },
+      "fingerprint_ref": null,
+      "language": null,
+      "marker_ref": null,
+      "media_type": null,
+      "path": "src/calculator.py",
+      "size": 190,
+      "version_id": "IMPRINT-V-COMPAT000002"
+    }
+  ],
+  "created_at": "2026-09-05T00:00:00Z",
+  "fingerprint_refs": [
+    "evidence/fingerprint.json"
+  ],
+  "generator": "imprint-cli/0.2.0",
+  "inclusion_policy": "profile_default",
+  "lineage_refs": [
+    "evidence/lineage.json"
+  ],
+  "manifest_id": "IMPRINT-MF-COMPAT000001",
+  "manifest_type": "project",
+  "marker_refs": [
+    "evidence/markers.json"
+  ],
+  "metadata": {
+    "profile": "standard",
+    "project_name": "calculator-v020"
+  },
+  "object_type": "imprint_manifest",
+  "policy_id": null,
+  "project_id": "IMPRINT-P-COMPAT000001",
+  "protocol": "IMPRINT-1",
+  "provenance_refs": [
+    "evidence/provenance.json"
+  ],
+  "schema_version": "1",
+  "subject_id": null
+}

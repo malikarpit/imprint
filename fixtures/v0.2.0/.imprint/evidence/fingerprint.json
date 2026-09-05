@@ -1,0 +1,181 @@
+{
+  "feature_set": {
+    "id": "imprint-features-1",
+    "version": "1.0"
+  },
+  "features": [
+    {
+      "family": "lexical",
+      "id": "top_tokens",
+      "reliability": 0.3,
+      "sample_size": 42,
+      "stability": "fragile",
+      "value": {
+        "0": 1,
+        "2": 1,
+        "An": 1,
+        "BADGE": 2,
+        "BEGIN": 1,
+        "Calculator": 1,
+        "IMPRINT": 4,
+        "Library": 1,
+        "Verified": 2,
+        "arithmetic": 1,
+        "backwards": 1,
+        "compatibility": 1,
+        "for": 1,
+        "https": 2,
+        "img": 1,
+        "immutable": 1,
+        "library": 1,
+        "signed": 1,
+        "testing": 1,
+        "v0": 1
+      }
+    },
+    {
+      "family": "stylistic",
+      "id": "max_line_length",
+      "reliability": 0.5,
+      "sample_size": 6,
+      "stability": "moderate",
+      "value": 320
+    },
+    {
+      "family": "structural",
+      "id": "total_lines",
+      "reliability": 0.2,
+      "sample_size": 1,
+      "stability": "very_fragile",
+      "value": 6
+    },
+    {
+      "family": "structural",
+      "id": "non_empty_line_ratio",
+      "reliability": 0.5,
+      "sample_size": 6,
+      "stability": "moderate",
+      "value": 0.8333
+    },
+    {
+      "family": "stylistic",
+      "id": "avg_line_length",
+      "reliability": 0.5,
+      "sample_size": 8,
+      "stability": "moderate",
+      "value": 22.75
+    },
+    {
+      "family": "stylistic",
+      "id": "indent_style",
+      "reliability": 0.5,
+      "sample_size": 8,
+      "stability": "moderate",
+      "value": {
+        "space": 2,
+        "tab": 0
+      }
+    },
+    {
+      "family": "stylistic",
+      "id": "blank_line_ratio",
+      "reliability": 0.5,
+      "sample_size": 8,
+      "stability": "moderate",
+      "value": 0.25
+    },
+    {
+      "family": "stylistic",
+      "id": "docstring_count",
+      "reliability": 0.5,
+      "sample_size": 1,
+      "stability": "moderate",
+      "value": 0
+    },
+    {
+      "family": "structural",
+      "id": "function_count",
+      "reliability": 0.5,
+      "sample_size": 1,
+      "stability": "moderate",
+      "value": 2
+    },
+    {
+      "family": "structural",
+      "id": "avg_function_length",
+      "reliability": 0.5,
+      "sample_size": 2,
+      "stability": "moderate",
+      "value": 2.0
+    },
+    {
+      "family": "stylistic",
+      "id": "quote_preference",
+      "reliability": 0.5,
+      "sample_size": 1,
+      "stability": "moderate",
+      "value": {
+        "double": 0,
+        "single": 0
+      }
+    },
+    {
+      "family": "lexical",
+      "id": "top_tokens",
+      "reliability": 0.3,
+      "sample_size": 30,
+      "stability": "fragile",
+      "value": {
+        "COMPAT000001": 2,
+        "IMPRINT": 4,
+        "P": 1,
+        "R": 1,
+        "a": 4,
+        "add": 1,
+        "b": 4,
+        "def": 2,
+        "identity": 1,
+        "int": 6,
+        "multiply": 1,
+        "project": 1,
+        "return": 2
+      }
+    },
+    {
+      "family": "stylistic",
+      "id": "max_line_length",
+      "reliability": 0.5,
+      "sample_size": 8,
+      "stability": "moderate",
+      "value": 42
+    },
+    {
+      "family": "structural",
+      "id": "total_lines",
+      "reliability": 0.2,
+      "sample_size": 1,
+      "stability": "very_fragile",
+      "value": 8
+    },
+    {
+      "family": "structural",
+      "id": "non_empty_line_ratio",
+      "reliability": 0.5,
+      "sample_size": 8,
+      "stability": "moderate",
+      "value": 0.75
+    }
+  ],
+  "fingerprint_id": "IMPRINT-FP-Zy6krt9d2x9MPjaujyYl0g",
+  "generation": 1,
+  "object_type": "imprint_fingerprint",
+  "quality": {
+    "coverage": 1.0,
+    "parser_confidence": 0.9
+  },
+  "schema_version": "1",
+  "source": {
+    "sample_count": 2,
+    "scope": "project"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "markers": [
+    {
+      "content": "IMPRINT-identity: IMPRINT-R-COMPAT000001",
+      "file_path": "src/calculator.py",
+      "identity_ref": null,
+      "level": "m3_structural",
+      "line_end": 1,
+      "line_start": 1,
+      "marker_id": "IMPRINT-R-COMPAT000001",
+      "project_ref": null
+    },
+    {
+      "content": "IMPRINT-identity: IMPRINT-R-COMPAT000001",
+      "file_path": "src/calculator.py",
+      "identity_ref": null,
+      "level": "m2_metadata",
+      "line_end": 1,
+      "line_start": 1,
+      "marker_id": "IMPRINT-R-COMPAT000001",
+      "project_ref": null
+    },
+    {
+      "content": "IMPRINT-project: IMPRINT-P-COMPAT000001",
+      "file_path": "src/calculator.py",
+      "identity_ref": null,
+      "level": "m3_structural",
+      "line_end": 2,
+      "line_start": 2,
+      "marker_id": "IMPRINT-P-COMPAT000001",
+      "project_ref": null
+    },
+    {
+      "content": "IMPRINT-project: IMPRINT-P-COMPAT000001",
+      "file_path": "src/calculator.py",
+      "identity_ref": null,
+      "level": "m2_metadata",
+      "line_end": 2,
+      "line_start": 2,
+      "marker_id": "IMPRINT-P-COMPAT000001",
+      "project_ref": null
+    }
+  ],
+  "object_type": "imprint_marker_evidence",
+  "project_id": "IMPRINT-P-COMPAT000001",
+  "schema_version": "1"
+}

@@ -1,0 +1,35 @@
+{
+  "object_type": "imprint_signature",
+  "schema_version": "1",
+  "signature_id": "IMPRINT-S-hoUTffpnwvofpU5-EVHd8g",
+  "protocol": "IMPRINT-1",
+  "algorithm": {
+    "signature_algorithm": "ed25519",
+    "hash_algorithm": "sha256"
+  },
+  "signer": {
+    "identity_id": "IMPRINT-R-COMPAT000001",
+    "key_id": "IMPRINT-K-COMPAT000001"
+  },
+  "signed_object": {
+    "object_type": "manifest",
+    "object_id": "IMPRINT-MF-COMPAT000001",
+    "digest": {
+      "algorithm": "sha256",
+      "value": "6f769030f5702c22ca366c4a528b00338f91742c8be5c0983e7d9a696119becc"
+    }
+  },
+  "canonicalization": {
+    "profile": "imprint-c14n-1"
+  },
+  "context": {
+    "protocol_version": "IMPRINT-1",
+    "domain": "IMPRINT/MANIFEST",
+    "object_type": "manifest",
+    "object_id": "IMPRINT-MF-COMPAT000001",
+    "operation": "sign",
+    "canonicalization": "imprint-c14n-1",
+    "payload_digest": "6f769030f5702c22ca366c4a528b00338f91742c8be5c0983e7d9a696119becc"
+  },
+  "signature": "U1PM3Ycs+/wnYSoxc4Gwd7vbxEBHBtH0CPxpcjEQhho8/IIObKmxDRSqVhI+ahfxSwnQq+BrjNBbWda47Q/JBQ=="
+}
