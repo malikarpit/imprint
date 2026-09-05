@@ -65,6 +65,7 @@ def reject_symlinks(path: Path) -> None:
 def default_exclusions() -> Sequence[str]:
     """Return default exclusion patterns for manifest/scan (MANIFEST-SPEC.md §10–§11)."""
     return (
+        ".imprint/",
         "build/",
         "dist/",
         "node_modules/",

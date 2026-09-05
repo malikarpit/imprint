@@ -156,36 +156,26 @@ def main(argv: Optional[list[str]] = None) -> int:
 # Command implementations.
 # ---------------------------------------------------------------------------
 
-def _cmd_init(args: argparse.Namespace) -> int:
-    """Initialize a project — CLI-SPEC.md §4."""
+def _build_manifest_and_evidence(
+    project_root: Path,
+    project_id: str,
+    project_name: str,
+    profile: str,
+) -> dict[str, Any]:
     from imprint.core.file_id import generate_id
-    from imprint.core.manifest import Manifest, ManifestType, ArtifactBinding
-    from imprint.core.artifact import ArtifactVersion
     from imprint.crypto.hashing import hash_file
-    from imprint.crypto.signing import generate_signing_keypair, public_key_bytes
-    from imprint.crypto.canonicalization import canonicalize_json
-    from imprint.utils.time import utc_now
-    from imprint.verify.scanner import scan_project
     from imprint.fingerprint.engine import extract_project_fingerprint
     from imprint.markers import extract_markers
+    from imprint.utils.time import utc_now
+    from imprint.verify.scanner import scan_project
 
-    project_root = Path(args.project).resolve()
-    project_name = args.name or project_root.name
-
-    if args.dry_run:
-        print(f"Would initialize IMPRINT project '{project_name}' at {project_root}")
-        print(f"  Profile: {args.profile}")
-        print(f"  Would create: .imprint/")
-        return EXIT_SUCCESS
-
-    # Create .imprint directory.
     imprint_dir = project_root / ".imprint"
     imprint_dir.mkdir(exist_ok=True)
+    evidence_dir = imprint_dir / "evidence"
+    evidence_dir.mkdir(exist_ok=True)
 
-    # Generate identifiers.
-    project_id = generate_id("P")
-    manifest_id = generate_id("MF")
     now = utc_now()
+    manifest_id = generate_id("MF")
 
     # Scan project files.
     files = scan_project(project_root)
@@ -232,17 +222,14 @@ def _cmd_init(args: argparse.Namespace) -> int:
         "marker_refs": ["evidence/markers.json"],
         "lineage_refs": ["evidence/lineage.json"],
         "provenance_refs": ["evidence/provenance.json"],
-        "metadata": {"project_name": project_name, "profile": args.profile},
+        "metadata": {"project_name": project_name, "profile": profile},
     }
 
     # Write manifest.
     manifest_path = imprint_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
 
-    # Persist evidence snapshots referenced by the manifest. These are facts
-    # for later comparison, not assertions of human authorship.
-    evidence_dir = imprint_dir / "evidence"
-    evidence_dir.mkdir(exist_ok=True)
+    # Persist evidence snapshots referenced by the manifest.
     project_fingerprint = extract_project_fingerprint(project_root)
     (evidence_dir / "fingerprint.json").write_text(
         json.dumps(project_fingerprint.to_dict(), indent=2, sort_keys=True), encoding="utf-8"
@@ -250,6 +237,8 @@ def _cmd_init(args: argparse.Namespace) -> int:
 
     marker_records = []
     for rel_path in files:
+        if str(rel_path).startswith(".imprint"):
+            continue
         try:
             content = (project_root / rel_path).read_text("utf-8", errors="replace")
             for marker in extract_markers(content, str(rel_path)):
@@ -278,13 +267,53 @@ def _cmd_init(args: argparse.Namespace) -> int:
         "manifest_id": manifest_id,
         "created_at": now.isoformat(),
     }, indent=2, sort_keys=True), encoding="utf-8")
-    (evidence_dir / "lineage.json").write_text(json.dumps({
-        "object_type": "imprint_lineage_graph",
-        "schema_version": "1",
-        "project_id": project_id,
-        "edges": [],
-    }, indent=2, sort_keys=True), encoding="utf-8")
 
+    lineage_path = evidence_dir / "lineage.json"
+    if not lineage_path.exists():
+        lineage_path.write_text(json.dumps({
+            "object_type": "imprint_lineage_graph",
+            "schema_version": "1",
+            "project_id": project_id,
+            "edges": [],
+        }, indent=2, sort_keys=True), encoding="utf-8")
+
+    return manifest
+
+
+def _cmd_init(args: argparse.Namespace) -> int:
+    """Initialize an IMPRINT project — CLI-SPEC.md §8."""
+    from imprint.core.file_id import generate_id
+    from imprint.utils.time import utc_now
+
+    project_root = Path(args.project).resolve()
+    project_name = args.name or project_root.name
+
+    if args.dry_run:
+        print(f"Would initialize IMPRINT project '{project_name}' at {project_root}")
+        print(f"  Profile: {args.profile}")
+        print(f"  Would create: .imprint/")
+        return EXIT_SUCCESS
+
+    # Create .imprint directory.
+    imprint_dir = project_root / ".imprint"
+    imprint_dir.mkdir(exist_ok=True)
+    config_path = imprint_dir / "config.json"
+
+    # Reuse project_id if already configured, or generate new
+    if config_path.exists():
+        try:
+            existing_config = json.loads(config_path.read_text("utf-8"))
+            project_id = existing_config.get("project_id", generate_id("P"))
+        except Exception:
+            project_id = generate_id("P")
+    else:
+        project_id = generate_id("P")
+
+    manifest = _build_manifest_and_evidence(
+        project_root, project_id, project_name, args.profile
+    )
+
+    now = utc_now()
     # Write project config.
     config = {
         "project_id": project_id,
@@ -293,15 +322,14 @@ def _cmd_init(args: argparse.Namespace) -> int:
         "profile": args.profile,
         "created_at": now.isoformat(),
     }
-    config_path = imprint_dir / "config.json"
     config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
 
     if not args.quiet:
         print(f"Initialized IMPRINT project: {project_name}")
         print(f"  Project ID:  {project_id}")
-        print(f"  Manifest ID: {manifest_id}")
+        print(f"  Manifest ID: {manifest['manifest_id']}")
         print(f"  Profile:     {args.profile}")
-        print(f"  Artifacts:   {len(artifacts)}")
+        print(f"  Artifacts:   {len(manifest['artifacts'])}")
         print(f"  Location:    {imprint_dir}")
 
     if args.json:
@@ -314,7 +342,6 @@ def _cmd_sign(args: argparse.Namespace) -> int:
     """Sign the project manifest — CLI-SPEC.md §9."""
     from imprint.crypto.signing import generate_signing_keypair, sign_object, public_key_bytes
     from imprint.core.file_id import generate_id
-    from imprint.vault import VaultStorage, EncryptedFileProvider
     import getpass
 
     project_root = Path(args.project).resolve()
@@ -327,12 +354,19 @@ def _cmd_sign(args: argparse.Namespace) -> int:
 
     manifest_data = json.loads(manifest_path.read_text("utf-8"))
     project_id = manifest_data.get("project_id", "unknown")
+    project_name = manifest_data.get("metadata", {}).get("project_name", project_root.name)
+    profile = manifest_data.get("metadata", {}).get("profile", "standard")
 
     if args.dry_run:
         print("Would sign manifest:")
         print(f"  Project:  {project_id}")
         print(f"  Manifest: {manifest_data.get('manifest_id')}")
         return EXIT_SUCCESS
+
+    # Refresh manifest and evidence snapshot to represent current working tree
+    manifest_data = _build_manifest_and_evidence(
+        project_root, project_id, project_name, profile
+    )
 
     # Generate or load key.
     private_key, pub_key = generate_signing_keypair()
