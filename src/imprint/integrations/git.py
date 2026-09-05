@@ -43,11 +43,15 @@ class GitIntegration:
                 text=True,
                 timeout=self._TIMEOUT,
             )
+            if result.returncode != 0:
+                raise ProjectError(f"Git command failed (exit {result.returncode}): {result.stderr.strip()}")
             return result.stdout.strip()
         except FileNotFoundError:
             raise ProjectError("Git is not installed or not in PATH.")
         except subprocess.TimeoutExpired:
             raise ProjectError("Git command timed out.")
+        except ProjectError:
+            raise
         except Exception as exc:
             raise ProjectError(f"Git error: {exc}") from exc
 
