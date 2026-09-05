@@ -1,22 +1,22 @@
 {
   "object_type": "imprint_signature",
   "schema_version": "1",
-  "signature_id": "IMPRINT-S-qK5RguhATpBmxBnFAVUauQ",
+  "signature_id": "IMPRINT-S-vrxqbgRiE8F-HLErkDGeOA",
   "protocol": "IMPRINT-1",
   "algorithm": {
     "signature_algorithm": "ed25519",
     "hash_algorithm": "sha256"
   },
   "signer": {
-    "identity_id": "IMPRINT-M1-dq8vKfZknmUiXV9Y7zNvFg",
-    "key_id": "IMPRINT-K-KhEb1c_inMFYIemXm8Td0w"
+    "identity_id": "IMPRINT-M1-1ofsWouDYi-Qma_-ZnO0GQ",
+    "key_id": "IMPRINT-K-3co0a8aMmGc1hWTy_47_dg"
   },
   "signed_object": {
     "object_type": "manifest",
-    "object_id": "IMPRINT-MF-77DtnGWW0jceyeb5FvLFuQ",
+    "object_id": "IMPRINT-MF-LfmcHUw1637O0M_DJUVGPw",
     "digest": {
       "algorithm": "sha256",
-      "value": "f649dacc72e9d37cc179d9df3929222b8a5a132e5191e13a5c78800a511a6bbb"
+      "value": "90d7e042e350d7ea188c6956211cbf7f1632c20bea7647b30fb50f6fbb227444"
     }
   },
   "canonicalization": {
@@ -26,10 +26,10 @@
     "protocol_version": "IMPRINT-1",
     "domain": "IMPRINT/MANIFEST",
     "object_type": "manifest",
-    "object_id": "IMPRINT-MF-77DtnGWW0jceyeb5FvLFuQ",
+    "object_id": "IMPRINT-MF-LfmcHUw1637O0M_DJUVGPw",
     "operation": "sign",
     "canonicalization": "imprint-c14n-1",
-    "payload_digest": "f649dacc72e9d37cc179d9df3929222b8a5a132e5191e13a5c78800a511a6bbb"
+    "payload_digest": "90d7e042e350d7ea188c6956211cbf7f1632c20bea7647b30fb50f6fbb227444"
   },
-  "signature": "sOQBkaRUxOUqMw2OvtZrfvZogbCXYR1QY8RoLw6uFd96WawJV8YonkxccN3eD54nGLPiYTfQnQBZ+zz80vfhAQ=="
+  "signature": "Qju9f1JcMEAkgUEA2y68zsJFBeAH5UU1CXgYKDTAM9VJJE6Bc/FbDMg8UFebRgHbYXB7HUuo0O0QnTWlM7hACA=="
 }

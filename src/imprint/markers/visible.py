@@ -12,7 +12,7 @@ from typing import Optional
 from .rules import MarkerInstance, MarkerLevel, MarkerStatus
 
 _VISIBLE_SECTION_RE = re.compile(
-    r"(?:##?\s*(?:Attribution|Authors?|Identity|IMPRINT|Provenance)[\s\S]*?)(?:##|\Z)",
+    r"(?m)^##?\s*(?:Attribution|Authors?|Identity|IMPRINT|Provenance)\b[\s\S]*?(?=^##?|\Z)",
     re.IGNORECASE,
 )
 
@@ -110,29 +110,36 @@ def inject_readme_attribution(
     project_id: str,
     persona_name: Optional[str] = None,
 ) -> str:
-    """Inject badge and attribution block into README markdown content."""
+    """Inject or update badge and attribution block into README markdown content."""
     if identity_id in content and project_id in content:
         return content
 
     badge = format_readme_badge(project_id)
     snippet = format_readme_attribution(identity_id, project_id, persona_name)
 
-    lines = content.splitlines()
-    badge_inserted = False
-    new_lines = []
+    # Check if badge is already present
+    if not _IMPRINT_BADGE_RE.search(content):
+        lines = content.splitlines()
+        badge_inserted = False
+        new_lines = []
+        for line in lines:
+            if not badge_inserted and ("[![" in line or "badge" in line.lower()):
+                new_lines.append(f"{line} {badge}")
+                badge_inserted = True
+            else:
+                new_lines.append(line)
+        if not badge_inserted:
+            if new_lines and new_lines[0].startswith("#"):
+                new_lines.insert(1, f"\n{badge}\n")
+            else:
+                new_lines.insert(0, f"{badge}\n")
+        content = "\n".join(new_lines)
 
-    for line in lines:
-        if not badge_inserted and ("[![" in line or "badge" in line.lower()):
-            new_lines.append(f"{line} {badge}")
-            badge_inserted = True
-        else:
-            new_lines.append(line)
+    # Check if an Attribution section already exists
+    if _VISIBLE_SECTION_RE.search(content):
+        content = _VISIBLE_SECTION_RE.sub(snippet.lstrip() + "\n", content)
+    else:
+        content = content.rstrip() + "\n" + snippet
 
-    if not badge_inserted:
-        if new_lines and new_lines[0].startswith("#"):
-            new_lines.insert(1, f"\n{badge}\n")
-        else:
-            new_lines.insert(0, f"{badge}\n")
-
-    return "\n".join(new_lines).rstrip() + "\n" + snippet
+    return content
 

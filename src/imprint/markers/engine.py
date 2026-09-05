@@ -86,25 +86,31 @@ def inject_header_marker(
     project_id: str,
     comment_prefix: str = "#",
 ) -> str:
-    """Inject an M3 structural header marker at the top of a source file.
+    """Inject or update an M3 structural header marker at the top of a source file.
 
-    If a marker already exists, no change is made.
+    If the exact marker already exists, no change is made.
+    If an existing IMPRINT header marker is present, it is replaced without stacking.
     Preserves shebang (#!...) on line 1 if present.
     """
     marker_line = (
         f"{comment_prefix} IMPRINT-identity: {identity_id}  "
         f"IMPRINT-project: {project_id}"
     )
-    # Check if already present.
-    if identity_id in content and project_id in content:
+
+    lines = content.splitlines()
+    shebang = lines[0] if lines and lines[0].startswith("#!") else None
+    body_start = 1 if shebang else 0
+
+    # Filter out any old or duplicate IMPRINT header markers in the top lines
+    top_slice = lines[body_start:min(body_start + 5, len(lines))]
+    rest_slice = lines[min(body_start + 5, len(lines)):]
+    clean_top = [l for l in top_slice if "IMPRINT-identity:" not in l and "IMPRINT-project:" not in l]
+
+    if len(top_slice) == len(clean_top) + 1 and top_slice[0] == marker_line:
         return content
 
-    if content.startswith("#!"):
-        parts = content.split("\n", 1)
-        shebang = parts[0]
-        rest = parts[1] if len(parts) > 1 else ""
-        return f"{shebang}\n{marker_line}\n{rest}"
-    return marker_line + "\n" + content
+    res = ([shebang] if shebang else []) + [marker_line] + clean_top + rest_slice
+    return "\n".join(res) + ("\n" if content.endswith("\n") else "")
 
 
 def validate_markers(

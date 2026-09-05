@@ -8,7 +8,7 @@
       "family": "lexical",
       "id": "top_tokens",
       "reliability": 0.3,
-      "sample_size": 61,
+      "sample_size": 60,
       "stability": "fragile",
       "value": {
         "A": 1,
@@ -116,7 +116,7 @@
       "reliability": 0.5,
       "sample_size": 20,
       "stability": "moderate",
-      "value": 26.0
+      "value": 26.15
     },
     {
       "family": "stylistic",
@@ -141,7 +141,7 @@
       "family": "lexical",
       "id": "top_tokens",
       "reliability": 0.3,
-      "sample_size": 57,
+      "sample_size": 56,
       "stability": "fragile",
       "value": {
         "AuthResponse": 2,
@@ -150,17 +150,17 @@
         "IMPRINT": 4,
         "M1": 1,
         "P": 1,
-        "author": 1,
+        "authenticated": 1,
         "client": 1,
         "export": 2,
         "identity": 1,
         "interface": 1,
         "json": 2,
         "module": 1,
+        "pnCPQcSI60P6k289cCitcw": 1,
         "project": 1,
         "response": 2,
         "string": 5,
-        "test_project": 1,
         "token": 2,
         "userId": 3,
         "xoW4X_ZYlTqYhvIrw": 1
@@ -172,7 +172,7 @@
       "reliability": 0.5,
       "sample_size": 20,
       "stability": "moderate",
-      "value": 102
+      "value": 105
     },
     {
       "family": "structural",
@@ -196,7 +196,7 @@
       "reliability": 0.5,
       "sample_size": 14,
       "stability": "moderate",
-      "value": 38.07
+      "value": 38.29
     },
     {
       "family": "stylistic",
@@ -221,7 +221,7 @@
       "family": "lexical",
       "id": "top_tokens",
       "reliability": 0.3,
-      "sample_size": 71,
+      "sample_size": 70,
       "stability": "fragile",
       "value": {
         "64": 3,
@@ -252,7 +252,7 @@
       "reliability": 0.5,
       "sample_size": 14,
       "stability": "moderate",
-      "value": 102
+      "value": 105
     },
     {
       "family": "structural",
@@ -276,7 +276,7 @@
       "reliability": 0.5,
       "sample_size": 22,
       "stability": "moderate",
-      "value": 32.59
+      "value": 32.73
     },
     {
       "family": "stylistic",
@@ -336,7 +336,7 @@
       "family": "lexical",
       "id": "top_tokens",
       "reliability": 0.3,
-      "sample_size": 84,
+      "sample_size": 83,
       "stability": "fragile",
       "value": {
         "Any": 2,
@@ -367,7 +367,7 @@
       "reliability": 0.5,
       "sample_size": 22,
       "stability": "moderate",
-      "value": 101
+      "value": 104
     },
     {
       "family": "structural",
@@ -386,7 +386,7 @@
       "value": 0.6818
     }
   ],
-  "fingerprint_id": "IMPRINT-FP-ETyEZPk3QzinGwpaXL_19w",
+  "fingerprint_id": "IMPRINT-FP-RSUT_RJCWvhJXZOy0oaE_Q",
   "generation": 1,
   "object_type": "imprint_fingerprint",
   "quality": {

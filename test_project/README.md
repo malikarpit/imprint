@@ -13,5 +13,5 @@ A production-grade microservice demonstrating polyglot engineering with Python b
 ## Attribution
 
 This project is authored by and tracked with IMPRINT.
-- **Identity:** `IMPRINT-M1-test_project-author`
+- **Identity:** `IMPRINT-M1-pnCPQcSI60P6k289cCitcw`
 - **Project:** `IMPRINT-P-FyvU-xoW4X_ZYlTqYhvIrw`

@@ -1,23 +1,23 @@
 {
   "artifacts": [
     {
-      "artifact_id": "IMPRINT-F-6ERbNf2ZLi7hgpW17ikXyQ",
+      "artifact_id": "IMPRINT-F-A0la-3s_GhpDJPDivP0pkQ",
       "artifact_type": "source",
       "digest": {
         "algorithm": "sha256",
         "scope": "raw_bytes",
-        "value": "ba8e6568970f032f2b7d9d3b62ba20f19e043d00ccf68827c0be2b2d94c4304b"
+        "value": "b4819a48763931634396e49f05487b83f2951c22580872e85168d3e190ef93ae"
       },
       "fingerprint_ref": null,
       "language": null,
       "marker_ref": null,
       "media_type": null,
       "path": "README.md",
-      "size": 504,
-      "version_id": "IMPRINT-V-Sb5X3OpT_op8QnWvvIZm8A"
+      "size": 507,
+      "version_id": "IMPRINT-V-qtcLjVl-SqH_-Q8u_0aS6w"
     },
     {
-      "artifact_id": "IMPRINT-F-LdkpMWkLVGNWszWmjY0ekw",
+      "artifact_id": "IMPRINT-F-nIISXxUCGuK_OjC0UJa5og",
       "artifact_type": "source",
       "digest": {
         "algorithm": "sha256",
@@ -30,58 +30,58 @@
       "media_type": null,
       "path": "pyproject.toml",
       "size": 167,
-      "version_id": "IMPRINT-V-XS5Tfx48XWiTz3GgYV45qA"
+      "version_id": "IMPRINT-V-fpruL27fmoJ4hq4HZyn1Qw"
     },
     {
-      "artifact_id": "IMPRINT-F-5kEfnlenGc0WjkBZM9MVTQ",
+      "artifact_id": "IMPRINT-F-kC9n5RnU_Ohrz4DVwuEhEw",
       "artifact_type": "source",
       "digest": {
         "algorithm": "sha256",
         "scope": "raw_bytes",
-        "value": "4631907e586b77c49504c748a309ed1e3a06b6934c16d80a917cb0d7d614c76a"
+        "value": "ecb0ea85fb09f93f921661ecce1d545f2ed3ebdc1586a311361d2ad806d07a58"
       },
       "fingerprint_ref": null,
       "language": null,
       "marker_ref": null,
       "media_type": null,
       "path": "src/client.ts",
-      "size": 540,
-      "version_id": "IMPRINT-V-D74fg5tBXZewDYe1t0vcfQ"
+      "size": 543,
+      "version_id": "IMPRINT-V-BF9Qk9OnmIxoJA6egRd80A"
     },
     {
-      "artifact_id": "IMPRINT-F-afCHvfMHlJpZ-yrhn8PRGg",
+      "artifact_id": "IMPRINT-F-k5gx4y4IP5Qp7tHUy32plw",
       "artifact_type": "source",
       "digest": {
         "algorithm": "sha256",
         "scope": "raw_bytes",
-        "value": "b5f5dfc580b0cbce153ca2ee02bb79f108f6dd88530a69e9015a59d13b25a277"
+        "value": "3c054e0afa5aa861fea58f620845c8d5de387fbf5830e1f65efc40a9ba750256"
       },
       "fingerprint_ref": null,
       "language": null,
       "marker_ref": null,
       "media_type": null,
       "path": "src/schema.sql",
-      "size": 547,
-      "version_id": "IMPRINT-V-oyJor0vi4B6fKcN6UOvn7g"
+      "size": 550,
+      "version_id": "IMPRINT-V-tJZ1Q4MKzCpXyNnTQVDoCw"
     },
     {
-      "artifact_id": "IMPRINT-F-EN09rGLD_yUV6SAT0WU3MQ",
+      "artifact_id": "IMPRINT-F-K810chOenBKokE1l8FcPFw",
       "artifact_type": "source",
       "digest": {
         "algorithm": "sha256",
         "scope": "raw_bytes",
-        "value": "87c1efb28fcfec23d82b1e9f7d0c70ed7fb9fca7c6b0706d4a49a1ec91886a34"
+        "value": "d848144a831fb2c0d66e06a5d1d1e2cfbd9c1e8201dae258485839e2a9eb737e"
       },
       "fingerprint_ref": null,
       "language": null,
       "marker_ref": null,
       "media_type": null,
       "path": "src/server.py",
-      "size": 739,
-      "version_id": "IMPRINT-V-aJ6dE48XiWuc4kyDin8k-Q"
+      "size": 742,
+      "version_id": "IMPRINT-V-AYKYdrl17SE8apFI3K3Ecw"
     }
   ],
-  "created_at": "2026-09-05T19:44:15.623033+00:00",
+  "created_at": "2026-09-05T19:47:32.835908+00:00",
   "fingerprint_refs": [
     "evidence/fingerprint.json"
   ],
@@ -90,7 +90,7 @@
   "lineage_refs": [
     "evidence/lineage.json"
   ],
-  "manifest_id": "IMPRINT-MF-77DtnGWW0jceyeb5FvLFuQ",
+  "manifest_id": "IMPRINT-MF-LfmcHUw1637O0M_DJUVGPw",
   "manifest_type": "project",
   "marker_refs": [
     "evidence/markers.json"
