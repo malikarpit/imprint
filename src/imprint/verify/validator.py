@@ -311,7 +311,7 @@ def verify_project(
     # valid signature because it describes the current covered bytes.
     if integrity.status == IntegrityStatus.MISMATCH:
         overall = OverallState.MODIFIED
-    elif conflicts or crypto_status in ("signature_invalid", "content_mismatch", "malformed_object", "key_not_trusted"):
+    elif conflicts or (crypto_status != "verified" and crypto_status != "not_available"):
         overall = OverallState.INVALID
     elif crypto_status == "verified" and integrity.status == IntegrityStatus.MATCH:
         overall = OverallState.FULLY_VERIFIED
@@ -344,7 +344,7 @@ def verify_project(
                 reliability=EvidenceReliability.VERY_HIGH,
             )
         )
-    elif crypto_status in ("signature_invalid", "content_mismatch", "malformed_object", "key_not_trusted"):
+    elif crypto_status != "not_available":
         evidence_records.append(
             EvidenceRecord(
                 evidence_class=EvidenceClass.P,
