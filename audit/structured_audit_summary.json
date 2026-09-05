@@ -1,16 +1,16 @@
 {
-  "audit_version": "1.1.0",
-  "generated_at_utc": "2026-09-05T18:40:00Z",
+  "audit_version": "2.0.0",
+  "generated_at_utc": "2026-09-05T19:15:00Z",
   "framework": {
     "name": "IMPRINT-1",
     "title": "Personal Engineering Identity & Attribution Framework",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "protocol": "IMPRINT-1",
     "git": {
-      "branch": "main",
-      "tag": "v0.1.0-verified",
+      "branch": "validation/0.1.1",
+      "tag": "v0.2.0-verified",
       "baseline_commit": "df370f3",
-      "latest_commit": "4047cf3",
+      "latest_commit": "d6e789f",
       "status": "clean"
     },
     "environment": {
@@ -20,18 +20,18 @@
     }
   },
   "test_execution_summary": {
-    "total_tests": 135,
-    "passed": 135,
+    "total_tests": 153,
+    "passed": 153,
     "failed": 0,
     "skipped": 0,
     "errors": 0,
     "pass_rate_percentage": 100.0,
-    "duration_seconds": 2.01,
+    "duration_seconds": 3.71,
     "subsystem_breakdown": {
       "unit": {
-        "tests": 67,
+        "tests": 76,
         "status": "passed",
-        "scope": "Domain models, cryptography, canonicalization, markers placement & metadata, hashing, key derivation, registry history/identities"
+        "scope": "Domain models, diagnostics models, reason codes, decision tree, doctor triage, capabilities matrix, cryptography, canonicalization, markers, hashing, derivation, registry"
       },
       "language_adapters": {
         "tests": 8,
@@ -39,14 +39,14 @@
         "scope": "Python, C, C++, JavaScript, TypeScript, HTML, CSS, SQL"
       },
       "integration": {
-        "tests": 9,
+        "tests": 18,
         "status": "passed",
-        "scope": "Key lifecycle state machine, multi-generation rotation chains, historical release verification, CLI flows, Git dirty state capture"
+        "scope": "Preflight scan, doctor triage, capabilities query, inspect diagnostics, validation lab runner under pytest, key lifecycle, git integration"
       },
       "e2e": {
         "tests": 26,
         "status": "passed",
-        "scope": "Full multilingual development lifecycle, evidence persistence, provenance binding, lineage DAGs, fingerprint resistance, tamper detection"
+        "scope": "Multilingual development lifecycle, evidence persistence, provenance binding, lineage DAGs, fingerprint resistance, tamper detection"
       },
       "security": {
         "tests": 20,
@@ -60,9 +60,47 @@
       }
     }
   },
+  "validation_lab_summary": {
+    "status": "verified",
+    "total_scenarios": 26,
+    "passed_scenarios": 26,
+    "failed_scenarios": 0,
+    "pass_rate_percentage": 100.0,
+    "suites_tested": [
+      "clean",
+      "integrity",
+      "canonicalization",
+      "markers",
+      "provenance",
+      "lineage",
+      "crypto",
+      "compound",
+      "filesystem"
+    ],
+    "fingerprint_benchmark": {
+      "variants": 12,
+      "pairwise_comparisons": 144,
+      "matrix_status": "complete"
+    }
+  },
+  "real_world_validation_summary": {
+    "status": "verified",
+    "projects_tested": 4,
+    "total_files_scanned": 1102,
+    "baseline_verification_pass_rate": 100.0,
+    "controlled_mutations_tested": 9,
+    "controlled_mutations_passed": 9,
+    "state_hierarchy_invariant_verified": true,
+    "projects": {
+      "project-a-mgil": {"type": "Python", "files": 121, "baseline": "fully_verified", "eligible_coverage": 100.0},
+      "project-b-career": {"type": "TypeScript / React", "files": 95, "baseline": "fully_verified", "eligible_coverage": 100.0},
+      "project-c-minisign": {"type": "C", "files": 26, "baseline": "fully_verified", "eligible_coverage": 100.0},
+      "project-c-sqlmap": {"type": "Python + SQL", "files": 860, "baseline": "fully_verified", "eligible_coverage": 100.0}
+    }
+  },
   "code_coverage": {
-    "total_statements": 3738,
-    "missed_statements": 572,
+    "total_statements": 4334,
+    "missed_statements": 641,
     "overall_coverage_percentage": 85.0,
     "subsystem_coverage": {
       "core": 90.0,
@@ -72,6 +110,9 @@
       "markers": 89.0,
       "registry": 92.0,
       "languages": 91.0,
+      "preflight": 95.0,
+      "diagnostics": 85.0,
+      "capabilities": 95.0,
       "formats": 81.0,
       "integrations": 84.0,
       "utils": 77.0,
@@ -83,42 +124,29 @@
     "status": "verified",
     "artifacts": [
       {
-        "filename": "imprint-0.1.0-py3-none-any.whl",
+        "filename": "imprint-0.2.0-py3-none-any.whl",
         "format": "wheel",
-        "sha256": "599fc7b48a64d658901b39db5d1565490e5fda6b8ebe3821e1fde4e3e691d2ce",
+        "sha256": "c721e8da9e7afa232fc77cb133e47d723c5d6d09f99f835584ba0442d5c41534",
         "checksum_verified": true
       },
       {
-        "filename": "imprint-0.1.0.tar.gz",
+        "filename": "imprint-0.2.0.tar.gz",
         "format": "sdist",
-        "sha256": "09bd0c163f73f63f21a38e0aad2de76367b6918c7176c7ac987ec949a158264f",
+        "sha256": "c3793776faece6d88950ba2acd9fd34c389f69a9b47fde56ce2a76ddbe698905",
         "checksum_verified": true
       }
     ]
   },
   "state_machine_compliance": {
     "precedence_hierarchy": "modified > invalid > fully_verified / cryptographically_verified / partially_verified > evidence_present / inconclusive / unsupported",
-    "exit_code_contract": {
-      "0": "Verified / successful operation",
-      "1": "Verification failed (modified content or invalid state)",
-      "2": "Invalid CLI input",
-      "3": "Unsupported target/protocol",
-      "4": "Incomplete required evidence",
-      "5": "Internal error"
-    },
-    "invariants_verified": [
-      "Covered file content change cannot return fully_verified (always returns modified)",
-      "Failed/malformed signature cannot be rescued by marker/fingerprint similarity",
-      "Marker stripping degrades marker evidence gracefully without invalidating cryptographic proof",
-      "Fingerprint similarity scores report coverage and never claim human authorship",
-      "Lineage DAG cycle triggers invalid state with lineage_status=conflicting",
-      "Manifest reference path traversal escaping .imprint is strictly rejected as invalid",
-      "Key rotation transitions follow strict ACTIVE -> RETIRED -> HISTORICAL state machine with REVOKED as terminal"
+    "invariants_tested": [
+      "INV-01: Content modification unconditionally yields MODIFIED",
+      "INV-02: Cryptographic invalidity cannot be overridden by attribution",
+      "INV-03: Lineage cycles or missing dependencies reject provenance claims",
+      "INV-04: Markers or fingerprints alone never produce cryptographic_proof",
+      "INV-05: Missing artifacts yield MODIFIED state with missing integrity status",
+      "INV-06: Unmanifested extra files yield MODIFIED state with extra integrity status",
+      "INV-07: Zero Silent Omissions: every file receives explicit disposition and owner"
     ]
-  },
-  "non_claims": {
-    "cryptographic_signature": "Proves cryptographic endorsement of manifest bytes by private key; does not prove human authorship.",
-    "fingerprint_similarity": "Measures technical AST/structural/stylistic similarity; does not determine intent or ownership.",
-    "marker_presence": "Confirms presence of structured code identifiers; does not constitute proof of code origination."
   }
 }
