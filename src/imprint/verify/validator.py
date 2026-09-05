@@ -262,7 +262,19 @@ def verify_project(
         digest_info = binding.get("digest", {})
         expected_digest = digest_info.get("value", "")
 
-        file_path = project_root / path
+        try:
+            resolved_file = (project_root / path).resolve()
+            root_resolved = project_root.resolve()
+            if resolved_file != root_resolved and root_resolved not in resolved_file.parents:
+                conflicts.append(f"Artifact path escapes project root: {path}")
+                integrity.missing += 1
+                continue
+        except (ValueError, OSError):
+            conflicts.append(f"Invalid artifact path: {path}")
+            integrity.missing += 1
+            continue
+
+        file_path = resolved_file
         if not file_path.exists():
             integrity.missing += 1
             continue
@@ -299,7 +311,7 @@ def verify_project(
     # valid signature because it describes the current covered bytes.
     if integrity.status == IntegrityStatus.MISMATCH:
         overall = OverallState.MODIFIED
-    elif conflicts:
+    elif conflicts or crypto_status in ("signature_invalid", "content_mismatch", "malformed_object", "key_not_trusted"):
         overall = OverallState.INVALID
     elif crypto_status == "verified" and integrity.status == IntegrityStatus.MATCH:
         overall = OverallState.FULLY_VERIFIED
@@ -307,8 +319,6 @@ def verify_project(
         overall = OverallState.CRYPTOGRAPHICALLY_VERIFIED
     elif integrity.status == IntegrityStatus.MATCH:
         overall = OverallState.PARTIALLY_VERIFIED
-    elif crypto_status in ("signature_invalid", "content_mismatch"):
-        overall = OverallState.INVALID
     else:
         overall = OverallState.INCONCLUSIVE
 
