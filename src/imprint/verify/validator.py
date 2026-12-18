@@ -120,11 +120,12 @@ def _evaluate_evidence(
             expected = {(m.get("file_path"), m.get("marker_id"), m.get("content")) for m in stored}
             actual = set()
             for rel_path in scan_project(project_root):
-                if str(rel_path).startswith(".imprint"):
+                rel_posix = rel_path.as_posix()
+                if rel_posix.startswith(".imprint"):
                     continue
                 try:
                     content = (project_root / rel_path).read_text("utf-8", errors="replace")
-                    actual.update((m.file_path, m.marker_id, m.content) for m in extract_markers(content, str(rel_path)))
+                    actual.update((m.file_path, m.marker_id, m.content) for m in extract_markers(content, rel_posix))
                 except OSError:
                     continue
             if not expected:

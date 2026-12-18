@@ -240,7 +240,8 @@ def _build_manifest_and_evidence(
     artifacts = []
     for rel_path in files:
         file_path = project_root / rel_path
-        if str(rel_path).startswith(".imprint"):
+        rel_posix = rel_path.as_posix()
+        if rel_posix.startswith(".imprint"):
             continue
         digest = hash_file(file_path)
         artifact_id = generate_id("F")
@@ -248,7 +249,7 @@ def _build_manifest_and_evidence(
         artifacts.append({
             "artifact_id": artifact_id,
             "version_id": version_id,
-            "path": str(rel_path),
+            "path": rel_posix,
             "artifact_type": "source",
             "media_type": None,
             "size": file_path.stat().st_size,
@@ -299,11 +300,12 @@ def _build_manifest_and_evidence(
 
     marker_records = []
     for rel_path in files:
-        if str(rel_path).startswith(".imprint"):
+        rel_posix = rel_path.as_posix()
+        if rel_posix.startswith(".imprint"):
             continue
         try:
             content = (project_root / rel_path).read_text("utf-8", errors="replace")
-            for marker in extract_markers(content, str(rel_path)):
+            for marker in extract_markers(content, rel_posix):
                 marker_records.append({
                     "marker_id": marker.marker_id,
                     "level": marker.level.value,
@@ -543,12 +545,12 @@ def _cmd_scan(args: argparse.Namespace) -> int:
 
     for rel in files:
         fp = target / rel
-        adapter = registry.get_by_file(str(rel))
+        adapter = registry.get_by_file(rel.as_posix())
         if adapter:
             supported_files += 1
         try:
             content = fp.read_text("utf-8", errors="replace")
-            markers = extract_markers(content, str(rel))
+            markers = extract_markers(content, rel.as_posix())
             marker_count += len(markers)
         except Exception:
             pass
@@ -586,7 +588,7 @@ def _cmd_fingerprint(args: argparse.Namespace) -> int:
             fp_path = project_root / rel
             try:
                 content = fp_path.read_text("utf-8", errors="replace")
-                fp = extract_file_fingerprint(content, str(rel))
+                fp = extract_file_fingerprint(content, rel.as_posix())
                 fps.append(fp)
             except Exception:
                 pass
@@ -809,7 +811,7 @@ def _cmd_stamp(args: argparse.Namespace) -> int:
         if new_content != content:
             if not args.dry_run:
                 target_path.write_text(new_content, encoding="utf-8")
-            stamped_files.append(str(rel))
+            stamped_files.append(rel.as_posix())
             print(f"Stamped: {rel} ({'dry-run' if args.dry_run else 'modified'})")
         else:
             print(f"Already stamped: {rel}")

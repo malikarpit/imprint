@@ -50,6 +50,8 @@ def installed_clean_env(tmp_path_factory) -> Path:
         [str(pip_bin), "install", str(wheel_to_install)],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res.returncode == 0, f"pip install failed:\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
 
@@ -67,6 +69,8 @@ def test_clean_install_version_and_capabilities(installed_clean_env: Path, tmp_p
         cwd=str(tmp_path),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res.returncode == 0
     assert "IMPRINT" in res.stdout
@@ -76,6 +80,8 @@ def test_clean_install_version_and_capabilities(installed_clean_env: Path, tmp_p
         cwd=str(tmp_path),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res_cap.returncode == 0
     assert "CAPABILITIES" in res_cap.stdout
@@ -102,6 +108,8 @@ def test_clean_install_project_lifecycle(installed_clean_env: Path, tmp_path: Pa
         cwd=str(tmp_path),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res_init.returncode == 0
     assert "Initialized IMPRINT project" in res_init.stdout
@@ -112,6 +120,8 @@ def test_clean_install_project_lifecycle(installed_clean_env: Path, tmp_path: Pa
         cwd=str(proj_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res_stamp.returncode == 0
 
@@ -121,6 +131,8 @@ def test_clean_install_project_lifecycle(installed_clean_env: Path, tmp_path: Pa
         cwd=str(proj_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res_pf.returncode == 0
     assert "FULLY_COMPATIBLE" in res_pf.stdout
@@ -131,6 +143,8 @@ def test_clean_install_project_lifecycle(installed_clean_env: Path, tmp_path: Pa
         cwd=str(proj_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res_sign.returncode == 0
     assert "Signed: IMPRINT-S-" in res_sign.stdout
@@ -141,6 +155,8 @@ def test_clean_install_project_lifecycle(installed_clean_env: Path, tmp_path: Pa
         cwd=str(proj_dir),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     assert res_verify.returncode == 0
     assert "FULLY_VERIFIED" in res_verify.stdout

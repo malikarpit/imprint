@@ -31,11 +31,12 @@ def extract_project_fingerprint(project_root: Path) -> FingerprintObject:
 
     for rel_path in files:
         file_path = project_root / rel_path
-        if str(rel_path).startswith(".imprint"):
+        rel_posix = rel_path.as_posix()
+        if rel_posix.startswith(".imprint"):
             continue
         try:
             content = file_path.read_text(encoding="utf-8", errors="replace")
-            fp = extract_file_fingerprint(content, str(rel_path))
+            fp = extract_file_fingerprint(content, rel_posix)
             all_features.extend(fp.features)
             sample_count += 1
         except Exception:

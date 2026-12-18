@@ -53,7 +53,7 @@ def compare_artifacts(
         manifest_by_path[norm_p] = art
 
     # Scanned relative paths
-    on_disk_set = {str(p): p for p in scanned_paths}
+    on_disk_set = {p.as_posix(): p for p in scanned_paths}
 
     comparisons: list[ArtifactComparison] = []
     matching = 0

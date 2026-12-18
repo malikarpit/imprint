@@ -24,11 +24,12 @@ def run_scan(target_path: Path, deep: bool = False) -> dict[str, Any]:
         file_path = target_path / rel_path
         try:
             content = file_path.read_text(encoding="utf-8", errors="replace")
-            markers = extract_markers(content, str(rel_path))
+            rel_posix = rel_path.as_posix()
+            markers = extract_markers(content, rel_posix)
             if markers:
                 total_markers += len(markers)
                 marker_findings.append({
-                    "path": str(rel_path),
+                    "path": rel_posix,
                     "marker_count": len(markers),
                     "markers": [m.content for m in markers],
                 })

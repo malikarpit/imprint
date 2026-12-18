@@ -46,13 +46,14 @@ def run_init(
     artifacts = []
     for rel_path in files:
         file_path = project_root / rel_path
-        if str(rel_path).startswith(".imprint"):
+        rel_posix = rel_path.as_posix()
+        if rel_posix.startswith(".imprint"):
             continue
         digest = hash_file(file_path)
         artifacts.append({
             "artifact_id": generate_id("F"),
             "version_id": generate_id("V"),
-            "path": str(rel_path),
+            "path": rel_posix,
             "artifact_type": "source",
             "media_type": None,
             "size": file_path.stat().st_size,
