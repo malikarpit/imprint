@@ -11,12 +11,12 @@ Closes #(issue number)
 - [ ] Documentation update
 - [ ] Cryptographic / Security update
 
-## Checklist
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings or lint errors
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
-- [ ] Canonicalization (RFC 8785) and signature compatibility (RFC 8032) verified
+## Verification Checklist
+- [ ] Local test suite passes with coverage gate (`pytest tests/ -v --cov=imprint --cov-fail-under=80`)
+- [ ] Static security analysis passes (`bandit -r src/ -ll -x src/imprint/tests`)
+- [ ] Dependency audit passes (`pip-audit`)
+- [ ] Cross-platform POSIX path normalization (`.as_posix()`) and UTF-8 I/O preserved
+- [ ] No private keys, vaults, or `IMPRINT-PRIVATE/` artifacts included
+- [ ] Canonicalization (RFC 8785) and signature compatibility (RFC 8032 / `fixtures/v0.2.0`) verified
+- [ ] Documentation updated (`docs/`, `CHANGELOG.md`, or `README.md` as applicable; `mkdocs build --strict` passes)
+- [ ] Contribution complies with the [Apache License 2.0](LICENSE) and [Code of Conduct](CODE_OF_CONDUCT.md)

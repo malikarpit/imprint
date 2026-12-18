@@ -26,29 +26,68 @@ Git commit authors are trivially spoofed, source headers are stripped on copy/fo
 
 ## Architecture & Verification Pipeline
 
-IMPRINT enforces **strict three-domain trust separation**: owner secrets never enter the repository, public tooling stays stateless, and every project carries a self-contained `.imprint/` manifest + evidence bundle.
+IMPRINT enforces **strict three-domain trust separation**: owner secrets never enter the repository, public tooling stays stateless, and anyone can verify a repository offline using only `.imprint/` and the source tree.
 
 ```mermaid
 flowchart LR
     subgraph D1["Domain 1: Owner Vault (Never Committed)"]
-        V["IMPRINT-PRIVATE/<br/>AES-256-GCM Encrypted Keys<br/>Identity & Lifecycle Registry"]
+        direction TB
+        V["IMPRINT-PRIVATE/<br/>AES-256-GCM Encrypted Keys<br/>Identity & Key Lifecycle Registry"]
     end
 
-    subgraph D2["Domain 2: Public Tooling (imprint CLI)"]
-        S["imprint scan / sign<br/>RFC 8785 JCS + SHA-256<br/>Ed25519 (RFC 8032)"]
-        P["10-Stage Verification Pipeline<br/>1. Schema & Canonicalization<br/>2. Key & Lifecycle State<br/>3. Ed25519 Signature Proof (P)<br/>4. Artifact SHA-256 Integrity (I)<br/>5. Git & Project Lineage (L)<br/>6. Marker Extraction M1–M5 (M)<br/>7. 6-Layer AST Fingerprint (F)<br/>8. Conflict & Policy Triage<br/>9. Decoupled Coverage Metrics<br/>10. Verdict & Exit Code (0–5)"]
+    subgraph D2["Domain 2: Signing Engine"]
+        direction TB
+        S["imprint sign<br/>RFC 8785 JCS + SHA-256<br/>RFC 8032 Ed25519"]
     end
 
     subgraph D3["Domain 3: Project Repository"]
-        M[".imprint/<br/>manifest.json · signature.json<br/>public_key.json · evidence/"]
-        SRC["Source Files<br/>Py · JS · TS · C · C++ · HTML · CSS · SQL"]
+        direction TB
+        SRC["Source Tree<br/>Py · JS · TS · C · C++ · HTML · CSS · SQL"]
+        M[".imprint/ Bundle<br/>manifest.json · signature.json<br/>public_key.json · evidence/"]
     end
 
-    V -- "Sign (Private Key stays local)" --> S
-    SRC --> S
+    subgraph D4["Stateless Verifier"]
+        direction TB
+        VER["imprint verify<br/>Offline 10-Stage Pipeline<br/>Verdict + Exit Code (0–5)"]
+    end
+
+    V -- "Private key<br/>(stays local)" --> S
+    SRC -- "Hash & analyze" --> S
     S -- "Writes signed bundle" --> M
-    M --> P
-    SRC --> P
+    M --> VER
+    SRC --> VER
+
+    classDef vault fill:#3b1219,stroke:#f87171,stroke-width:2px,color:#fecaca
+    classDef sign fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#e0e7ff
+    classDef repo fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#d1fae5
+    classDef verify fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#e0f2fe
+
+    class V vault
+    class S sign
+    class SRC,M repo
+    class VER verify
+```
+
+### 10-Stage Verification Pipeline
+
+```mermaid
+flowchart LR
+    P1["Stages 1–2<br/>Schema & JCS Parse<br/>Key Lifecycle State"]
+    P2["Stages 3–4<br/>Ed25519 Signature (P)<br/>SHA-256 Integrity (I)"]
+    P3["Stages 5–7<br/>Git Lineage (L)<br/>Markers M1–M5 (M)<br/>6-Layer AST Fingerprint (F)"]
+    P4["Stages 8–10<br/>Conflict & Policy Triage<br/>Decoupled Coverage<br/>Verdict & Exit Code (0–5)"]
+
+    P1 --> P2 --> P3 --> P4
+
+    classDef stage1 fill:#1e293b,stroke:#94a3b8,stroke-width:1.5px,color:#f1f5f9
+    classDef stage2 fill:#1e1b4b,stroke:#818cf8,stroke-width:1.5px,color:#e0e7ff
+    classDef stage3 fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#d1fae5
+    classDef stage4 fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#e0f2fe
+
+    class P1 stage1
+    class P2 stage2
+    class P3 stage3
+    class P4 stage4
 ```
 
 ---
