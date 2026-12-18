@@ -45,9 +45,9 @@ def scan_project(
         if not follow_symlinks and path.is_symlink():
             continue
 
-        # Check exclusions.
+        # Check exclusions using canonical POSIX separators across platforms.
         rel = path.relative_to(root)
-        rel_str = str(rel)
+        rel_str = rel.as_posix()
         if _is_excluded(rel_str, exclusions):
             continue
 

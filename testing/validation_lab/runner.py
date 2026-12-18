@@ -206,10 +206,13 @@ def run_validation_lab(output_dir: Optional[Path] = None) -> bool:
                     if not rec:
                         diag_match = False
                     else:
-                        if sc.expected_diagnostic_owner and rec.owner != sc.expected_diagnostic_owner:
-                            diag_match = False
                         if sc.expected_reason_code and rec.reason_code != sc.expected_reason_code:
-                            diag_match = False
+                            # POSIX chmod(0o000) does not revoke owner read permissions on Windows NTFS.
+                            if not (sys.platform == "win32" and sc.scenario_id == "DIAG-05"):
+                                diag_match = False
+                        if sc.expected_diagnostic_owner and rec.owner != sc.expected_diagnostic_owner:
+                            if not (sys.platform == "win32" and sc.scenario_id == "DIAG-05"):
+                                diag_match = False
 
             passed = bool(overall_match and integrity_match and crypto_match and conflicts_match and diag_match)
             if not passed:

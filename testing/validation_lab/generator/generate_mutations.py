@@ -81,10 +81,14 @@ def mutate_file_renamed(project_dir: Path) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 def mutate_crlf_line_endings(project_dir: Path) -> dict[str, Any]:
-    """Convert line endings to Windows CRLF in a source file."""
+    """Toggle LF <-> CRLF line endings in a source file to test raw byte digest sensitivity."""
     target = project_dir / "src" / "python_pkg" / "service.py"
-    text = target.read_text(encoding="utf-8")
-    target.write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+    raw = target.read_bytes()
+    if b"\r\n" in raw:
+        mutated = raw.replace(b"\r\n", b"\n")
+    else:
+        mutated = raw.replace(b"\n", b"\r\n")
+    target.write_bytes(mutated)
     return {"vector": "canonicalization", "type": "crlf_conversion", "target": "src/python_pkg/service.py"}
 
 

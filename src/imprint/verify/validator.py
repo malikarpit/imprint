@@ -255,7 +255,7 @@ def verify_project(
         expected=len(artifacts),
     )
 
-    scanned_files = set(str(p) for p in scan_project(project_root))
+    scanned_files = {p.as_posix() for p in scan_project(project_root)}
 
     for binding in artifacts:
         path = binding.get("path", "")
