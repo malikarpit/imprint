@@ -5,19 +5,46 @@ build-backend = "hatchling.build"
 [project]
 name = "imprint"
 version = "0.2.1"
-description = "IMPRINT — Personal Engineering Identity & Attribution Framework"
-readme = "docs/README.md"
+description = "Cryptographically verifiable software provenance & integrity CLI — RFC 8032 Ed25519, RFC 8785 JCS, and 6-layer AST fingerprinting across 8 languages."
+readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 authors = [
-    { name = "Arpit Malik" },
+    { name = "Arpit" },
+]
+keywords = [
+    "cryptography",
+    "ed25519",
+    "software-provenance",
+    "supply-chain-security",
+    "integrity",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Quality Assurance",
 ]
 
 dependencies = [
     "cryptography>=42.0.0",
+    "defusedxml>=0.7.1",
     "jsonschema>=4.21.0",
     "pyyaml>=6.0.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/malikarpit/imprint"
+Documentation = "https://malikarpit.github.io/imprint/"
+Repository = "https://github.com/malikarpit/imprint"
+Issues = "https://github.com/malikarpit/imprint/issues"
 
 [project.optional-dependencies]
 keychain = [

@@ -157,7 +157,7 @@ The complete automated test suite contains **203 tests**, all passing in **12.67
 ```text
 ============================= test session starts ==============================
 platform darwin -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/arpit/projects/Imprint/IMPRINT
+rootdir: <repo-root>
 configfile: pyproject.toml
 plugins: cov-7.1.0
 collected 203 items
@@ -414,15 +414,14 @@ Verification command:
 
 | File | Purpose |
 | :--- | :--- |
-| [`audit/AUDIT_DOSSIER.md`](file:///Users/arpit/projects/Imprint/IMPRINT/audit/AUDIT_DOSSIER.md) | This master comprehensive audit dossier for IMPRINT 0.2.1. |
-| [`audit/structured_audit_summary.json`](file:///Users/arpit/projects/Imprint/IMPRINT/audit/structured_audit_summary.json) | Machine-readable structured JSON audit summary (Schema v2.1.0). |
-| [`audit/TEST_SUITE_EXECUTION.txt`](file:///Users/arpit/projects/Imprint/IMPRINT/audit/TEST_SUITE_EXECUTION.txt) | Complete raw verbose execution log of all 203 tests. |
-| [`testing/validation_lab/reports/validation_lab_report.json`](file:///Users/arpit/projects/Imprint/IMPRINT/testing/validation_lab/reports/validation_lab_report.json) | Validation Lab raw execution results (38 scenarios + 12x12 matrix). |
-| [`testing/validation_lab/reports/VALIDATION_LAB_REPORT.md`](file:///Users/arpit/projects/Imprint/IMPRINT/testing/validation_lab/reports/VALIDATION_LAB_REPORT.md) | Validation Lab formatted markdown report (38/38 passed). |
-| [`testing/attribution_benchmark/reports/attribution_benchmark_report.json`](file:///Users/arpit/projects/Imprint/IMPRINT/testing/attribution_benchmark/reports/attribution_benchmark_report.json) | Attribution Benchmark raw evaluation results (351 comparisons). |
-| [`testing/attribution_benchmark/reports/VALIDATION_ATTRIBUTION_BENCHMARK.md`](file:///Users/arpit/projects/Imprint/IMPRINT/testing/attribution_benchmark/reports/VALIDATION_ATTRIBUTION_BENCHMARK.md) | Attribution Benchmark formatted report with precision/recall/F1 metrics. |
-| [`research/FINGERPRINT-CALIBRATION-REPORT.md`](file:///Users/arpit/projects/Imprint/IMPRINT/research/FINGERPRINT-CALIBRATION-REPORT.md) | Calibration analysis for lexical, structural, and stylistic score weights. |
-| [`validation/validation_results.json`](file:///Users/arpit/projects/Imprint/IMPRINT/validation/validation_results.json) | Real-world repository validation results across 4 projects (1,102 files). |
-| [`validation/VALIDATION_REPORT.md`](file:///Users/arpit/projects/Imprint/IMPRINT/validation/VALIDATION_REPORT.md) | Real-world validation formatted markdown report. |
-| [`docs/PROJECT-COVERAGE-SEMANTICS.md`](file:///Users/arpit/projects/Imprint/IMPRINT/docs/PROJECT-COVERAGE-SEMANTICS.md) | Formal specification decoupling verification state vs coverage metrics. |
-| [`dist/SHA256SUMS`](file:///Users/arpit/projects/Imprint/IMPRINT/dist/SHA256SUMS) | Cryptographic checksums for 0.2.1 distribution packages. |
+| [`audit/AUDIT_DOSSIER.md`](./AUDIT_DOSSIER.md) | This master comprehensive audit dossier for IMPRINT 0.2.1. |
+| [`audit/structured_audit_summary.json`](./structured_audit_summary.json) | Machine-readable structured JSON audit summary (Schema v2.1.0). |
+| [`testing/validation_lab/reports/validation_lab_report.json`](../testing/validation_lab/reports/validation_lab_report.json) | Validation Lab raw execution results (38 scenarios + 12x12 matrix). |
+| [`testing/validation_lab/reports/VALIDATION_LAB_REPORT.md`](../testing/validation_lab/reports/VALIDATION_LAB_REPORT.md) | Validation Lab formatted markdown report (38/38 passed). |
+| [`testing/attribution_benchmark/reports/attribution_benchmark_report.json`](../testing/attribution_benchmark/reports/attribution_benchmark_report.json) | Attribution Benchmark raw evaluation results (351 comparisons). |
+| [`testing/attribution_benchmark/reports/VALIDATION_ATTRIBUTION_BENCHMARK.md`](../testing/attribution_benchmark/reports/VALIDATION_ATTRIBUTION_BENCHMARK.md) | Attribution Benchmark formatted report with precision/recall/F1 metrics. |
+| [`research/FINGERPRINT-CALIBRATION-REPORT.md`](../research/FINGERPRINT-CALIBRATION-REPORT.md) | Calibration analysis for lexical, structural, and stylistic score weights. |
+| [`validation/validation_results.json`](../validation/validation_results.json) | Real-world repository validation results across 4 projects (1,102 files). |
+| [`validation/VALIDATION_REPORT.md`](../validation/VALIDATION_REPORT.md) | Real-world validation formatted markdown report. |
+| [`docs/PROJECT-COVERAGE-SEMANTICS.md`](../docs/PROJECT-COVERAGE-SEMANTICS.md) | Formal specification decoupling verification state vs coverage metrics. |
+| [`dist/SHA256SUMS`](../dist/SHA256SUMS) | Cryptographic checksums for 0.2.1 distribution packages. |

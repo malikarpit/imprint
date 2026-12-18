@@ -28,3 +28,11 @@ Thumbs.db
 # External validation test projects
 validation/project-*/
 
+# Local AI / agent tooling
+.agents/
+AGENTS.md
+
+# MkDocs build output
+site/
+
+

@@ -1,0 +1,74 @@
+site_name: IMPRINT
+site_description: Cryptographically verifiable software provenance & integrity CLI (IMPRINT-1 Protocol)
+site_url: https://malikarpit.github.io/imprint/
+repo_url: https://github.com/malikarpit/imprint
+repo_name: malikarpit/imprint
+
+docs_dir: docs
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.details
+
+nav:
+  - Home: README.md
+  - Architecture:
+      - Identity Model: IDENTITY-MODEL.md
+      - Cryptography: CRYPTOGRAPHY.md
+      - Key Management: KEY-MANAGEMENT.md
+      - Manifest Format: MANIFEST-FORMAT.md
+      - Privacy & Security: PRIVACY.md
+  - Analysis & Evidence:
+      - Marker System: MARKER-MODEL.md
+      - Fingerprint Model: FINGERPRINT-MODEL.md
+      - Evidence Aggregation: EVIDENCE-AGGREGATION.md
+      - Verification Pipeline: VERIFICATION.md
+      - Verification State Machine: VERIFICATION-STATE-MACHINE.md
+      - Project Coverage Semantics: PROJECT-COVERAGE-SEMANTICS.md
+  - Usage & Integration:
+      - CLI Reference: CLI.md
+      - Project Integration: PROJECT-INTEGRATION.md
+      - Language Support: LANGUAGE-SUPPORT.md
+      - FAQ: FAQ.md
+  - Governance & Specs:
+      - Protocol Freeze: PROTOCOL-FREEZE.md
+      - Implementation Compliance: IMPLEMENTATION-COMPLIANCE.md
+      - Versioning: VERSIONING.md
+      - Compatibility: COMPATIBILITY.md
