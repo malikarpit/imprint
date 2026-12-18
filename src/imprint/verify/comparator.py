@@ -49,7 +49,7 @@ def compare_artifacts(
     for art in manifest_artifacts:
         p = art.get("path", "")
         # Normalize relative path
-        norm_p = str(Path(p))
+        norm_p = Path(p).as_posix()
         manifest_by_path[norm_p] = art
 
     # Scanned relative paths
