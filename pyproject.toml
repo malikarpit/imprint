@@ -7,7 +7,7 @@ name = "imprint"
 version = "0.2.1"
 description = "Cryptographically verifiable software provenance & integrity CLI — RFC 8032 Ed25519, RFC 8785 JCS, and 6-layer AST fingerprinting across 8 languages."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 authors = [
     { name = "Arpit" },
@@ -24,7 +24,7 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

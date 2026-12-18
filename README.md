@@ -6,7 +6,7 @@
 [![Security Audit](https://github.com/malikarpit/imprint/actions/workflows/security.yml/badge.svg)](https://github.com/malikarpit/imprint/actions/workflows/security.yml)
 [![Docs](https://github.com/malikarpit/imprint/actions/workflows/docs.yml/badge.svg)](https://malikarpit.github.io/imprint/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
 [![Protocol: IMPRINT-1](https://img.shields.io/badge/protocol-IMPRINT--1%20frozen-informational.svg)](docs/PROTOCOL-FREEZE.md)
 
 ---
@@ -211,4 +211,4 @@ Browse the full documentation site at **[malikarpit.github.io/imprint](https://m
 
 - **Security:** See [SECURITY.md](SECURITY.md) for vulnerability reporting and trust-domain guarantees.
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
-- **License:** Released under the [MIT License](LICENSE).
+- **License:** Released under the [Apache License 2.0](LICENSE).

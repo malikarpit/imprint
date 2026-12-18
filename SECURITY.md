@@ -4,7 +4,8 @@
 
 | Version | Supported |
 | :--- | :--- |
-| `0.1.x` | ✅ |
+| `0.2.x` | ✅ |
+| `0.1.x` | ❌ |
 
 ---
 
@@ -12,8 +13,8 @@
 
 If you discover a potential security vulnerability in IMPRINT, please do **NOT** open a public issue.
 
-Instead, please send an encrypted security advisory report to:
-`security@imprint.dev`
+Instead, please submit a private report via **GitHub Security Advisories**:
+[Report a vulnerability privately](https://github.com/malikarpit/imprint/security/advisories/new)
 
 Please include:
 1. Description of the vulnerability.
